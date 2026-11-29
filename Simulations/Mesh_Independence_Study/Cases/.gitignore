@@ -1,0 +1,9 @@
+# Generated solver data; preserve initial fields and mapped inlet inputs.
+processor*/
+postProcessing/
+**/constant/polyMesh/
+log.*
+*.foam
+[1-9]*/
+0.[0-9]*/
+__pycache__/

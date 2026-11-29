@@ -1,0 +1,66 @@
+
+#!/bin/bash
+# Run this case on the 8 P-cores and log the cost.
+# Usage (OpenFOAM loaded with of2412):  ./Allrun
+cd "${0%/*}" || exit 1
+
+NP=8                                # cores (one per P-core)
+CPUS=0,2,4,6,8,10,12,14             # P-cores on the i9-12900K
+RUNLOG=../../run_log.csv            # Simulations/run_log.csv
+
+command -v simpleFoam >/dev/null || { echo "OpenFOAM not loaded: run of2412"; exit 1; }
+echo "== $(basename "$PWD")"
+
+echo "-> mesh";        blockMesh           > log.blockMesh      2>&1
+echo "-> check mesh";  checkMesh           > log.checkMesh      2>&1
+grep -q "Mesh OK" log.checkMesh || echo "   WARNING: checkMesh not OK, see log.checkMesh"
+echo "-> split into $NP"; decomposePar -force > log.decomposePar 2>&1
+
+echo "-> simpleFoam"
+start=$(date +%s)
+mpirun -np $NP --cpu-set $CPUS --use-hwthread-cpus --bind-to hwthread simpleFoam -parallel < /dev/null > log.simpleFoam 2>&1 &
+pid=$!
+first=1
+CF=postProcessing/CfMax/0/fieldMinMax.dat
+while kill -0 $pid 2>/dev/null; do          # live progress (reads only the end of the files)
+    recent=$(tail -n 60 log.simpleFoam)
+    it=$(echo "$recent" | awk '/^Time =/{t=$3} END{print t}')
+    res=""
+    for f in p Ux Uy k omega epsilon R f; do
+        r=$(echo "$recent" | grep "Solving for $f," | tail -n 1 | sed 's/.*Initial residual = \([^,]*\),.*/\1/')
+        [ -n "$r" ] && res="$res$(printf '%s %-10.3e ' "$f" "$r")"
+    done
+    cf=$([ -f $CF ] && tail -n 1 $CF | tr -d '()' | awk '{m=(NF>10)?8:7; x=$(m+1); if(x<0)x=-x; w=($(m+2)<1)?"bottom":"top"; printf "%.5f at |x|/B = %.3f (%s wall)", 2*$m, x, w}')
+    [ $first -eq 0 ] && printf "\033[4A"    # move up four lines and overwrite
+    printf "\033[K   residuals : %s\n" "$res"
+    printf "\033[K   Cf,max    : %s   [DNS 0.02750 at |x|/B = 0.870]\n" "$cf"
+    printf "\033[K   iteration : %s\n" "$it"
+    printf "\033[K   elapsed   : %s s\n" "$(( $(date +%s) - start ))"
+    first=0
+    sleep 2
+done
+wait $pid
+end=$(date +%s)
+
+echo "-> joining results"; reconstructPar > log.reconstructPar 2>&1
+
+# sample the converged fields for comparison with the DNS:
+#   grad(U)      velocity gradient (to build R_ab = 2/3 k d_ab - 2 nu_t S_ab in Python)
+#   sampleLines  profiles at x/B = 1..9      -> postProcessing/sampleLines/
+#   sampleWalls  wall shear stress, both walls -> postProcessing/sampleWalls/
+echo "-> sampling (lines x/B = 1..9, walls)"
+postProcess -latestTime -func 'grad(U)'                    > log.gradU  2>&1
+postProcess -latestTime -funcs '(sampleLines sampleWalls)' > log.sample 2>&1
+
+# one line per run for the cost table
+cells=$(awk '/cells:/{print $2; exit}' log.checkMesh)
+# one line per run for the cost table
+cells=$(awk '/cells:/{print $2; exit}' log.checkMesh)
+iters=$(grep -c "^Time =" log.simpleFoam)
+model=$(awk '/RASModel/{gsub(";","");print $2}' constant/turbulenceProperties)
+cfx=$(tail -n 1 $CF | tr -d '()' | awk '{m=(NF>10)?8:7; x=$(m+1); if(x<0)x=-x; printf "%.5f,%.3f", 2*$m, x}')
+[ -f $RUNLOG ] || echo "date,case,model,cells,cores,iterations,wall_s,cpu,Cf_max,x_peak" > $RUNLOG
+echo "$(date '+%F %T'),$(basename "$PWD"),$model,$cells,$NP,$iters,$((end-start)),i9-12900K,$cfx" >> $RUNLOG
+
+grep -q "converged" log.simpleFoam && echo "   converged (residual targets met)" || echo "   stopped at endTime (not converged)"
+echo "== done: $iters iterations in $((end-start)) s on $NP cores, Cf,max,x/B = $cfx  [DNS 0.02750,0.870]"

@@ -1,0 +1,3 @@
+# GCI tables can be regenerated from Data/.
+/Output/
+__pycache__/

@@ -1,0 +1,9 @@
+# Generated OpenFOAM results; retain 0/ and constant/boundaryData/inlet/0/.
+processor*/
+postProcessing/
+**/constant/polyMesh/
+log.*
+*.foam
+[1-9]*/
+0.[0-9]*/
+__pycache__/
