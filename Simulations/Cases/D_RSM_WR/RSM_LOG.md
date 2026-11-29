@@ -148,4 +148,92 @@ Continued 3000 → 4500 (nothing changed), to see whether the decay was a start-
 | 4500 | 3.0e-3 | 29 964 | 16.1 / 13.7 | 7 | 0.0274 |
 
 **Conclusion:** not a transient: k keeps decaying, the flow is unsteady and asymmetric (x_R 12.4–16.1, left ≠ right).
-Next: k budget (P vs ε) across the wall jet and shear layer, SST start vs iteration 4500.
+Next: `couplingFactor 1` (the symptom is now on the momentum side).
+
+---
+
+## Step 4 — `couplingFactor 1` (step 3 settings and start)
+
+| Item | Setting |
+|---|---|
+| Change | `EBRSMCoeffs { couplingFactor 1; }` + `div(devRhoReff) Gauss linear` |
+
+**What it does:** adds an implicit ν_t Laplacian to the momentum equation and subtracts it explicitly (damps the R–U coupling).
+**Effect:** convergence only (cancels at convergence, up to a small stencil difference).
+
+| Check (20 iterations) | |
+|---|---|
+| Difference from step 3 | the two lines above; same start |
+| Equations solved | all, every iteration |
+| Warnings | none |
+
+| Result (1500 iterations) | Step 3 | Step 4 |
+|---|---|---|
+| Mean k at 500 / 1000 / 1500 | 6.78 / 6.53 / 5.88 e-3 | 6.73 / 6.48 / 6.00 e-3 |
+| Cells k > 1e-6 at 1500 | 43 124 | 43 056 |
+| x_R right at 1500 | 12.73 | 13.02 |
+| C_f,max at 1500 | 0.0285 | 0.0286 |
+
+**Conclusion:** no real difference: the decay is not from the R–U coupling but inside the turbulence equations. Not kept.
+Next: k budget (production vs dissipation) across the wall jet and under the top wall, start vs decayed state.
+
+---
+
+## Diagnostic — k budget (no new run)
+
+Production P = −R:∇U and ε on lines across the flow at x = 2, 4, 8; uniform start (step 2, it. 500 and 3000)
+and SST start (step 3, it. 0 and 4500).
+
+| Finding | Example |
+|---|---|
+| In every dead region, k is at the floor but ε is not | x = 8, y = 0.6, SST start it. 4500: k = 1.5e-15, ε = 1.9e-2 |
+| Same in the uniform start, already by it. 500 | wall jet at x = 4 and 8: k = 1e-15, ε ≈ 3e-3 |
+| P = 0 there (R = 0), so P/ε = 0: no recovery | |
+
+**Cause, from the EB-RSM source (v2412):** the ε equation has + fvm::Sp(Cstability/k, ε) on the left and
++ Cstability·ε_old/k on the right (cancels at convergence). Each iteration it pulls ε towards its old value with
+strength Cstability/k ≈ 10¹⁶ where k → 1e-15: **ε is frozen where k is small.** Then ε/k is huge, any new R is
+destroyed immediately (normal stresses pushed negative and clipped), and k cannot come back: a trap that grows.
+Both starts fall into it; the start is not the problem.
+Next: `Cstability` 10 → 0 (convergence-only term), from the uniform start.
+
+---
+
+## Step 5 — `Cstability 0` (step 2 settings, uniform start)
+
+| Item | Setting |
+|---|---|
+| Change | `EBRSMCoeffs { Cstability 0; }` (default 10); start = uniform (as step 0/2); no couplingFactor |
+
+**What it does:** removes the term that pulls ε towards its old value with strength Cstability/k.
+**Effect:** convergence only (the term cancels at convergence).
+
+| Check (20 iterations) | |
+|---|---|
+| Difference from step 2 | the line above only |
+| Equations solved | all, every iteration |
+| Warnings | none |
+
+| Result (1500 iterations) | Step 2 (Cstability 10) | Step 5 (Cstability 0) |
+|---|---|---|
+| Cells with k > 1e-6 | 12 152 (16 %) | **76 522 (99.6 %)** |
+| Mean k | 2.4e-3, stuck | 8.1e-3, still rising |
+| x_R right / left | 35.0 / 36.5 (broken-up flow) | **14.73 / 14.74** |
+| C_f,max | jumping | 0.0272 → 0.0283, smooth |
+| U / p residual | rising | falling: 3e-4 / 3e-3 |
+
+**Conclusion:** the trap is gone: ε follows k, turbulence fills the domain from a normal start, the flow stays
+symmetric and the residuals fall. The R instability did not come back (R relaxation 0.25 is enough).
+Not yet settled (x_R still creeping, k still rising). **Kept.** Next: continue the same run.
+
+Continued (nothing changed):
+
+| Iteration | x_R right / left | C_f,max | Mean k | U / p residual |
+|---|---|---|---|---|
+| 1500 | 14.73 / 14.74 | 0.02832 | 8.09e-3 | 3e-4 / 3e-3 |
+| 2000 | 14.94 / 14.93 | 0.02822 | 8.61e-3 | |
+| 2500 | 15.10 / 15.10 | 0.02809 | 8.95e-3 | |
+| 3000 | 15.06 / 15.07 | 0.02803 | 9.16e-3 | 1.3e-4 / 1.1e-3 |
+
+x_R levelling off at ~15.1, symmetric; C_f,max drifting down slowly; k rise slowing; residuals falling.
+Secondary vortex inside the bubble still moving downstream (top-wall crossing 9.3 → 10.8).
