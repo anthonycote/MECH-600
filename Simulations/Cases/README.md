@@ -6,7 +6,7 @@ comparisons. Mesh-refinement cases are kept separately in
 
 **Status: Work in progress.** `C_SST_WR` currently contains the SST wall-resolved
 setup. `D_RSM_WR` currently contains a troubleshooting log, not a runnable RSM
-case. The A and B folders are placeholders; empty folders do not appear on GitHub.
+case. The A and B folders contain placeholder READMEs describing the planned cases.
 
 ## Case contents
 
