@@ -1,0 +1,3 @@
+case           Cf_max   err %  x_peak     dx    x_R   err %
+DNS           0.02755           0.868          10.0        
+C_SST_WR      0.02638    -4.2   0.858 -0.010  15.46      55
