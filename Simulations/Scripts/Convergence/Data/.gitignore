@@ -1,0 +1,2 @@
+# Retain numbered sampled-time folders despite the repository's solver-output rule.
+!*/
