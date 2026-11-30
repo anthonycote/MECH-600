@@ -1,0 +1,48 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.007026; // slit-average of the DNS inlet (consistent with 0/R = 2k/3)
+
+boundaryField
+{
+    "(topWall|bottomWall)"
+    {
+        type            fixedValue;
+        value           uniform 1e-10;
+    }
+
+    inlet
+    {
+        type            timeVaryingMappedFixedValue;   // DNS profile from constant/boundaryData/inlet/0/k
+        offset          0;
+        setAverage      off;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.007026;
+        value           uniform 0.007026;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

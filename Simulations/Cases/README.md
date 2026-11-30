@@ -4,9 +4,9 @@ This folder holds the selected case setups for the final model and wall-treatmen
 comparisons. Mesh-refinement cases are kept separately in
 `Simulations/Mesh_Independence_Study/`.
 
-**Status: Work in progress.** `C_SST_WR` currently contains the SST wall-resolved
-setup. `D_RSM_WR` currently contains a troubleshooting log, not a runnable RSM
-case. The A and B folders contain placeholder READMEs describing the planned cases.
+**Status:** `C_SST_WR` contains the selected SST wall-resolved setup.
+`D_RSM_WR` contains the finalized EB-RSM wall-resolved setup and its
+troubleshooting log. A and B remain placeholders for the planned cases.
 
 ## Case contents
 
