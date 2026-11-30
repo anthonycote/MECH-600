@@ -72,5 +72,8 @@ steps 2 and 3. Matching output files are overwritten; old case folders in
 `Output/` remain included in the plots.
 
 **Current scope:** this workflow expects the project's sampling format and
-case-name prefixes `A`–`D`. The stress extraction currently supports
-eddy-viscosity models; it still needs adapting to read RSM stresses directly.
+case-name prefixes `A`–`D`. For eddy-viscosity models, stresses are reconstructed
+from `k`, `nut`, and velocity gradients. When sampled `R` columns are present
+(as in Case D), the extractor uses the Reynolds stresses directly instead.
+Keep the expected `U`, `k`, `nut`, and `grad(U)` columns in both cases; include
+`R` when sampling an RSM case.

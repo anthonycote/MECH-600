@@ -84,6 +84,7 @@ def profiles(case_dir):
     Profiles at x/B = 1..9 from the sampled lines.
     Eddy-viscosity models (Boussinesq):
         R_ab = 2/3 k d_ab - 2 nu_t S_ab,    S_ab = 1/2 (d<u_a>/dx_b + d<u_b>/dx_a)
+    Reynolds-stress models: R sampled directly (R_0..R_5 = xx xy xz yy yz zz).
     OpenFOAM grad(U): g_ij = d<u_j>/dx_i, columns xx xy xz yx yy yz zx zy zz -> gradU_0..8
     (numpy renames the header 'grad(U)_0' to 'gradU_0').
     """
@@ -108,6 +109,14 @@ def profiles(case_dir):
         vv       = 2.0 / 3.0 * k - 2.0 * nu_t * S_yy
         ww       = 2.0 / 3.0 * k                       # S_zz = 0 in 2-D
         minus_uv = 2.0 * nu_t * S_xy                   # -<u'v'> = 2 nu_t S_xy
+
+        # -- Reynolds-stress model (EB-RSM): R is solved and sampled, so take the stresses directly
+        #    OpenFOAM symmTensor columns: R_0..R_5 = xx xy xz yy yz zz
+        if "R_0" in d.dtype.names:
+            uu       = d["R_0"]
+            vv       = d["R_3"]
+            ww       = d["R_5"]
+            minus_uv = -d["R_1"]
 
         xB = np.full(len(y), float(n))
         blocks.append(np.column_stack([xB, y, Ux, Uy, k, uu, vv, ww, minus_uv, nu_t]))
