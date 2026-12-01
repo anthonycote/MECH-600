@@ -50,7 +50,8 @@ echo "-> joining results"; reconstructPar > log.reconstructPar 2>&1
 #   sampleWalls  wall shear stress, both walls -> postProcessing/sampleWalls/
 echo "-> sampling (lines x/B = 1..9, walls)"
 postProcess -latestTime -func 'grad(U)'                    > log.gradU  2>&1
-postProcess -latestTime -funcs '(sampleLines sampleWalls)' > log.sample 2>&1
+postProcess -latestTime -func sampleLines    > log.sample 2>&1   # profiles: final solution
+postProcess -noZero     -func sampleWalls   >> log.sample 2>&1   # walls: every saved time (for x_R history)
 
 # one line per run for the cost table
 cells=$(awk '/cells:/{print $2; exit}' log.checkMesh)

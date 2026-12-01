@@ -40,9 +40,7 @@ SIMPLE
 
     residualControl
     {
-        p               5e-5;
-        U               2e-5;
-        "(k|epsilon|omega|f|v2)" 2e-5;
+        // empty: run to endTime; convergence judged by C_f,max and x_R being steady
     }
 }
 
