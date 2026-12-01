@@ -1,0 +1,3076 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v2412 OPENFOAM=2412 version=v2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -parallel
+Date   : Dec 01 2026
+Time   : 00:31:22
+Host   : cpupool3.int.mech501.calculquebec.cloud
+PID    : 55019
+I/O    : uncollated
+Case   : /home/anthonycote/MECH-600/Simulations/Mesh_Independence_Study/Cases/B_SST_WF/Coarse
+nProcs : 8
+Hosts  :
+(
+    (cpupool3.int.mech501.calculquebec.cloud 8)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    maxCommsSize       : 0
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 5e-05
+    field U	 tolerance 2e-05
+    field "(k|epsilon|omega|f|v2)"	 tolerance 2e-05
+
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+No finite volume options present
+
+Starting time loop
+
+wallShearStress wallShearStress:
+    processing (2) wall patches:
+        topWall
+        bottomWall
+
+Time = 1
+
+smoothSolver:  Solving for Ux, Initial residual = 1, Final residual = 0.0633833, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 1, Final residual = 0.0260661, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.0608533, No Iterations 8
+time step continuity errors : sum local = 0.000467582, global = -8.01136e-07, cumulative = -8.01136e-07
+smoothSolver:  Solving for omega, Initial residual = 0.298831, Final residual = 0.018852, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 0.0838132, No Iterations 2
+ExecutionTime = 0.13 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00324564 in cell 157 at location (-0.59875 2 0.05) on processor 0
+
+Time = 2
+
+smoothSolver:  Solving for Ux, Initial residual = 0.166802, Final residual = 0.00799534, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.286169, Final residual = 0.0280516, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0966413, Final residual = 0.00686507, No Iterations 4
+time step continuity errors : sum local = 0.00231864, global = -6.20663e-06, cumulative = -7.00777e-06
+smoothSolver:  Solving for omega, Initial residual = 0.324024, Final residual = 0.00998299, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.744786, Final residual = 0.0326029, No Iterations 2
+ExecutionTime = 0.13 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00302066 in cell 174 at location (0.59875 2 0.05) on processor 4
+
+Time = 3
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0614069, Final residual = 0.00344007, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.225791, Final residual = 0.0164337, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0963808, Final residual = 0.00651872, No Iterations 4
+time step continuity errors : sum local = 0.0013667, global = 7.28038e-05, cumulative = 6.5796e-05
+smoothSolver:  Solving for omega, Initial residual = 0.24969, Final residual = 0.0120387, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.387521, Final residual = 0.019082, No Iterations 2
+ExecutionTime = 0.15 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00349818 in cell 157 at location (-0.59875 2 0.05) on processor 0
+
+Time = 4
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0635793, Final residual = 0.00363225, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.207552, Final residual = 0.0104971, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.134613, Final residual = 0.0100767, No Iterations 4
+time step continuity errors : sum local = 0.00176626, global = 3.38688e-05, cumulative = 9.96648e-05
+smoothSolver:  Solving for omega, Initial residual = 0.210262, Final residual = 0.0093518, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.336558, Final residual = 0.0172759, No Iterations 2
+ExecutionTime = 0.15 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00265716 in cell 174 at location (0.59875 2 0.05) on processor 4
+
+Time = 5
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0530545, Final residual = 0.00395435, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.160087, Final residual = 0.00670749, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.254534, Final residual = 0.0180858, No Iterations 3
+time step continuity errors : sum local = 0.00287425, global = 1.24456e-05, cumulative = 0.00011211
+smoothSolver:  Solving for omega, Initial residual = 0.154609, Final residual = 0.00693161, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.230776, Final residual = 0.0111983, No Iterations 2
+ExecutionTime = 0.16 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0029366 in cell 166 at location (-0.185185 0 0.05) on processor 0
+
+Time = 6
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0528259, Final residual = 0.00352061, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.119343, Final residual = 0.0103348, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.232539, Final residual = 0.0203401, No Iterations 3
+time step continuity errors : sum local = 0.00345728, global = 1.40655e-06, cumulative = 0.000113517
+smoothSolver:  Solving for omega, Initial residual = 0.100238, Final residual = 0.00502214, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.16982, Final residual = 0.0087238, No Iterations 2
+ExecutionTime = 0.16 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00337522 in cell 168 at location (-0.111111 0 0.05) on processor 0
+
+Time = 7
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0436449, Final residual = 0.00303136, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0827397, Final residual = 0.00530649, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.162347, Final residual = 0.0137364, No Iterations 4
+time step continuity errors : sum local = 0.00256663, global = 4.0564e-08, cumulative = 0.000113558
+smoothSolver:  Solving for omega, Initial residual = 0.073472, Final residual = 0.00361573, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.12264, Final residual = 0.00661848, No Iterations 2
+ExecutionTime = 0.16 s  ClockTime = 1 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00373196 in cell 38 at location (-0.59875 0 0.05) on processor 0
+
+Time = 8
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0412297, Final residual = 0.00276559, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0637518, Final residual = 0.00350811, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.112207, Final residual = 0.00936863, No Iterations 5
+time step continuity errors : sum local = 0.00196498, global = 1.71118e-05, cumulative = 0.000130669
+smoothSolver:  Solving for omega, Initial residual = 0.0513358, Final residual = 0.00261835, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0938202, Final residual = 0.00536426, No Iterations 2
+ExecutionTime = 0.17 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00377463 in cell 38 at location (-0.59875 0 0.05) on processor 0
+
+Time = 9
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0385936, Final residual = 0.00257923, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0526202, Final residual = 0.00292464, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.108349, Final residual = 0.00973568, No Iterations 4
+time step continuity errors : sum local = 0.0021181, global = 3.77076e-05, cumulative = 0.000168377
+smoothSolver:  Solving for omega, Initial residual = 0.0364347, Final residual = 0.00194235, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0712974, Final residual = 0.00426761, No Iterations 2
+ExecutionTime = 0.17 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00358479 in cell 38 at location (-0.59875 0 0.05) on processor 0
+
+Time = 10
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0336669, Final residual = 0.00228355, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0475823, Final residual = 0.00275327, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.092842, Final residual = 0.00792799, No Iterations 5
+time step continuity errors : sum local = 0.00176459, global = 1.06782e-05, cumulative = 0.000179055
+smoothSolver:  Solving for omega, Initial residual = 0.0286104, Final residual = 0.00156991, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0594396, Final residual = 0.00350649, No Iterations 2
+ExecutionTime = 0.18 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00343666 in cell 52 at location (0.59875 0 0.05) on processor 4
+
+Time = 11
+
+smoothSolver:  Solving for Ux, Initial residual = 0.031002, Final residual = 0.00205295, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0443095, Final residual = 0.00222429, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0749114, Final residual = 0.00658732, No Iterations 4
+time step continuity errors : sum local = 0.00169497, global = -3.05438e-06, cumulative = 0.000176001
+smoothSolver:  Solving for omega, Initial residual = 0.0220743, Final residual = 0.00128977, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0524659, Final residual = 0.00311494, No Iterations 2
+ExecutionTime = 0.18 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00334866 in cell 55 at location (1.19125 0 0.05) on processor 4
+
+Time = 12
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0300281, Final residual = 0.00189335, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0404781, Final residual = 0.00203182, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0682653, Final residual = 0.00644528, No Iterations 4
+time step continuity errors : sum local = 0.00170994, global = -1.78212e-06, cumulative = 0.000174219
+smoothSolver:  Solving for omega, Initial residual = 0.0188671, Final residual = 0.00107134, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0455974, Final residual = 0.0026384, No Iterations 2
+ExecutionTime = 0.19 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00334289 in cell 56 at location (1.38875 0 0.05) on processor 4
+
+Time = 13
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0291971, Final residual = 0.00179531, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0366759, Final residual = 0.00180374, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0636928, Final residual = 0.005594, No Iterations 4
+time step continuity errors : sum local = 0.00154223, global = 9.99237e-06, cumulative = 0.000184211
+smoothSolver:  Solving for omega, Initial residual = 0.015844, Final residual = 0.000899843, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0407008, Final residual = 0.00234565, No Iterations 2
+ExecutionTime = 0.2 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00336511 in cell 57 at location (1.58625 0 0.05) on processor 4
+
+Time = 14
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0287489, Final residual = 0.00175905, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0327595, Final residual = 0.00167843, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0605654, Final residual = 0.00600181, No Iterations 3
+time step continuity errors : sum local = 0.00171389, global = 2.09298e-05, cumulative = 0.000205141
+smoothSolver:  Solving for omega, Initial residual = 0.0138344, Final residual = 0.000777528, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0357744, Final residual = 0.00209573, No Iterations 2
+ExecutionTime = 0.2 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00337457 in cell 58 at location (1.78375 0 0.05) on processor 4
+
+Time = 15
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0283656, Final residual = 0.00170426, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0296885, Final residual = 0.00158677, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0565949, Final residual = 0.00552203, No Iterations 4
+time step continuity errors : sum local = 0.00162704, global = 1.38659e-05, cumulative = 0.000219007
+smoothSolver:  Solving for omega, Initial residual = 0.0116089, Final residual = 0.000703247, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0330325, Final residual = 0.00191337, No Iterations 2
+ExecutionTime = 0.21 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00340148 in cell 29 at location (-2.37625 0 0.05) on processor 0
+
+Time = 16
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0291354, Final residual = 0.0017436, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0278767, Final residual = 0.00142616, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0525659, Final residual = 0.00481039, No Iterations 3
+time step continuity errors : sum local = 0.00152246, global = 1.97093e-05, cumulative = 0.000238716
+smoothSolver:  Solving for omega, Initial residual = 0.0108664, Final residual = 0.000614747, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0296079, Final residual = 0.00165681, No Iterations 2
+ExecutionTime = 0.21 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00343103 in cell 28 at location (-2.57375 0 0.05) on processor 0
+
+Time = 17
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0292165, Final residual = 0.00164073, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0264363, Final residual = 0.00138207, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0507403, Final residual = 0.00467051, No Iterations 3
+time step continuity errors : sum local = 0.00151826, global = 2.75976e-05, cumulative = 0.000266314
+smoothSolver:  Solving for omega, Initial residual = 0.00914253, Final residual = 0.000551004, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0262955, Final residual = 0.00156606, No Iterations 2
+ExecutionTime = 0.22 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00344005 in cell 27 at location (-2.77125 0 0.05) on processor 0
+
+Time = 18
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0288271, Final residual = 0.00157998, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0236961, Final residual = 0.00123316, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.048174, Final residual = 0.00433687, No Iterations 3
+time step continuity errors : sum local = 0.00145721, global = 4.10661e-05, cumulative = 0.00030738
+smoothSolver:  Solving for omega, Initial residual = 0.00878963, Final residual = 0.000504751, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0247132, Final residual = 0.00146251, No Iterations 2
+ExecutionTime = 0.22 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00345371 in cell 27 at location (-2.77125 0 0.05) on processor 0
+
+Time = 19
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0286473, Final residual = 0.00153014, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0225126, Final residual = 0.00115756, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0463642, Final residual = 0.00397384, No Iterations 3
+time step continuity errors : sum local = 0.00138147, global = 6.02199e-05, cumulative = 0.0003676
+smoothSolver:  Solving for omega, Initial residual = 0.00759471, Final residual = 0.000433437, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0233072, Final residual = 0.00136177, No Iterations 2
+ExecutionTime = 0.23 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0034669 in cell 26 at location (-2.96875 0 0.05) on processor 0
+
+Time = 20
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0281721, Final residual = 0.00145205, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0214193, Final residual = 0.00108872, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0447409, Final residual = 0.00357011, No Iterations 3
+time step continuity errors : sum local = 0.00126238, global = 8.40188e-05, cumulative = 0.000451619
+smoothSolver:  Solving for omega, Initial residual = 0.00734088, Final residual = 0.000400968, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0212446, Final residual = 0.0012834, No Iterations 2
+ExecutionTime = 0.24 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00347286 in cell 26 at location (-2.96875 0 0.05) on processor 0
+
+Time = 21
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0272259, Final residual = 0.00136537, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0209338, Final residual = 0.00104855, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.042479, Final residual = 0.00367375, No Iterations 4
+time step continuity errors : sum local = 0.00131995, global = 2.6615e-05, cumulative = 0.000478234
+smoothSolver:  Solving for omega, Initial residual = 0.00687438, Final residual = 0.000385691, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0207665, Final residual = 0.00121446, No Iterations 2
+ExecutionTime = 0.24 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00348967 in cell 25 at location (-3.16625 0 0.05) on processor 0
+
+Time = 22
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0274696, Final residual = 0.0013303, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0211253, Final residual = 0.00109664, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0377767, Final residual = 0.00260178, No Iterations 3
+time step continuity errors : sum local = 0.00103462, global = -1.44244e-05, cumulative = 0.000463809
+smoothSolver:  Solving for omega, Initial residual = 0.00687493, Final residual = 0.000347488, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0197213, Final residual = 0.00118894, No Iterations 2
+ExecutionTime = 0.25 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00348484 in cell 24 at location (-3.36375 0 0.05) on processor 0
+
+Time = 23
+
+smoothSolver:  Solving for Ux, Initial residual = 0.025666, Final residual = 0.00124372, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0209691, Final residual = 0.0010129, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0360046, Final residual = 0.0023959, No Iterations 3
+time step continuity errors : sum local = 0.000971183, global = -4.89882e-05, cumulative = 0.000414821
+smoothSolver:  Solving for omega, Initial residual = 0.00634371, Final residual = 0.000331558, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0184431, Final residual = 0.00111502, No Iterations 2
+ExecutionTime = 0.25 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00350118 in cell 24 at location (-3.36375 0 0.05) on processor 0
+
+Time = 24
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0241442, Final residual = 0.00119779, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0201639, Final residual = 0.00107478, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0342618, Final residual = 0.00276676, No Iterations 3
+time step continuity errors : sum local = 0.0011325, global = -5.07044e-05, cumulative = 0.000364116
+smoothSolver:  Solving for omega, Initial residual = 0.00626508, Final residual = 0.00030469, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0180244, Final residual = 0.00108359, No Iterations 2
+ExecutionTime = 0.26 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00350593 in cell 66 at location (3.36375 0 0.05) on processor 4
+
+Time = 25
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0226756, Final residual = 0.0011831, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0201147, Final residual = 0.00114479, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0333865, Final residual = 0.00211964, No Iterations 3
+time step continuity errors : sum local = 0.000860365, global = -5.77001e-05, cumulative = 0.000306416
+smoothSolver:  Solving for omega, Initial residual = 0.0056103, Final residual = 0.000286444, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0172155, Final residual = 0.00103238, No Iterations 2
+ExecutionTime = 0.26 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00351405 in cell 66 at location (3.36375 0 0.05) on processor 4
+
+Time = 26
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0218099, Final residual = 0.00117928, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0194786, Final residual = 0.00112552, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0319655, Final residual = 0.00201871, No Iterations 3
+time step continuity errors : sum local = 0.000827856, global = -5.68438e-05, cumulative = 0.000249573
+smoothSolver:  Solving for omega, Initial residual = 0.00562509, Final residual = 0.000285587, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.016545, Final residual = 0.00100061, No Iterations 2
+ExecutionTime = 0.26 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00351177 in cell 67 at location (3.56125 0 0.05) on processor 4
+
+Time = 27
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0210874, Final residual = 0.00118434, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0188679, Final residual = 0.00113084, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0310309, Final residual = 0.00189195, No Iterations 3
+time step continuity errors : sum local = 0.000782682, global = -5.14286e-05, cumulative = 0.000198144
+smoothSolver:  Solving for omega, Initial residual = 0.0052037, Final residual = 0.000255413, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0159406, Final residual = 0.000957999, No Iterations 2
+ExecutionTime = 0.27 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0035152 in cell 67 at location (3.56125 0 0.05) on processor 4
+
+Time = 28
+
+smoothSolver:  Solving for Ux, Initial residual = 0.020585, Final residual = 0.00119468, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0186451, Final residual = 0.00114509, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0304993, Final residual = 0.00178696, No Iterations 3
+time step continuity errors : sum local = 0.000744535, global = -4.42775e-05, cumulative = 0.000153867
+smoothSolver:  Solving for omega, Initial residual = 0.00508642, Final residual = 0.000247232, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0147382, Final residual = 0.000895655, No Iterations 2
+ExecutionTime = 0.27 s  ClockTime = 2 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00351127 in cell 67 at location (3.56125 0 0.05) on processor 4
+
+Time = 29
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0204253, Final residual = 0.00120206, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0184612, Final residual = 0.00115265, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0300149, Final residual = 0.0017375, No Iterations 3
+time step continuity errors : sum local = 0.000729042, global = -3.49802e-05, cumulative = 0.000118886
+smoothSolver:  Solving for omega, Initial residual = 0.00462505, Final residual = 0.000236161, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0144217, Final residual = 0.000860991, No Iterations 2
+ExecutionTime = 0.3 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00351546 in cell 68 at location (3.75875 0 0.05) on processor 4
+
+Time = 30
+
+smoothSolver:  Solving for Ux, Initial residual = 0.020249, Final residual = 0.00121545, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0183049, Final residual = 0.00114708, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0294649, Final residual = 0.0016643, No Iterations 3
+time step continuity errors : sum local = 0.000703194, global = -2.47887e-05, cumulative = 9.40976e-05
+smoothSolver:  Solving for omega, Initial residual = 0.00461754, Final residual = 0.000227274, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0134813, Final residual = 0.000821213, No Iterations 2
+ExecutionTime = 0.3 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00350369 in cell 68 at location (3.75875 0 0.05) on processor 4
+
+Time = 31
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0201576, Final residual = 0.00121568, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0182282, Final residual = 0.00113975, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0289961, Final residual = 0.00161397, No Iterations 3
+time step continuity errors : sum local = 0.000686079, global = -1.41867e-05, cumulative = 7.9911e-05
+smoothSolver:  Solving for omega, Initial residual = 0.00417612, Final residual = 0.000215492, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0128782, Final residual = 0.000788771, No Iterations 2
+ExecutionTime = 0.31 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00348527 in cell 69 at location (3.95625 0 0.05) on processor 4
+
+Time = 32
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0199735, Final residual = 0.00121656, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0178318, Final residual = 0.00112897, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0287034, Final residual = 0.00159026, No Iterations 3
+time step continuity errors : sum local = 0.000679317, global = -3.77164e-06, cumulative = 7.61393e-05
+smoothSolver:  Solving for omega, Initial residual = 0.00417917, Final residual = 0.000212771, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.012064, Final residual = 0.000745727, No Iterations 2
+ExecutionTime = 0.31 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00347972 in cell 69 at location (3.95625 0 0.05) on processor 4
+
+Time = 33
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0198616, Final residual = 0.00122236, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.017478, Final residual = 0.00111421, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.028209, Final residual = 0.00152883, No Iterations 3
+time step continuity errors : sum local = 0.000656184, global = 7.30842e-06, cumulative = 8.34478e-05
+smoothSolver:  Solving for omega, Initial residual = 0.00384914, Final residual = 0.000200702, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0115891, Final residual = 0.000720103, No Iterations 2
+ExecutionTime = 0.31 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0034685 in cell 69 at location (3.95625 0 0.05) on processor 4
+
+Time = 34
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0197122, Final residual = 0.00122241, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.017248, Final residual = 0.00110117, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0279241, Final residual = 0.001503, No Iterations 3
+time step continuity errors : sum local = 0.000647366, global = 1.83407e-05, cumulative = 0.000101788
+smoothSolver:  Solving for omega, Initial residual = 0.0038526, Final residual = 0.000199054, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0111962, Final residual = 0.000699837, No Iterations 2
+ExecutionTime = 0.32 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00345266 in cell 69 at location (3.95625 0 0.05) on processor 4
+
+Time = 35
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0195929, Final residual = 0.00121457, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0171144, Final residual = 0.00110165, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0275263, Final residual = 0.00152406, No Iterations 3
+time step continuity errors : sum local = 0.000657348, global = 2.73118e-05, cumulative = 0.0001291
+smoothSolver:  Solving for omega, Initial residual = 0.00354749, Final residual = 0.000189084, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0107594, Final residual = 0.000680041, No Iterations 2
+ExecutionTime = 0.32 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00343685 in cell 70 at location (4.15375 0 0.05) on processor 4
+
+Time = 36
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0193497, Final residual = 0.00121499, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0168684, Final residual = 0.00110467, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0271952, Final residual = 0.00142628, No Iterations 3
+time step continuity errors : sum local = 0.000616328, global = 3.68361e-05, cumulative = 0.000165936
+smoothSolver:  Solving for omega, Initial residual = 0.00359282, Final residual = 0.000189573, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0102382, Final residual = 0.000653839, No Iterations 2
+ExecutionTime = 0.33 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00343054 in cell 70 at location (4.15375 0 0.05) on processor 4
+
+Time = 37
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0191457, Final residual = 0.00121745, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0166839, Final residual = 0.00110621, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0269024, Final residual = 0.00138994, No Iterations 3
+time step continuity errors : sum local = 0.00060137, global = 4.63422e-05, cumulative = 0.000212279
+smoothSolver:  Solving for omega, Initial residual = 0.0033055, Final residual = 0.000183179, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00995996, Final residual = 0.000642264, No Iterations 2
+ExecutionTime = 0.33 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00342255 in cell 70 at location (4.15375 0 0.05) on processor 4
+
+Time = 38
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0189437, Final residual = 0.00121361, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0165886, Final residual = 0.00110551, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0265653, Final residual = 0.00135211, No Iterations 3
+time step continuity errors : sum local = 0.000586045, global = 5.6184e-05, cumulative = 0.000268463
+smoothSolver:  Solving for omega, Initial residual = 0.0033681, Final residual = 0.000184871, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00961788, Final residual = 0.000629146, No Iterations 2
+ExecutionTime = 0.34 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00341057 in cell 70 at location (4.15375 0 0.05) on processor 4
+
+Time = 39
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0187897, Final residual = 0.00121186, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0164935, Final residual = 0.00111319, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0262837, Final residual = 0.00132217, No Iterations 3
+time step continuity errors : sum local = 0.000573266, global = 6.61128e-05, cumulative = 0.000334575
+smoothSolver:  Solving for omega, Initial residual = 0.00309154, Final residual = 0.000180349, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00919624, Final residual = 0.000612326, No Iterations 2
+ExecutionTime = 0.34 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00339743 in cell 70 at location (4.15375 0 0.05) on processor 4
+
+Time = 40
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0185969, Final residual = 0.00120851, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0164727, Final residual = 0.00112441, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0260895, Final residual = 0.00198792, No Iterations 3
+time step continuity errors : sum local = 0.00086085, global = 4.46258e-05, cumulative = 0.000379201
+smoothSolver:  Solving for omega, Initial residual = 0.00319605, Final residual = 0.000181315, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00892589, Final residual = 0.000590166, No Iterations 2
+ExecutionTime = 0.36 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00338947 in cell 71 at location (4.35125 0 0.05) on processor 4
+
+Time = 41
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0183963, Final residual = 0.00119509, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0164743, Final residual = 0.00114755, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0254454, Final residual = 0.00118163, No Iterations 3
+time step continuity errors : sum local = 0.000521925, global = 3.35147e-05, cumulative = 0.000412716
+smoothSolver:  Solving for omega, Initial residual = 0.00292523, Final residual = 0.00017261, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00865966, Final residual = 0.000580034, No Iterations 2
+ExecutionTime = 0.36 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00338493 in cell 71 at location (4.35125 0 0.05) on processor 4
+
+Time = 42
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0180666, Final residual = 0.00119526, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0164189, Final residual = 0.00113923, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0252178, Final residual = 0.00116731, No Iterations 3
+time step continuity errors : sum local = 0.000515578, global = 2.29124e-05, cumulative = 0.000435628
+smoothSolver:  Solving for omega, Initial residual = 0.00299789, Final residual = 0.00017589, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00844604, Final residual = 0.000565763, No Iterations 2
+ExecutionTime = 0.36 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00337909 in cell 71 at location (4.35125 0 0.05) on processor 4
+
+Time = 43
+
+smoothSolver:  Solving for Ux, Initial residual = 0.017847, Final residual = 0.0011905, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0162043, Final residual = 0.00113677, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0248379, Final residual = 0.00114008, No Iterations 3
+time step continuity errors : sum local = 0.000503347, global = 1.5061e-05, cumulative = 0.000450689
+smoothSolver:  Solving for omega, Initial residual = 0.00272645, Final residual = 0.000167783, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00805966, Final residual = 0.000546075, No Iterations 2
+ExecutionTime = 0.37 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00337041 in cell 71 at location (4.35125 0 0.05) on processor 4
+
+Time = 44
+
+smoothSolver:  Solving for Ux, Initial residual = 0.017674, Final residual = 0.00118858, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0161577, Final residual = 0.00114877, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0246443, Final residual = 0.00110995, No Iterations 3
+time step continuity errors : sum local = 0.000489372, global = 9.21354e-06, cumulative = 0.000459903
+smoothSolver:  Solving for omega, Initial residual = 0.0028297, Final residual = 0.000169608, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00781076, Final residual = 0.000527985, No Iterations 2
+ExecutionTime = 0.37 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00336093 in cell 71 at location (4.35125 0 0.05) on processor 4
+
+Time = 45
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0173977, Final residual = 0.00118176, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0160562, Final residual = 0.00115818, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0244568, Final residual = 0.00107856, No Iterations 3
+time step continuity errors : sum local = 0.000474465, global = 4.89188e-06, cumulative = 0.000464795
+smoothSolver:  Solving for omega, Initial residual = 0.002566, Final residual = 0.000159966, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00767866, Final residual = 0.000522659, No Iterations 2
+ExecutionTime = 0.38 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00335648 in cell 72 at location (4.54875 0 0.05) on processor 4
+
+Time = 46
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0170886, Final residual = 0.00117436, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0159929, Final residual = 0.00116507, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0241823, Final residual = 0.00105165, No Iterations 3
+time step continuity errors : sum local = 0.000461751, global = 1.74728e-06, cumulative = 0.000466542
+smoothSolver:  Solving for omega, Initial residual = 0.00268212, Final residual = 0.000161381, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00749263, Final residual = 0.00050859, No Iterations 2
+ExecutionTime = 0.38 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00335485 in cell 72 at location (4.54875 0 0.05) on processor 4
+
+Time = 47
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0168977, Final residual = 0.0011709, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0157924, Final residual = 0.00115709, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0239749, Final residual = 0.00103025, No Iterations 3
+time step continuity errors : sum local = 0.000451901, global = -5.3907e-07, cumulative = 0.000466003
+smoothSolver:  Solving for omega, Initial residual = 0.00243836, Final residual = 0.000148591, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00737681, Final residual = 0.000503747, No Iterations 2
+ExecutionTime = 0.39 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00334933 in cell 72 at location (4.54875 0 0.05) on processor 4
+
+Time = 48
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0166939, Final residual = 0.00116985, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0156707, Final residual = 0.00115744, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0237984, Final residual = 0.00102075, No Iterations 3
+time step continuity errors : sum local = 0.000446961, global = -2.26984e-06, cumulative = 0.000463733
+smoothSolver:  Solving for omega, Initial residual = 0.00256646, Final residual = 0.000148575, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00719119, Final residual = 0.000490441, No Iterations 2
+ExecutionTime = 0.39 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00334134 in cell 72 at location (4.54875 0 0.05) on processor 4
+
+Time = 49
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0165219, Final residual = 0.00116558, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0155544, Final residual = 0.00115394, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0237328, Final residual = 0.00101773, No Iterations 3
+time step continuity errors : sum local = 0.000444431, global = -3.72086e-06, cumulative = 0.000460012
+smoothSolver:  Solving for omega, Initial residual = 0.00231989, Final residual = 0.00014017, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00708035, Final residual = 0.000478248, No Iterations 2
+ExecutionTime = 0.39 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00333143 in cell 72 at location (4.54875 0 0.05) on processor 4
+
+Time = 50
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0162624, Final residual = 0.00115483, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0155047, Final residual = 0.0011523, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0235658, Final residual = 0.00101078, No Iterations 3
+time step continuity errors : sum local = 0.000440199, global = -5.08468e-06, cumulative = 0.000454928
+smoothSolver:  Solving for omega, Initial residual = 0.00246606, Final residual = 0.000141134, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00689121, Final residual = 0.000464021, No Iterations 2
+ExecutionTime = 0.4 s  ClockTime = 3 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00332699 in cell 73 at location (4.74625 0 0.05) on processor 4
+
+Time = 51
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0160211, Final residual = 0.0011448, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0153689, Final residual = 0.00114062, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0233622, Final residual = 0.00100708, No Iterations 3
+time step continuity errors : sum local = 0.00043744, global = -6.52464e-06, cumulative = 0.000448403
+smoothSolver:  Solving for omega, Initial residual = 0.00223377, Final residual = 0.000133872, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00685813, Final residual = 0.000464501, No Iterations 2
+ExecutionTime = 0.4 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00332348 in cell 73 at location (4.74625 0 0.05) on processor 4
+
+Time = 52
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0158369, Final residual = 0.00114027, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0151714, Final residual = 0.0011318, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0231609, Final residual = 0.000999612, No Iterations 3
+time step continuity errors : sum local = 0.000433646, global = -8.11294e-06, cumulative = 0.00044029
+smoothSolver:  Solving for omega, Initial residual = 0.00238828, Final residual = 0.000134954, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00669262, Final residual = 0.000453944, No Iterations 2
+ExecutionTime = 0.41 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00331596 in cell 73 at location (4.74625 0 0.05) on processor 4
+
+Time = 53
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0156603, Final residual = 0.00113802, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0150081, Final residual = 0.00111641, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0230645, Final residual = 0.000997572, No Iterations 3
+time step continuity errors : sum local = 0.000431796, global = -1.00763e-05, cumulative = 0.000430214
+smoothSolver:  Solving for omega, Initial residual = 0.00215319, Final residual = 0.000126528, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00662977, Final residual = 0.000448399, No Iterations 2
+ExecutionTime = 0.41 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00330625 in cell 73 at location (4.74625 0 0.05) on processor 4
+
+Time = 54
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0154886, Final residual = 0.00113435, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0148981, Final residual = 0.00110977, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0229439, Final residual = 0.000977833, No Iterations 3
+time step continuity errors : sum local = 0.00042214, global = -1.19499e-05, cumulative = 0.000418264
+smoothSolver:  Solving for omega, Initial residual = 0.00232625, Final residual = 0.00012971, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00648355, Final residual = 0.000434273, No Iterations 2
+ExecutionTime = 0.42 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00329537 in cell 74 at location (4.94375 0 0.05) on processor 4
+
+Time = 55
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0152648, Final residual = 0.00112288, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0147943, Final residual = 0.00110172, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.022719, Final residual = 0.000957566, No Iterations 3
+time step continuity errors : sum local = 0.000412335, global = -1.34486e-05, cumulative = 0.000404815
+smoothSolver:  Solving for omega, Initial residual = 0.00210537, Final residual = 0.000123346, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00632086, Final residual = 0.000416537, No Iterations 2
+ExecutionTime = 0.42 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00329146 in cell 74 at location (4.94375 0 0.05) on processor 4
+
+Time = 56
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0151073, Final residual = 0.00111376, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0146806, Final residual = 0.00109216, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0225815, Final residual = 0.000948035, No Iterations 3
+time step continuity errors : sum local = 0.000407457, global = -1.49327e-05, cumulative = 0.000389883
+smoothSolver:  Solving for omega, Initial residual = 0.00228748, Final residual = 0.000126064, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00623638, Final residual = 0.000414021, No Iterations 2
+ExecutionTime = 0.43 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00328596 in cell 74 at location (4.94375 0 0.05) on processor 4
+
+Time = 57
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0149175, Final residual = 0.00111067, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0144571, Final residual = 0.00107808, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0223913, Final residual = 0.000932209, No Iterations 3
+time step continuity errors : sum local = 0.000400061, global = -1.6321e-05, cumulative = 0.000373562
+smoothSolver:  Solving for omega, Initial residual = 0.00207049, Final residual = 0.000119771, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00607628, Final residual = 0.000405943, No Iterations 2
+ExecutionTime = 0.43 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00327762 in cell 74 at location (4.94375 0 0.05) on processor 4
+
+Time = 58
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0147701, Final residual = 0.00111054, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0143683, Final residual = 0.0010685, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0222851, Final residual = 0.000925501, No Iterations 3
+time step continuity errors : sum local = 0.000396569, global = -1.74913e-05, cumulative = 0.00035607
+smoothSolver:  Solving for omega, Initial residual = 0.00228239, Final residual = 0.000123598, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00603558, Final residual = 0.00040376, No Iterations 2
+ExecutionTime = 0.44 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00326686 in cell 74 at location (4.94375 0 0.05) on processor 4
+
+Time = 59
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0146349, Final residual = 0.00110801, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0142427, Final residual = 0.00105565, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0221775, Final residual = 0.000922629, No Iterations 3
+time step continuity errors : sum local = 0.000394521, global = -1.83738e-05, cumulative = 0.000337696
+smoothSolver:  Solving for omega, Initial residual = 0.00208896, Final residual = 0.000118514, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00594795, Final residual = 0.000398762, No Iterations 2
+ExecutionTime = 0.44 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0032548 in cell 74 at location (4.94375 0 0.05) on processor 4
+
+Time = 60
+
+smoothSolver:  Solving for Ux, Initial residual = 0.014444, Final residual = 0.00110191, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0141292, Final residual = 0.00105146, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.021972, Final residual = 0.000919015, No Iterations 3
+time step continuity errors : sum local = 0.000392243, global = -1.89789e-05, cumulative = 0.000318718
+smoothSolver:  Solving for omega, Initial residual = 0.00229214, Final residual = 0.000122513, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0058284, Final residual = 0.000389339, No Iterations 2
+ExecutionTime = 0.45 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00324939 in cell 75 at location (5.14125 0 0.05) on processor 4
+
+Time = 61
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0143499, Final residual = 0.00110105, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0140069, Final residual = 0.00103974, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0218512, Final residual = 0.000915686, No Iterations 3
+time step continuity errors : sum local = 0.000390275, global = -1.93014e-05, cumulative = 0.000299416
+smoothSolver:  Solving for omega, Initial residual = 0.00207925, Final residual = 0.000116462, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00571693, Final residual = 0.000386431, No Iterations 2
+ExecutionTime = 0.45 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00324274 in cell 75 at location (5.14125 0 0.05) on processor 4
+
+Time = 62
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0141866, Final residual = 0.00110284, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0138296, Final residual = 0.00103122, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0216372, Final residual = 0.000910313, No Iterations 3
+time step continuity errors : sum local = 0.000387482, global = -1.93361e-05, cumulative = 0.00028008
+smoothSolver:  Solving for omega, Initial residual = 0.00219582, Final residual = 0.000120151, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00569012, Final residual = 0.000384641, No Iterations 2
+ExecutionTime = 0.46 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00323501 in cell 75 at location (5.14125 0 0.05) on processor 4
+
+Time = 63
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0140621, Final residual = 0.00110644, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0137197, Final residual = 0.00102147, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0215333, Final residual = 0.000923387, No Iterations 3
+time step continuity errors : sum local = 0.000392585, global = -1.84229e-05, cumulative = 0.000261657
+smoothSolver:  Solving for omega, Initial residual = 0.00200309, Final residual = 0.000113912, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00555984, Final residual = 0.000377409, No Iterations 2
+ExecutionTime = 0.47 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00322447 in cell 75 at location (5.14125 0 0.05) on processor 4
+
+Time = 64
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0139252, Final residual = 0.0011105, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0136495, Final residual = 0.00101542, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0214107, Final residual = 0.000901247, No Iterations 3
+time step continuity errors : sum local = 0.000382675, global = -1.72014e-05, cumulative = 0.000244456
+smoothSolver:  Solving for omega, Initial residual = 0.00224648, Final residual = 0.000119356, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00551082, Final residual = 0.000372495, No Iterations 2
+ExecutionTime = 0.47 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0032129 in cell 75 at location (5.14125 0 0.05) on processor 4
+
+Time = 65
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0137788, Final residual = 0.00111158, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0134732, Final residual = 0.001002, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0212423, Final residual = 0.000894842, No Iterations 3
+time step continuity errors : sum local = 0.00037936, global = -1.57357e-05, cumulative = 0.00022872
+smoothSolver:  Solving for omega, Initial residual = 0.00205243, Final residual = 0.000111745, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00550511, Final residual = 0.000374618, No Iterations 2
+ExecutionTime = 0.48 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00320716 in cell 76 at location (5.33875 0 0.05) on processor 4
+
+Time = 66
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0136595, Final residual = 0.00111435, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0134124, Final residual = 0.000991181, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0211414, Final residual = 0.000893384, No Iterations 3
+time step continuity errors : sum local = 0.000378343, global = -1.40727e-05, cumulative = 0.000214647
+smoothSolver:  Solving for omega, Initial residual = 0.00216117, Final residual = 0.000115659, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00535358, Final residual = 0.00036545, No Iterations 2
+ExecutionTime = 0.48 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00320113 in cell 76 at location (5.33875 0 0.05) on processor 4
+
+Time = 67
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0135207, Final residual = 0.00112261, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0132921, Final residual = 0.000978609, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0209407, Final residual = 0.000891703, No Iterations 3
+time step continuity errors : sum local = 0.000377305, global = -1.21954e-05, cumulative = 0.000202452
+smoothSolver:  Solving for omega, Initial residual = 0.00199931, Final residual = 0.000108811, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00535217, Final residual = 0.00036578, No Iterations 2
+ExecutionTime = 0.48 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00319346 in cell 76 at location (5.33875 0 0.05) on processor 4
+
+Time = 68
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0134051, Final residual = 0.00112903, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0132249, Final residual = 0.000965638, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0208372, Final residual = 0.00089033, No Iterations 3
+time step continuity errors : sum local = 0.000376294, global = -1.00663e-05, cumulative = 0.000192386
+smoothSolver:  Solving for omega, Initial residual = 0.00224727, Final residual = 0.000111051, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00529419, Final residual = 0.000359922, No Iterations 2
+ExecutionTime = 0.49 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00318482 in cell 76 at location (5.33875 0 0.05) on processor 4
+
+Time = 69
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0132841, Final residual = 0.00113162, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0131574, Final residual = 0.000957187, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0207636, Final residual = 0.000888707, No Iterations 3
+time step continuity errors : sum local = 0.000375203, global = -7.65841e-06, cumulative = 0.000184727
+smoothSolver:  Solving for omega, Initial residual = 0.00196476, Final residual = 0.000103178, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0052173, Final residual = 0.000358248, No Iterations 2
+ExecutionTime = 0.49 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00317436 in cell 76 at location (5.33875 0 0.05) on processor 4
+
+Time = 70
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0131709, Final residual = 0.00113135, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0131004, Final residual = 0.000947594, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0206323, Final residual = 0.000884578, No Iterations 3
+time step continuity errors : sum local = 0.000372942, global = -4.96265e-06, cumulative = 0.000179765
+smoothSolver:  Solving for omega, Initial residual = 0.00206878, Final residual = 0.000109376, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00513425, Final residual = 0.000352759, No Iterations 2
+ExecutionTime = 0.5 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00316563 in cell 77 at location (5.53625 0 0.05) on processor 4
+
+Time = 71
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0130508, Final residual = 0.00113582, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0130811, Final residual = 0.000937876, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0205752, Final residual = 0.000880574, No Iterations 3
+time step continuity errors : sum local = 0.00037091, global = -1.93835e-06, cumulative = 0.000177826
+smoothSolver:  Solving for omega, Initial residual = 0.00192196, Final residual = 0.000101949, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00514361, Final residual = 0.000354333, No Iterations 2
+ExecutionTime = 0.51 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00316011 in cell 77 at location (5.53625 0 0.05) on processor 4
+
+Time = 72
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0129608, Final residual = 0.0011402, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.01299, Final residual = 0.000927803, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0204399, Final residual = 0.000876203, No Iterations 3
+time step continuity errors : sum local = 0.000368605, global = 1.43214e-06, cumulative = 0.000179258
+smoothSolver:  Solving for omega, Initial residual = 0.00216126, Final residual = 0.000104587, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00504706, Final residual = 0.000341647, No Iterations 2
+ExecutionTime = 0.51 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315427 in cell 61 at location (2.37625 0 0.05) on processor 4
+
+Time = 73
+
+smoothSolver:  Solving for Ux, Initial residual = 0.012845, Final residual = 0.00114359, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0129168, Final residual = 0.000922012, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.020327, Final residual = 0.000869733, No Iterations 3
+time step continuity errors : sum local = 0.000365374, global = 5.1061e-06, cumulative = 0.000184364
+smoothSolver:  Solving for omega, Initial residual = 0.00188801, Final residual = 9.86029e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00500583, Final residual = 0.000338072, No Iterations 2
+ExecutionTime = 0.52 s  ClockTime = 4 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031538 in cell 61 at location (2.37625 0 0.05) on processor 4
+
+Time = 74
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0127322, Final residual = 0.00114484, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.012834, Final residual = 0.000915606, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0202592, Final residual = 0.000862631, No Iterations 3
+time step continuity errors : sum local = 0.000362098, global = 9.01545e-06, cumulative = 0.00019338
+smoothSolver:  Solving for omega, Initial residual = 0.00199622, Final residual = 0.00010436, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00491901, Final residual = 0.000333073, No Iterations 2
+ExecutionTime = 0.52 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315307 in cell 62 at location (2.57375 0 0.05) on processor 4
+
+Time = 75
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0126206, Final residual = 0.00114584, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0127783, Final residual = 0.000910742, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.020116, Final residual = 0.000874949, No Iterations 3
+time step continuity errors : sum local = 0.000366877, global = 1.33764e-05, cumulative = 0.000206756
+smoothSolver:  Solving for omega, Initial residual = 0.00186356, Final residual = 9.84591e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0049283, Final residual = 0.000333311, No Iterations 2
+ExecutionTime = 0.53 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315287 in cell 62 at location (2.57375 0 0.05) on processor 4
+
+Time = 76
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0125341, Final residual = 0.0011474, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0127116, Final residual = 0.000905197, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0200121, Final residual = 0.000871345, No Iterations 3
+time step continuity errors : sum local = 0.000365093, global = 1.77966e-05, cumulative = 0.000224553
+smoothSolver:  Solving for omega, Initial residual = 0.00210873, Final residual = 0.000100965, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00487179, Final residual = 0.000330665, No Iterations 2
+ExecutionTime = 0.53 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315246 in cell 62 at location (2.57375 0 0.05) on processor 4
+
+Time = 77
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0124239, Final residual = 0.00115125, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.012593, Final residual = 0.000902306, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0198973, Final residual = 0.000873578, No Iterations 3
+time step continuity errors : sum local = 0.000365466, global = 2.20736e-05, cumulative = 0.000246627
+smoothSolver:  Solving for omega, Initial residual = 0.0018406, Final residual = 9.51838e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00481429, Final residual = 0.000326786, No Iterations 2
+ExecutionTime = 0.53 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315181 in cell 62 at location (2.57375 0 0.05) on processor 4
+
+Time = 78
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0122919, Final residual = 0.00115518, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0124842, Final residual = 0.000897505, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0197842, Final residual = 0.000879494, No Iterations 3
+time step continuity errors : sum local = 0.000367419, global = 2.61141e-05, cumulative = 0.000272741
+smoothSolver:  Solving for omega, Initial residual = 0.00195257, Final residual = 0.000101465, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00472912, Final residual = 0.000318238, No Iterations 2
+ExecutionTime = 0.54 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315087 in cell 62 at location (2.57375 0 0.05) on processor 4
+
+Time = 79
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0121914, Final residual = 0.0011585, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0124252, Final residual = 0.000894896, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0196633, Final residual = 0.000886276, No Iterations 3
+time step continuity errors : sum local = 0.000369797, global = 2.99648e-05, cumulative = 0.000302705
+smoothSolver:  Solving for omega, Initial residual = 0.00182561, Final residual = 9.588e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00472604, Final residual = 0.000318471, No Iterations 2
+ExecutionTime = 0.54 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00315004 in cell 63 at location (2.77125 0 0.05) on processor 4
+
+Time = 80
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0121004, Final residual = 0.00116153, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0123287, Final residual = 0.000893614, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0195248, Final residual = 0.000896337, No Iterations 3
+time step continuity errors : sum local = 0.000373538, global = 3.3687e-05, cumulative = 0.000336393
+smoothSolver:  Solving for omega, Initial residual = 0.00208073, Final residual = 9.89133e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00468091, Final residual = 0.000312909, No Iterations 2
+ExecutionTime = 0.55 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314923 in cell 63 at location (2.77125 0 0.05) on processor 4
+
+Time = 81
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0120412, Final residual = 0.00116188, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0122426, Final residual = 0.000893105, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0194073, Final residual = 0.00143267, No Iterations 3
+time step continuity errors : sum local = 0.000596564, global = 2.42299e-05, cumulative = 0.000360622
+smoothSolver:  Solving for omega, Initial residual = 0.00181225, Final residual = 9.3115e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00466947, Final residual = 0.000315887, No Iterations 2
+ExecutionTime = 0.55 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314844 in cell 63 at location (2.77125 0 0.05) on processor 4
+
+Time = 82
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0120508, Final residual = 0.00117082, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0121622, Final residual = 0.000896535, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0191653, Final residual = 0.00091506, No Iterations 3
+time step continuity errors : sum local = 0.000384601, global = 1.99224e-05, cumulative = 0.000380545
+smoothSolver:  Solving for omega, Initial residual = 0.00192761, Final residual = 9.94036e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00461416, Final residual = 0.000311204, No Iterations 2
+ExecutionTime = 0.56 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314736 in cell 63 at location (2.77125 0 0.05) on processor 4
+
+Time = 83
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0118796, Final residual = 0.00116777, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.011973, Final residual = 0.000893216, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0189816, Final residual = 0.00090204, No Iterations 3
+time step continuity errors : sum local = 0.000378411, global = 1.59552e-05, cumulative = 0.0003965
+smoothSolver:  Solving for omega, Initial residual = 0.00181235, Final residual = 9.29967e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00457415, Final residual = 0.000309363, No Iterations 2
+ExecutionTime = 0.56 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314613 in cell 63 at location (2.77125 0 0.05) on processor 4
+
+Time = 84
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0117406, Final residual = 0.00116276, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0118436, Final residual = 0.000896062, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0188173, Final residual = 0.000894252, No Iterations 3
+time step continuity errors : sum local = 0.000374826, global = 1.41951e-05, cumulative = 0.000410695
+smoothSolver:  Solving for omega, Initial residual = 0.00204176, Final residual = 9.61243e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00454593, Final residual = 0.0003068, No Iterations 2
+ExecutionTime = 0.57 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314477 in cell 64 at location (2.96875 0 0.05) on processor 4
+
+Time = 85
+
+smoothSolver:  Solving for Ux, Initial residual = 0.011632, Final residual = 0.00115981, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0117183, Final residual = 0.000900568, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0186375, Final residual = 0.000887906, No Iterations 3
+time step continuity errors : sum local = 0.000371764, global = 1.41988e-05, cumulative = 0.000424894
+smoothSolver:  Solving for omega, Initial residual = 0.00177721, Final residual = 9.03913e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00449097, Final residual = 0.000305538, No Iterations 2
+ExecutionTime = 0.57 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314318 in cell 64 at location (2.96875 0 0.05) on processor 4
+
+Time = 86
+
+smoothSolver:  Solving for Ux, Initial residual = 0.011568, Final residual = 0.000458131, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0116287, Final residual = 0.000899402, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0188508, Final residual = 0.000944649, No Iterations 3
+time step continuity errors : sum local = 0.000394976, global = 1.58106e-05, cumulative = 0.000440705
+smoothSolver:  Solving for omega, Initial residual = 0.00189084, Final residual = 9.67343e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00439941, Final residual = 0.000300651, No Iterations 2
+ExecutionTime = 0.57 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314119 in cell 64 at location (2.96875 0 0.05) on processor 4
+
+Time = 87
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0114964, Final residual = 0.00112652, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0115366, Final residual = 0.000911136, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.018071, Final residual = 0.000830714, No Iterations 3
+time step continuity errors : sum local = 0.000346614, global = 1.90718e-05, cumulative = 0.000459776
+smoothSolver:  Solving for omega, Initial residual = 0.00175779, Final residual = 9.00426e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00442161, Final residual = 0.000302408, No Iterations 2
+ExecutionTime = 0.59 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00313921 in cell 64 at location (2.96875 0 0.05) on processor 4
+
+Time = 88
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0113554, Final residual = 0.000454772, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.011496, Final residual = 0.000925052, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0187251, Final residual = 0.000915205, No Iterations 3
+time step continuity errors : sum local = 0.000381244, global = 2.34681e-05, cumulative = 0.000483245
+smoothSolver:  Solving for omega, Initial residual = 0.0020152, Final residual = 9.41449e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00437647, Final residual = 0.000299826, No Iterations 2
+ExecutionTime = 0.59 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00313932 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 89
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0112685, Final residual = 0.00112088, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0112633, Final residual = 0.000913923, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0177127, Final residual = 0.00122248, No Iterations 3
+time step continuity errors : sum local = 0.000508398, global = 1.93121e-05, cumulative = 0.000502557
+smoothSolver:  Solving for omega, Initial residual = 0.00173958, Final residual = 8.75334e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00436689, Final residual = 0.000300599, No Iterations 2
+ExecutionTime = 0.6 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00313985 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 90
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0112153, Final residual = 0.000451848, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0112926, Final residual = 0.000931896, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0182505, Final residual = 0.00089112, No Iterations 3
+time step continuity errors : sum local = 0.000373678, global = 1.74163e-05, cumulative = 0.000519973
+smoothSolver:  Solving for omega, Initial residual = 0.00186271, Final residual = 9.44624e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00430548, Final residual = 0.000297825, No Iterations 2
+ExecutionTime = 0.6 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031402 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 91
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0110568, Final residual = 0.000438379, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.011059, Final residual = 0.000909526, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0176216, Final residual = 0.000845507, No Iterations 3
+time step continuity errors : sum local = 0.000353855, global = 1.5795e-05, cumulative = 0.000535768
+smoothSolver:  Solving for omega, Initial residual = 0.00172091, Final residual = 8.76377e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0042708, Final residual = 0.000295299, No Iterations 2
+ExecutionTime = 0.61 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314034 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 92
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0109234, Final residual = 0.000430868, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0110083, Final residual = 0.000939218, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0175512, Final residual = 0.000835685, No Iterations 3
+time step continuity errors : sum local = 0.000349143, global = 1.62399e-05, cumulative = 0.000552008
+smoothSolver:  Solving for omega, Initial residual = 0.00195565, Final residual = 9.07457e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00425396, Final residual = 0.000292154, No Iterations 2
+ExecutionTime = 0.61 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314051 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 93
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0107788, Final residual = 0.000423435, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0108899, Final residual = 0.000943238, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0174086, Final residual = 0.000831495, No Iterations 3
+time step continuity errors : sum local = 0.00034671, global = 1.84889e-05, cumulative = 0.000570497
+smoothSolver:  Solving for omega, Initial residual = 0.00168923, Final residual = 8.52788e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00420895, Final residual = 0.000290953, No Iterations 2
+ExecutionTime = 0.61 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314071 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 94
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0106241, Final residual = 0.000416817, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0108015, Final residual = 0.00095133, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0172002, Final residual = 0.000821334, No Iterations 3
+time step continuity errors : sum local = 0.0003419, global = 2.21008e-05, cumulative = 0.000592598
+smoothSolver:  Solving for omega, Initial residual = 0.00180066, Final residual = 8.99315e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00415492, Final residual = 0.000289118, No Iterations 2
+ExecutionTime = 0.62 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314081 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 95
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0105022, Final residual = 0.000408845, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0107202, Final residual = 0.000955955, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0169922, Final residual = 0.000806083, No Iterations 3
+time step continuity errors : sum local = 0.000335303, global = 2.65169e-05, cumulative = 0.000619114
+smoothSolver:  Solving for omega, Initial residual = 0.00167451, Final residual = 8.49602e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00414831, Final residual = 0.000288518, No Iterations 2
+ExecutionTime = 0.63 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314089 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 96
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0103948, Final residual = 0.000400673, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0106225, Final residual = 0.000961508, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0169022, Final residual = 0.00127029, No Iterations 3
+time step continuity errors : sum local = 0.000527714, global = 1.98013e-05, cumulative = 0.000638916
+smoothSolver:  Solving for omega, Initial residual = 0.00191057, Final residual = 8.79014e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00412108, Final residual = 0.000285898, No Iterations 2
+ExecutionTime = 0.64 s  ClockTime = 5 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314102 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 97
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0103664, Final residual = 0.000391209, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0105534, Final residual = 0.000967452, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0167316, Final residual = 0.000781306, No Iterations 3
+time step continuity errors : sum local = 0.00032697, global = 1.62395e-05, cumulative = 0.000655155
+smoothSolver:  Solving for omega, Initial residual = 0.00163839, Final residual = 8.34213e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00408757, Final residual = 0.000283462, No Iterations 2
+ExecutionTime = 0.64 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314137 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 98
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0101365, Final residual = 0.00101332, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0104367, Final residual = 0.000974269, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0161579, Final residual = 0.000739615, No Iterations 3
+time step continuity errors : sum local = 0.000308665, global = 1.30841e-05, cumulative = 0.000668239
+smoothSolver:  Solving for omega, Initial residual = 0.00171314, Final residual = 8.70906e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00403824, Final residual = 0.000279362, No Iterations 2
+ExecutionTime = 0.65 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314165 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 99
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00996011, Final residual = 0.000371996, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0103257, Final residual = 0.000973598, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0165938, Final residual = 0.000806858, No Iterations 3
+time step continuity errors : sum local = 0.000335637, global = 1.12496e-05, cumulative = 0.000679489
+smoothSolver:  Solving for omega, Initial residual = 0.00161004, Final residual = 8.28022e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00403193, Final residual = 0.000277956, No Iterations 2
+ExecutionTime = 0.65 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314156 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 100
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00976785, Final residual = 0.000970906, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.0100742, Final residual = 0.000965765, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0155202, Final residual = 0.000722488, No Iterations 3
+time step continuity errors : sum local = 0.000299967, global = 1.09371e-05, cumulative = 0.000690426
+smoothSolver:  Solving for omega, Initial residual = 0.00181831, Final residual = 8.35312e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00396341, Final residual = 0.000273256, No Iterations 2
+ExecutionTime = 0.65 s  ClockTime = 6 s
+
+yPlus yPlus write:
+    writing field yPlus
+    patch topWall y+ : min = 22.6423, max = 94.3975, average = 41.3494
+    patch bottomWall y+ : min = 21.5008, max = 80.3504, average = 38.9625
+wallShearStress wallShearStress write:
+    writing field wallShearStress
+    min/max(topWall) = (-0.0016066 -0.000679644 0), (0.00158795 0.00032663 0)
+    min/max(bottomWall) = (-0.00308177 -0.000652351 0), (0.00307213 0.00173584 0)
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314144 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 101
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00962312, Final residual = 0.000350869, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0100639, Final residual = 0.000991729, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0161062, Final residual = 0.000784562, No Iterations 3
+time step continuity errors : sum local = 0.000325044, global = 1.15802e-05, cumulative = 0.000702006
+smoothSolver:  Solving for omega, Initial residual = 0.0015855, Final residual = 8.01491e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00391799, Final residual = 0.000271747, No Iterations 2
+ExecutionTime = 0.66 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314145 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 102
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00951118, Final residual = 0.000929479, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00981725, Final residual = 0.000973113, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.015239, Final residual = 0.000699133, No Iterations 3
+time step continuity errors : sum local = 0.000288831, global = 1.32073e-05, cumulative = 0.000715214
+smoothSolver:  Solving for omega, Initial residual = 0.00165623, Final residual = 8.28334e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00384742, Final residual = 0.000265152, No Iterations 2
+ExecutionTime = 0.67 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314148 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 103
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00934263, Final residual = 0.000933568, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00981956, Final residual = 0.000472023, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0154816, Final residual = 0.000698328, No Iterations 3
+time step continuity errors : sum local = 0.000287349, global = 1.54816e-05, cumulative = 0.000730695
+smoothSolver:  Solving for omega, Initial residual = 0.00152263, Final residual = 7.76119e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00384637, Final residual = 0.00026451, No Iterations 2
+ExecutionTime = 0.68 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314158 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 104
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00910232, Final residual = 0.000902014, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00950031, Final residual = 0.000941886, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0149559, Final residual = 0.000664195, No Iterations 3
+time step continuity errors : sum local = 0.00027218, global = 1.81295e-05, cumulative = 0.000748825
+smoothSolver:  Solving for omega, Initial residual = 0.00174894, Final residual = 7.96183e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00376756, Final residual = 0.000261236, No Iterations 2
+ExecutionTime = 0.68 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314167 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 105
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00897517, Final residual = 0.00088628, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00942389, Final residual = 0.000457663, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0147888, Final residual = 0.00064366, No Iterations 3
+time step continuity errors : sum local = 0.000262892, global = 2.09058e-05, cumulative = 0.000769731
+smoothSolver:  Solving for omega, Initial residual = 0.00148721, Final residual = 7.3865e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00372777, Final residual = 0.000257842, No Iterations 2
+ExecutionTime = 0.69 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314187 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 106
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00880974, Final residual = 0.000855856, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00918514, Final residual = 0.0004396, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.014504, Final residual = 0.000644786, No Iterations 3
+time step continuity errors : sum local = 0.00026267, global = 2.37586e-05, cumulative = 0.000793489
+smoothSolver:  Solving for omega, Initial residual = 0.0015736, Final residual = 7.76524e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00366758, Final residual = 0.000254163, No Iterations 2
+ExecutionTime = 0.69 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314217 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 107
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00865116, Final residual = 0.000835294, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00899218, Final residual = 0.000431289, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.014307, Final residual = 0.00103085, No Iterations 3
+time step continuity errors : sum local = 0.000418764, global = 1.4991e-05, cumulative = 0.00080848
+smoothSolver:  Solving for omega, Initial residual = 0.00143028, Final residual = 7.15283e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00363112, Final residual = 0.000250925, No Iterations 2
+ExecutionTime = 0.69 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314244 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 108
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00860205, Final residual = 0.000821672, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00884923, Final residual = 0.000419488, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0140125, Final residual = 0.000614104, No Iterations 3
+time step continuity errors : sum local = 0.00025079, global = 1.13874e-05, cumulative = 0.000819867
+smoothSolver:  Solving for omega, Initial residual = 0.0016589, Final residual = 7.39778e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00354693, Final residual = 0.000245756, No Iterations 2
+ExecutionTime = 0.7 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031428 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 109
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00834129, Final residual = 0.000793563, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00860397, Final residual = 0.000408186, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0136774, Final residual = 0.000630548, No Iterations 3
+time step continuity errors : sum local = 0.000256285, global = 8.10018e-06, cumulative = 0.000827968
+smoothSolver:  Solving for omega, Initial residual = 0.00139008, Final residual = 6.89418e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00345052, Final residual = 0.000240794, No Iterations 2
+ExecutionTime = 0.7 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314325 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 110
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00807734, Final residual = 0.000768088, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00842725, Final residual = 0.000403324, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0133486, Final residual = 0.000626393, No Iterations 3
+time step continuity errors : sum local = 0.000253229, global = 6.29162e-06, cumulative = 0.000834259
+smoothSolver:  Solving for omega, Initial residual = 0.00149653, Final residual = 7.29557e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00336473, Final residual = 0.000234791, No Iterations 2
+ExecutionTime = 0.71 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314369 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 111
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00787641, Final residual = 0.000741784, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00823867, Final residual = 0.000398501, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.013066, Final residual = 0.000613963, No Iterations 3
+time step continuity errors : sum local = 0.000246859, global = 5.73895e-06, cumulative = 0.000839998
+smoothSolver:  Solving for omega, Initial residual = 0.00134226, Final residual = 6.65553e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0033171, Final residual = 0.000232153, No Iterations 2
+ExecutionTime = 0.71 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314412 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 112
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00767987, Final residual = 0.000717707, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00803872, Final residual = 0.000390438, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.012763, Final residual = 0.000591802, No Iterations 3
+time step continuity errors : sum local = 0.000236868, global = 6.19359e-06, cumulative = 0.000846192
+smoothSolver:  Solving for omega, Initial residual = 0.00155258, Final residual = 6.9438e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0032488, Final residual = 0.000226456, No Iterations 2
+ExecutionTime = 0.71 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314459 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 113
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00748096, Final residual = 0.000696985, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00778197, Final residual = 0.000378845, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0124204, Final residual = 0.000564674, No Iterations 3
+time step continuity errors : sum local = 0.000224972, global = 7.35321e-06, cumulative = 0.000853545
+smoothSolver:  Solving for omega, Initial residual = 0.00129566, Final residual = 6.29395e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00318372, Final residual = 0.000223235, No Iterations 2
+ExecutionTime = 0.73 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314502 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 114
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00723737, Final residual = 0.000684793, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00753298, Final residual = 0.000364396, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0121114, Final residual = 0.000601311, No Iterations 3
+time step continuity errors : sum local = 0.000238276, global = 1.01492e-05, cumulative = 0.000863694
+smoothSolver:  Solving for omega, Initial residual = 0.00138006, Final residual = 6.737e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00309937, Final residual = 0.000216999, No Iterations 2
+ExecutionTime = 0.73 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314519 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 115
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00700929, Final residual = 0.000671176, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00730518, Final residual = 0.000348847, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.011815, Final residual = 0.000503706, No Iterations 3
+time step continuity errors : sum local = 0.000198488, global = 1.13922e-05, cumulative = 0.000875086
+smoothSolver:  Solving for omega, Initial residual = 0.00122634, Final residual = 6.07806e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00308307, Final residual = 0.000211553, No Iterations 2
+ExecutionTime = 0.74 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314518 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 116
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00680375, Final residual = 0.000653421, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00706807, Final residual = 0.000337145, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0115075, Final residual = 0.000483093, No Iterations 3
+time step continuity errors : sum local = 0.000189165, global = 1.23254e-05, cumulative = 0.000887412
+smoothSolver:  Solving for omega, Initial residual = 0.00142429, Final residual = 6.22643e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00296955, Final residual = 0.000205074, No Iterations 2
+ExecutionTime = 0.74 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314526 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 117
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00661265, Final residual = 0.000639036, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00689721, Final residual = 0.000325723, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0111747, Final residual = 0.000628314, No Iterations 3
+time step continuity errors : sum local = 0.000244513, global = 9.11519e-06, cumulative = 0.000896527
+smoothSolver:  Solving for omega, Initial residual = 0.00116248, Final residual = 5.59824e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00285779, Final residual = 0.000199168, No Iterations 2
+ExecutionTime = 0.74 s  ClockTime = 6 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314536 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 118
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00644022, Final residual = 0.000628388, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00671368, Final residual = 0.000670863, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0107705, Final residual = 0.000439306, No Iterations 3
+time step continuity errors : sum local = 0.000170724, global = 6.42169e-06, cumulative = 0.000902949
+smoothSolver:  Solving for omega, Initial residual = 0.00126318, Final residual = 6.00113e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00276452, Final residual = 0.000193885, No Iterations 2
+ExecutionTime = 0.75 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314536 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 119
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00620624, Final residual = 0.000611356, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00659494, Final residual = 0.000312299, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0104815, Final residual = 0.000431245, No Iterations 3
+time step continuity errors : sum local = 0.000166691, global = 4.23967e-06, cumulative = 0.000907188
+smoothSolver:  Solving for omega, Initial residual = 0.00111173, Final residual = 5.40879e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00270909, Final residual = 0.00018944, No Iterations 2
+ExecutionTime = 0.75 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314534 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 120
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00596345, Final residual = 0.000594825, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00631548, Final residual = 0.000290608, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0100221, Final residual = 0.000411452, No Iterations 3
+time step continuity errors : sum local = 0.000158213, global = 2.49422e-06, cumulative = 0.000909683
+smoothSolver:  Solving for omega, Initial residual = 0.00131883, Final residual = 5.61193e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0026375, Final residual = 0.000182984, No Iterations 2
+ExecutionTime = 0.76 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314531 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 121
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00573371, Final residual = 0.000231073, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00608496, Final residual = 0.000604463, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00973046, Final residual = 0.000406339, No Iterations 3
+time step continuity errors : sum local = 0.000155401, global = 9.43547e-07, cumulative = 0.000910626
+smoothSolver:  Solving for omega, Initial residual = 0.0010799, Final residual = 5.12617e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00256476, Final residual = 0.00018032, No Iterations 2
+ExecutionTime = 0.76 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314526 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 122
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00551293, Final residual = 0.000545824, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00595348, Final residual = 0.000268049, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00918857, Final residual = 0.000364084, No Iterations 3
+time step continuity errors : sum local = 0.000138416, global = -1.1451e-07, cumulative = 0.000910512
+smoothSolver:  Solving for omega, Initial residual = 0.00117291, Final residual = 5.44092e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00249922, Final residual = 0.000172822, No Iterations 2
+ExecutionTime = 0.77 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314513 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 123
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00531974, Final residual = 0.000219764, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0057233, Final residual = 0.000562934, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00908694, Final residual = 0.000363912, No Iterations 3
+time step continuity errors : sum local = 0.000137541, global = -1.10632e-06, cumulative = 0.000909405
+smoothSolver:  Solving for omega, Initial residual = 0.00103523, Final residual = 4.93719e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00245404, Final residual = 0.000169414, No Iterations 2
+ExecutionTime = 0.78 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031449 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 124
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00515356, Final residual = 0.000206607, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00550328, Final residual = 0.000544923, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00865805, Final residual = 0.000336219, No Iterations 3
+time step continuity errors : sum local = 0.000126239, global = -1.91837e-06, cumulative = 0.000907487
+smoothSolver:  Solving for omega, Initial residual = 0.00123682, Final residual = 5.13827e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00239017, Final residual = 0.00016461, No Iterations 2
+ExecutionTime = 0.79 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314473 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 125
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00499044, Final residual = 0.000496746, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00533807, Final residual = 0.000527282, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00825675, Final residual = 0.000823582, No Iterations 2
+time step continuity errors : sum local = 0.000307579, global = -2.6908e-06, cumulative = 0.000904796
+smoothSolver:  Solving for omega, Initial residual = 0.00101828, Final residual = 4.64991e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00234718, Final residual = 0.000162164, No Iterations 2
+ExecutionTime = 0.79 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314453 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 126
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00457709, Final residual = 0.000201017, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00506486, Final residual = 0.000483927, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00826973, Final residual = 0.000355555, No Iterations 3
+time step continuity errors : sum local = 0.000132124, global = -3.24742e-06, cumulative = 0.000901549
+smoothSolver:  Solving for omega, Initial residual = 0.00110276, Final residual = 5.051e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00228751, Final residual = 0.000158492, No Iterations 2
+ExecutionTime = 0.79 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314455 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 127
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00455012, Final residual = 0.000452305, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00485323, Final residual = 0.000472814, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00750193, Final residual = 0.000730462, No Iterations 2
+time step continuity errors : sum local = 0.000270183, global = -3.86245e-06, cumulative = 0.000897686
+smoothSolver:  Solving for omega, Initial residual = 0.000973661, Final residual = 4.45044e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00221226, Final residual = 0.000154207, No Iterations 2
+ExecutionTime = 0.8 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314435 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 128
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0041922, Final residual = 0.000185718, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00467523, Final residual = 0.000433929, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00757506, Final residual = 0.000332328, No Iterations 3
+time step continuity errors : sum local = 0.000122412, global = -4.24233e-06, cumulative = 0.000893444
+smoothSolver:  Solving for omega, Initial residual = 0.00115609, Final residual = 4.94365e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00217969, Final residual = 0.000151109, No Iterations 2
+ExecutionTime = 0.8 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314436 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 129
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00418012, Final residual = 0.000412168, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00441833, Final residual = 0.00041554, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00690378, Final residual = 0.000666907, No Iterations 2
+time step continuity errors : sum local = 0.000244448, global = -4.62506e-06, cumulative = 0.000888819
+smoothSolver:  Solving for omega, Initial residual = 0.00101243, Final residual = 4.29633e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00211603, Final residual = 0.000147832, No Iterations 2
+ExecutionTime = 0.81 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314416 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 130
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00386631, Final residual = 0.000169874, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00420882, Final residual = 0.000380009, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00699452, Final residual = 0.000322754, No Iterations 3
+time step continuity errors : sum local = 0.000117797, global = -3.92883e-06, cumulative = 0.00088489
+smoothSolver:  Solving for omega, Initial residual = 0.00110769, Final residual = 4.5146e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0020553, Final residual = 0.000142989, No Iterations 2
+ExecutionTime = 0.81 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314405 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 131
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00381029, Final residual = 0.000376037, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00399192, Final residual = 0.00036259, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00633881, Final residual = 0.000613699, No Iterations 2
+time step continuity errors : sum local = 0.000222801, global = -3.74589e-06, cumulative = 0.000881144
+smoothSolver:  Solving for omega, Initial residual = 0.000867087, Final residual = 4.02112e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00198771, Final residual = 0.000138284, No Iterations 2
+ExecutionTime = 0.82 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031437 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 132
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00351152, Final residual = 0.000155826, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00382966, Final residual = 0.000332708, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.006378, Final residual = 0.000261039, No Iterations 3
+time step continuity errors : sum local = 9.43794e-05, global = -3.81074e-06, cumulative = 0.000877333
+smoothSolver:  Solving for omega, Initial residual = 0.00105948, Final residual = 4.52232e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00193789, Final residual = 0.000133857, No Iterations 2
+ExecutionTime = 0.82 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314361 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 133
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0034367, Final residual = 0.000342718, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00361515, Final residual = 0.000315661, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00578545, Final residual = 0.000553805, No Iterations 2
+time step continuity errors : sum local = 0.000199362, global = -4.0715e-06, cumulative = 0.000873262
+smoothSolver:  Solving for omega, Initial residual = 0.000934697, Final residual = 4.02225e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00188875, Final residual = 0.000130303, No Iterations 2
+ExecutionTime = 0.82 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314336 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 134
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00318389, Final residual = 0.000143418, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00346846, Final residual = 0.000292511, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00581641, Final residual = 0.000259723, No Iterations 3
+time step continuity errors : sum local = 9.31464e-05, global = -5.08346e-06, cumulative = 0.000868178
+smoothSolver:  Solving for omega, Initial residual = 0.00111071, Final residual = 4.3348e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00182688, Final residual = 0.000125261, No Iterations 2
+ExecutionTime = 0.83 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314331 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 135
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00312271, Final residual = 0.000312056, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00326817, Final residual = 0.000282492, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0052939, Final residual = 0.000500521, No Iterations 2
+time step continuity errors : sum local = 0.000178756, global = -5.82679e-06, cumulative = 0.000862352
+smoothSolver:  Solving for omega, Initial residual = 0.00088959, Final residual = 3.88614e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00176633, Final residual = 0.000121637, No Iterations 2
+ExecutionTime = 0.83 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314295 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 136
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00289717, Final residual = 0.000132224, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00312615, Final residual = 0.000261269, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00535309, Final residual = 0.000219491, No Iterations 3
+time step continuity errors : sum local = 7.81128e-05, global = -6.51688e-06, cumulative = 0.000855835
+smoothSolver:  Solving for omega, Initial residual = 0.000977959, Final residual = 4.33724e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0017006, Final residual = 0.000116825, No Iterations 2
+ExecutionTime = 0.84 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314285 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 137
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00285534, Final residual = 0.000123933, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00294932, Final residual = 0.000252397, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00494465, Final residual = 0.000477342, No Iterations 2
+time step continuity errors : sum local = 0.000169236, global = -7.36018e-06, cumulative = 0.000848475
+smoothSolver:  Solving for omega, Initial residual = 0.000856509, Final residual = 3.87151e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00166434, Final residual = 0.000114135, No Iterations 2
+ExecutionTime = 0.84 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314247 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 138
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00263242, Final residual = 0.00011742, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00283736, Final residual = 0.000233851, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00480888, Final residual = 0.000338416, No Iterations 3
+time step continuity errors : sum local = 0.000119617, global = -4.11765e-06, cumulative = 0.000844357
+smoothSolver:  Solving for omega, Initial residual = 0.00105721, Final residual = 4.11774e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00160961, Final residual = 0.000109475, No Iterations 2
+ExecutionTime = 0.85 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314226 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 139
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00260983, Final residual = 0.000260694, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.00271693, Final residual = 0.000234127, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00443706, Final residual = 0.000429664, No Iterations 2
+time step continuity errors : sum local = 0.000150844, global = -2.40573e-06, cumulative = 0.000841951
+smoothSolver:  Solving for omega, Initial residual = 0.000837949, Final residual = 3.69628e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00156518, Final residual = 0.000107112, No Iterations 2
+ExecutionTime = 0.85 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314177 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 140
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00241329, Final residual = 0.000113449, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00260182, Final residual = 0.0002176, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00446435, Final residual = 0.000205342, No Iterations 3
+time step continuity errors : sum local = 7.18956e-05, global = -1.22693e-06, cumulative = 0.000840724
+smoothSolver:  Solving for omega, Initial residual = 0.000943406, Final residual = 4.1634e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00150814, Final residual = 0.000103165, No Iterations 2
+ExecutionTime = 0.86 s  ClockTime = 7 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031416 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 141
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00237081, Final residual = 0.000106515, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00245771, Final residual = 0.000212484, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00414223, Final residual = 0.000413453, No Iterations 2
+time step continuity errors : sum local = 0.000144388, global = -3.06663e-07, cumulative = 0.000840418
+smoothSolver:  Solving for omega, Initial residual = 0.000804253, Final residual = 3.67499e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00147065, Final residual = 0.00010033, No Iterations 2
+ExecutionTime = 0.86 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314121 in cell 60 at location (2.17875 0 0.05) on processor 4
+
+Time = 142
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00218778, Final residual = 0.000100405, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00234825, Final residual = 0.000199529, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00402368, Final residual = 0.000182916, No Iterations 3
+time step continuity errors : sum local = 6.37375e-05, global = -3.88008e-08, cumulative = 0.000840379
+smoothSolver:  Solving for omega, Initial residual = 0.00101327, Final residual = 4.21105e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00143609, Final residual = 9.73859e-05, No Iterations 2
+ExecutionTime = 0.87 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314104 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 143
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00216432, Final residual = 9.63187e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00225032, Final residual = 0.000201004, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00378837, Final residual = 0.000376883, No Iterations 2
+time step continuity errors : sum local = 0.00013104, global = 7.80738e-08, cumulative = 0.000840457
+smoothSolver:  Solving for omega, Initial residual = 0.000870249, Final residual = 3.67766e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00141336, Final residual = 9.5434e-05, No Iterations 2
+ExecutionTime = 0.87 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314085 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 144
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00199123, Final residual = 9.23389e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00215064, Final residual = 0.000189625, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00367788, Final residual = 0.000166013, No Iterations 3
+time step continuity errors : sum local = 5.76105e-05, global = -1.82115e-07, cumulative = 0.000840275
+smoothSolver:  Solving for omega, Initial residual = 0.000986669, Final residual = 3.92389e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00136127, Final residual = 9.23417e-05, No Iterations 2
+ExecutionTime = 0.87 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031407 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 145
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00197752, Final residual = 8.86761e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00205358, Final residual = 0.000189175, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00345934, Final residual = 0.000343453, No Iterations 2
+time step continuity errors : sum local = 0.00011897, global = -5.43365e-07, cumulative = 0.000839731
+smoothSolver:  Solving for omega, Initial residual = 0.000745763, Final residual = 3.46252e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00134205, Final residual = 9.01258e-05, No Iterations 2
+ExecutionTime = 0.88 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314057 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 146
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00182548, Final residual = 8.40114e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00196733, Final residual = 0.000177593, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00334919, Final residual = 0.000146168, No Iterations 3
+time step continuity errors : sum local = 5.05479e-05, global = -1.07427e-06, cumulative = 0.000838657
+smoothSolver:  Solving for omega, Initial residual = 0.000949802, Final residual = 3.98492e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00129665, Final residual = 8.72748e-05, No Iterations 2
+ExecutionTime = 0.88 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314049 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 147
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00180587, Final residual = 8.01182e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00188117, Final residual = 0.000175883, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00315542, Final residual = 0.000312829, No Iterations 2
+time step continuity errors : sum local = 0.000108018, global = -1.63322e-06, cumulative = 0.000837024
+smoothSolver:  Solving for omega, Initial residual = 0.000819496, Final residual = 3.49262e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00128982, Final residual = 8.49135e-05, No Iterations 2
+ExecutionTime = 0.89 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314054 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 148
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0016587, Final residual = 7.50425e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00178964, Final residual = 0.000163413, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00304814, Final residual = 0.000133246, No Iterations 3
+time step continuity errors : sum local = 4.59454e-05, global = -2.14546e-06, cumulative = 0.000834878
+smoothSolver:  Solving for omega, Initial residual = 0.00101297, Final residual = 3.81315e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00124383, Final residual = 8.23399e-05, No Iterations 2
+ExecutionTime = 0.9 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314051 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 149
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00163122, Final residual = 7.12265e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.0016964, Final residual = 0.000159495, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00284324, Final residual = 0.000117483, No Iterations 3
+time step continuity errors : sum local = 4.04582e-05, global = -2.4823e-06, cumulative = 0.000832396
+smoothSolver:  Solving for omega, Initial residual = 0.000777704, Final residual = 3.31874e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0012003, Final residual = 7.99224e-05, No Iterations 2
+ExecutionTime = 0.91 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314056 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 150
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00155378, Final residual = 6.76635e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00163083, Final residual = 0.00015101, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00272483, Final residual = 0.000116312, No Iterations 3
+time step continuity errors : sum local = 4.00082e-05, global = -2.59674e-06, cumulative = 0.000829799
+smoothSolver:  Solving for omega, Initial residual = 0.000887176, Final residual = 3.78984e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00115516, Final residual = 7.69922e-05, No Iterations 2
+ExecutionTime = 0.91 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314066 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 151
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00147401, Final residual = 6.3255e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00155316, Final residual = 0.000140676, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00260438, Final residual = 0.000111755, No Iterations 3
+time step continuity errors : sum local = 3.83994e-05, global = -2.59339e-06, cumulative = 0.000827206
+smoothSolver:  Solving for omega, Initial residual = 0.000744426, Final residual = 3.27214e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00113146, Final residual = 7.42144e-05, No Iterations 2
+ExecutionTime = 0.92 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314081 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 152
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00139514, Final residual = 5.91242e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00148346, Final residual = 0.000131123, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00247099, Final residual = 0.000106416, No Iterations 3
+time step continuity errors : sum local = 3.65286e-05, global = -2.55562e-06, cumulative = 0.00082465
+smoothSolver:  Solving for omega, Initial residual = 0.000965404, Final residual = 3.84758e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00108185, Final residual = 7.17724e-05, No Iterations 2
+ExecutionTime = 0.92 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314098 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 153
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00130997, Final residual = 5.52555e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00141018, Final residual = 0.000123443, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00233848, Final residual = 0.000100038, No Iterations 3
+time step continuity errors : sum local = 3.43112e-05, global = -2.5211e-06, cumulative = 0.000822129
+smoothSolver:  Solving for omega, Initial residual = 0.000813182, Final residual = 3.28507e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00105324, Final residual = 6.96798e-05, No Iterations 2
+ExecutionTime = 0.92 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314122 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 154
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00122888, Final residual = 5.19458e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00132557, Final residual = 0.000115003, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00219696, Final residual = 9.37117e-05, No Iterations 3
+time step continuity errors : sum local = 3.21176e-05, global = -2.4885e-06, cumulative = 0.000819641
+smoothSolver:  Solving for omega, Initial residual = 0.000933918, Final residual = 3.5525e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000998543, Final residual = 6.76204e-05, No Iterations 2
+ExecutionTime = 0.93 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314144 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 155
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00115129, Final residual = 4.90455e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00125389, Final residual = 0.000107519, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00207977, Final residual = 8.86754e-05, No Iterations 3
+time step continuity errors : sum local = 3.03688e-05, global = -2.44532e-06, cumulative = 0.000817195
+smoothSolver:  Solving for omega, Initial residual = 0.00068435, Final residual = 3.09164e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000964326, Final residual = 6.62093e-05, No Iterations 2
+ExecutionTime = 0.93 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314169 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 156
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00108362, Final residual = 4.68312e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00119311, Final residual = 0.000100385, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00196177, Final residual = 0.000194323, No Iterations 2
+time step continuity errors : sum local = 6.64985e-05, global = -2.46891e-06, cumulative = 0.000814727
+smoothSolver:  Solving for omega, Initial residual = 0.000910662, Final residual = 3.67405e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000959187, Final residual = 6.52794e-05, No Iterations 2
+ExecutionTime = 0.94 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314195 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 157
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000977267, Final residual = 4.42284e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00111095, Final residual = 9.1548e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00185924, Final residual = 0.000108472, No Iterations 3
+time step continuity errors : sum local = 3.70943e-05, global = -1.72159e-06, cumulative = 0.000813005
+smoothSolver:  Solving for omega, Initial residual = 0.000773922, Final residual = 3.14709e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000937946, Final residual = 6.3882e-05, No Iterations 2
+ExecutionTime = 0.94 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314211 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 158
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000952816, Final residual = 4.29477e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00104444, Final residual = 8.90646e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00172033, Final residual = 0.000171672, No Iterations 2
+time step continuity errors : sum local = 5.86303e-05, global = -1.37682e-06, cumulative = 0.000811628
+smoothSolver:  Solving for omega, Initial residual = 0.000897415, Final residual = 3.42131e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000915749, Final residual = 6.34401e-05, No Iterations 2
+ExecutionTime = 0.95 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314234 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 159
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000870304, Final residual = 4.16547e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000974906, Final residual = 8.12703e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00163886, Final residual = 8.29383e-05, No Iterations 3
+time step continuity errors : sum local = 2.83045e-05, global = -1.26555e-06, cumulative = 0.000810363
+smoothSolver:  Solving for omega, Initial residual = 0.000653345, Final residual = 2.93622e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000887579, Final residual = 6.22847e-05, No Iterations 2
+ExecutionTime = 0.96 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031425 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 160
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000861862, Final residual = 4.10274e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000924713, Final residual = 8.30452e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00153497, Final residual = 6.88928e-05, No Iterations 3
+time step continuity errors : sum local = 2.3491e-05, global = -1.26132e-06, cumulative = 0.000809101
+smoothSolver:  Solving for omega, Initial residual = 0.000862763, Final residual = 3.46679e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000883522, Final residual = 6.18122e-05, No Iterations 2
+ExecutionTime = 0.96 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314274 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 161
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000827558, Final residual = 4.13833e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00088062, Final residual = 8.11095e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00146011, Final residual = 6.35851e-05, No Iterations 3
+time step continuity errors : sum local = 2.16634e-05, global = -1.26648e-06, cumulative = 0.000807835
+smoothSolver:  Solving for omega, Initial residual = 0.000729555, Final residual = 2.97714e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000878186, Final residual = 6.1305e-05, No Iterations 2
+ExecutionTime = 0.97 s  ClockTime = 8 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314293 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 162
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000797514, Final residual = 4.1819e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000834871, Final residual = 8.1184e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00138941, Final residual = 6.10769e-05, No Iterations 3
+time step continuity errors : sum local = 2.07927e-05, global = -1.34109e-06, cumulative = 0.000806494
+smoothSolver:  Solving for omega, Initial residual = 0.000928924, Final residual = 3.3327e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000864678, Final residual = 6.05442e-05, No Iterations 2
+ExecutionTime = 1.02 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314301 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 163
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000767888, Final residual = 4.17271e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000786898, Final residual = 3.42991e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00133092, Final residual = 6.04308e-05, No Iterations 3
+time step continuity errors : sum local = 2.05568e-05, global = -1.50257e-06, cumulative = 0.000804991
+smoothSolver:  Solving for omega, Initial residual = 0.000698303, Final residual = 2.86387e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000843759, Final residual = 6.04057e-05, No Iterations 2
+ExecutionTime = 1.02 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314307 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 164
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00074461, Final residual = 4.15668e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000745108, Final residual = 3.29727e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00127071, Final residual = 6.06365e-05, No Iterations 3
+time step continuity errors : sum local = 2.06104e-05, global = -1.73176e-06, cumulative = 0.000803259
+smoothSolver:  Solving for omega, Initial residual = 0.000812652, Final residual = 3.33247e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000826898, Final residual = 5.89613e-05, No Iterations 2
+ExecutionTime = 1.02 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314304 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 165
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0007265, Final residual = 4.13441e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000721235, Final residual = 3.29806e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0012108, Final residual = 7.38225e-05, No Iterations 3
+time step continuity errors : sum local = 2.50729e-05, global = -1.5007e-06, cumulative = 0.000801759
+smoothSolver:  Solving for omega, Initial residual = 0.000665565, Final residual = 2.81825e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000828889, Final residual = 5.91527e-05, No Iterations 2
+ExecutionTime = 1.03 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314289 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 166
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000707182, Final residual = 4.05396e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000713031, Final residual = 3.20004e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00116316, Final residual = 5.93348e-05, No Iterations 3
+time step continuity errors : sum local = 2.01303e-05, global = -1.41226e-06, cumulative = 0.000800346
+smoothSolver:  Solving for omega, Initial residual = 0.000889619, Final residual = 3.3929e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000821795, Final residual = 5.76769e-05, No Iterations 2
+ExecutionTime = 1.03 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314273 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 167
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000689542, Final residual = 4.00706e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000706457, Final residual = 3.19304e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00112784, Final residual = 5.97629e-05, No Iterations 3
+time step continuity errors : sum local = 2.02597e-05, global = -1.45426e-06, cumulative = 0.000798892
+smoothSolver:  Solving for omega, Initial residual = 0.000735692, Final residual = 2.80873e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000813695, Final residual = 5.73378e-05, No Iterations 2
+ExecutionTime = 1.04 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314256 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 168
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000674081, Final residual = 3.88885e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000702445, Final residual = 3.13722e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00110169, Final residual = 6.1426e-05, No Iterations 3
+time step continuity errors : sum local = 2.08069e-05, global = -1.61954e-06, cumulative = 0.000797273
+smoothSolver:  Solving for omega, Initial residual = 0.000857189, Final residual = 3.09886e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000789713, Final residual = 5.48485e-05, No Iterations 2
+ExecutionTime = 1.04 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314237 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 169
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000661782, Final residual = 3.77132e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000698908, Final residual = 3.11981e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00107418, Final residual = 9.06505e-05, No Iterations 3
+time step continuity errors : sum local = 3.06815e-05, global = -9.80838e-07, cumulative = 0.000796292
+smoothSolver:  Solving for omega, Initial residual = 0.000614218, Final residual = 2.60378e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000771129, Final residual = 5.38963e-05, No Iterations 2
+ExecutionTime = 1.05 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314215 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 170
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000653215, Final residual = 3.60846e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000705769, Final residual = 3.05492e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00105956, Final residual = 6.1044e-05, No Iterations 3
+time step continuity errors : sum local = 2.06281e-05, global = -7.29862e-07, cumulative = 0.000795562
+smoothSolver:  Solving for omega, Initial residual = 0.00083172, Final residual = 3.17151e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000765331, Final residual = 5.11602e-05, No Iterations 2
+ExecutionTime = 1.05 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314194 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 171
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000644117, Final residual = 3.45781e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000709113, Final residual = 3.04577e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00103732, Final residual = 6.22842e-05, No Iterations 3
+time step continuity errors : sum local = 2.10306e-05, global = -5.0198e-07, cumulative = 0.00079506
+smoothSolver:  Solving for omega, Initial residual = 0.00069887, Final residual = 2.68418e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000761517, Final residual = 5.06773e-05, No Iterations 2
+ExecutionTime = 1.06 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031418 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 172
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000635555, Final residual = 3.24582e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00069706, Final residual = 3.10608e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00102946, Final residual = 6.23165e-05, No Iterations 3
+time step continuity errors : sum local = 2.10251e-05, global = -4.09712e-07, cumulative = 0.00079465
+smoothSolver:  Solving for omega, Initial residual = 0.000897298, Final residual = 3.05613e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000748724, Final residual = 4.8236e-05, No Iterations 2
+ExecutionTime = 1.06 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314166 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 173
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000633276, Final residual = 3.10286e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00068221, Final residual = 3.1468e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00102057, Final residual = 6.19683e-05, No Iterations 3
+time step continuity errors : sum local = 2.08921e-05, global = -4.33375e-07, cumulative = 0.000794217
+smoothSolver:  Solving for omega, Initial residual = 0.000669599, Final residual = 2.59231e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000729641, Final residual = 4.77871e-05, No Iterations 2
+ExecutionTime = 1.07 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314155 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 174
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000634211, Final residual = 2.95801e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000666228, Final residual = 3.18738e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00102813, Final residual = 6.1191e-05, No Iterations 3
+time step continuity errors : sum local = 2.06146e-05, global = -5.45265e-07, cumulative = 0.000793672
+smoothSolver:  Solving for omega, Initial residual = 0.000776396, Final residual = 3.06824e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000712632, Final residual = 4.65223e-05, No Iterations 2
+ExecutionTime = 1.07 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314147 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 175
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000635017, Final residual = 2.85213e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000664459, Final residual = 3.13491e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00103398, Final residual = 6.10261e-05, No Iterations 3
+time step continuity errors : sum local = 2.05442e-05, global = -7.04329e-07, cumulative = 0.000792967
+smoothSolver:  Solving for omega, Initial residual = 0.000636978, Final residual = 2.56637e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000720562, Final residual = 4.78045e-05, No Iterations 2
+ExecutionTime = 1.08 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314142 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 176
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000639137, Final residual = 2.72927e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000653928, Final residual = 3.117e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00104418, Final residual = 6.17082e-05, No Iterations 3
+time step continuity errors : sum local = 2.07589e-05, global = -8.82716e-07, cumulative = 0.000792085
+smoothSolver:  Solving for omega, Initial residual = 0.000857956, Final residual = 3.13426e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000715077, Final residual = 4.72787e-05, No Iterations 2
+ExecutionTime = 1.09 s  ClockTime = 9 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314141 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 177
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000638362, Final residual = 2.65547e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000648978, Final residual = 2.99878e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0010603, Final residual = 6.279e-05, No Iterations 3
+time step continuity errors : sum local = 2.11081e-05, global = -1.05128e-06, cumulative = 0.000791033
+smoothSolver:  Solving for omega, Initial residual = 0.000707349, Final residual = 2.57313e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000717384, Final residual = 4.77042e-05, No Iterations 2
+ExecutionTime = 1.1 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314147 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 178
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000635886, Final residual = 2.64344e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00064523, Final residual = 2.93012e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00106133, Final residual = 6.39016e-05, No Iterations 3
+time step continuity errors : sum local = 2.14665e-05, global = -1.15546e-06, cumulative = 0.000789878
+smoothSolver:  Solving for omega, Initial residual = 0.00082804, Final residual = 2.84613e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000677435, Final residual = 4.62465e-05, No Iterations 2
+ExecutionTime = 1.11 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314155 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 179
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000628357, Final residual = 2.62261e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000641668, Final residual = 2.78637e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00107203, Final residual = 6.47627e-05, No Iterations 3
+time step continuity errors : sum local = 2.17408e-05, global = -1.16793e-06, cumulative = 0.00078871
+smoothSolver:  Solving for omega, Initial residual = 0.000584746, Final residual = 2.39394e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000663986, Final residual = 4.55963e-05, No Iterations 2
+ExecutionTime = 1.11 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314166 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 180
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000621836, Final residual = 2.64523e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00065564, Final residual = 6.40595e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.001067, Final residual = 6.39142e-05, No Iterations 3
+time step continuity errors : sum local = 2.14416e-05, global = -1.16127e-06, cumulative = 0.000787549
+smoothSolver:  Solving for omega, Initial residual = 0.000809694, Final residual = 2.96623e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00065036, Final residual = 4.33024e-05, No Iterations 2
+ExecutionTime = 1.12 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031418 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 181
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000617207, Final residual = 2.63771e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000668671, Final residual = 6.19352e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00108156, Final residual = 6.50216e-05, No Iterations 3
+time step continuity errors : sum local = 2.18003e-05, global = -1.13221e-06, cumulative = 0.000786416
+smoothSolver:  Solving for omega, Initial residual = 0.000677468, Final residual = 2.47911e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000641382, Final residual = 4.22769e-05, No Iterations 2
+ExecutionTime = 1.12 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314197 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 182
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000603161, Final residual = 2.6571e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000657696, Final residual = 5.64571e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00106534, Final residual = 6.56104e-05, No Iterations 3
+time step continuity errors : sum local = 2.19854e-05, global = -1.09499e-06, cumulative = 0.000785321
+smoothSolver:  Solving for omega, Initial residual = 0.000802724, Final residual = 2.78907e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000614802, Final residual = 3.97929e-05, No Iterations 2
+ExecutionTime = 1.12 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031421 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 183
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000588049, Final residual = 2.65325e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.00062799, Final residual = 5.1444e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00105369, Final residual = 6.54632e-05, No Iterations 3
+time step continuity errors : sum local = 2.19257e-05, global = -1.04491e-06, cumulative = 0.000784277
+smoothSolver:  Solving for omega, Initial residual = 0.000566547, Final residual = 2.34118e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00059509, Final residual = 3.89348e-05, No Iterations 2
+ExecutionTime = 1.14 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314223 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 184
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000581171, Final residual = 2.72037e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000613859, Final residual = 4.87272e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00102829, Final residual = 6.49448e-05, No Iterations 3
+time step continuity errors : sum local = 2.17431e-05, global = -9.94334e-07, cumulative = 0.000783282
+smoothSolver:  Solving for omega, Initial residual = 0.000781354, Final residual = 2.89844e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00059527, Final residual = 3.66433e-05, No Iterations 2
+ExecutionTime = 1.14 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314234 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 185
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000576421, Final residual = 2.82251e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000591126, Final residual = 4.56594e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00101039, Final residual = 6.51132e-05, No Iterations 3
+time step continuity errors : sum local = 2.17928e-05, global = -9.53414e-07, cumulative = 0.000782329
+smoothSolver:  Solving for omega, Initial residual = 0.000646983, Final residual = 2.43265e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000597008, Final residual = 3.76104e-05, No Iterations 2
+ExecutionTime = 1.15 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314244 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 186
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000578617, Final residual = 2.91926e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000570346, Final residual = 4.69131e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00099108, Final residual = 6.54955e-05, No Iterations 3
+time step continuity errors : sum local = 2.19156e-05, global = -9.30628e-07, cumulative = 0.000781398
+smoothSolver:  Solving for omega, Initial residual = 0.00085096, Final residual = 3.06068e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000599409, Final residual = 3.7818e-05, No Iterations 2
+ExecutionTime = 1.15 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314244 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 187
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000584821, Final residual = 3.02158e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000552519, Final residual = 4.99814e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00098523, Final residual = 6.60046e-05, No Iterations 3
+time step continuity errors : sum local = 2.20829e-05, global = -9.31255e-07, cumulative = 0.000780467
+smoothSolver:  Solving for omega, Initial residual = 0.000702566, Final residual = 2.4934e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000600413, Final residual = 3.94605e-05, No Iterations 2
+ExecutionTime = 1.15 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314241 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 188
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000595194, Final residual = 3.14709e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000550678, Final residual = 5.46532e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00099815, Final residual = 6.67474e-05, No Iterations 3
+time step continuity errors : sum local = 2.23295e-05, global = -9.61625e-07, cumulative = 0.000779505
+smoothSolver:  Solving for omega, Initial residual = 0.00082148, Final residual = 2.78112e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000591108, Final residual = 3.89883e-05, No Iterations 2
+ExecutionTime = 1.16 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031423 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 189
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000605342, Final residual = 3.30469e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000561582, Final residual = 2.64254e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.0010278, Final residual = 6.81885e-05, No Iterations 3
+time step continuity errors : sum local = 2.28114e-05, global = -1.02843e-06, cumulative = 0.000778477
+smoothSolver:  Solving for omega, Initial residual = 0.000575462, Final residual = 2.32022e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000587699, Final residual = 4.02798e-05, No Iterations 2
+ExecutionTime = 1.16 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314215 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 190
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000616941, Final residual = 3.43655e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000585678, Final residual = 2.76759e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00105604, Final residual = 7.01282e-05, No Iterations 3
+time step continuity errors : sum local = 2.34611e-05, global = -1.13411e-06, cumulative = 0.000777343
+smoothSolver:  Solving for omega, Initial residual = 0.000803551, Final residual = 2.92581e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000597615, Final residual = 3.95192e-05, No Iterations 2
+ExecutionTime = 1.17 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314199 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 191
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00063011, Final residual = 3.54586e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000615925, Final residual = 2.91504e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00107923, Final residual = 7.22765e-05, No Iterations 3
+time step continuity errors : sum local = 2.4182e-05, global = -1.27712e-06, cumulative = 0.000776066
+smoothSolver:  Solving for omega, Initial residual = 0.00067233, Final residual = 2.40829e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000603942, Final residual = 4.06522e-05, No Iterations 2
+ExecutionTime = 1.17 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314183 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 192
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000636629, Final residual = 3.58251e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000634504, Final residual = 2.92047e-05, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.00110986, Final residual = 7.34626e-05, No Iterations 3
+time step continuity errors : sum local = 2.45811e-05, global = -1.45398e-06, cumulative = 0.000774612
+smoothSolver:  Solving for omega, Initial residual = 0.000793743, Final residual = 2.72274e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000591038, Final residual = 3.91371e-05, No Iterations 2
+ExecutionTime = 1.18 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314165 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 193
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000640967, Final residual = 3.60652e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000657849, Final residual = 6.56094e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00112663, Final residual = 7.42797e-05, No Iterations 3
+time step continuity errors : sum local = 2.48572e-05, global = -1.65966e-06, cumulative = 0.000772952
+smoothSolver:  Solving for omega, Initial residual = 0.000558948, Final residual = 2.24141e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000586008, Final residual = 3.93728e-05, No Iterations 2
+ExecutionTime = 1.18 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314147 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 194
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000645342, Final residual = 3.54239e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000694326, Final residual = 6.71998e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00116136, Final residual = 7.35841e-05, No Iterations 3
+time step continuity errors : sum local = 2.46271e-05, global = -1.88655e-06, cumulative = 0.000771065
+smoothSolver:  Solving for omega, Initial residual = 0.000777048, Final residual = 2.81425e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000593712, Final residual = 3.75115e-05, No Iterations 2
+ExecutionTime = 1.18 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314131 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 195
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000650581, Final residual = 3.49174e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000718675, Final residual = 6.80481e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00117675, Final residual = 7.27094e-05, No Iterations 3
+time step continuity errors : sum local = 2.43366e-05, global = -2.12278e-06, cumulative = 0.000768943
+smoothSolver:  Solving for omega, Initial residual = 0.000645707, Final residual = 2.3366e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000607226, Final residual = 3.76702e-05, No Iterations 2
+ExecutionTime = 1.19 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314121 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 196
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000649579, Final residual = 3.3894e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000719827, Final residual = 6.77164e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0011837, Final residual = 7.17274e-05, No Iterations 3
+time step continuity errors : sum local = 2.4009e-05, global = -2.35161e-06, cumulative = 0.000766591
+smoothSolver:  Solving for omega, Initial residual = 0.000846965, Final residual = 2.72802e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000605129, Final residual = 3.62719e-05, No Iterations 2
+ExecutionTime = 1.2 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.0031411 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 197
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000651068, Final residual = 3.2966e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000721258, Final residual = 6.80634e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0011795, Final residual = 0.000104693, No Iterations 3
+time step continuity errors : sum local = 3.50438e-05, global = -1.51011e-06, cumulative = 0.000765081
+smoothSolver:  Solving for omega, Initial residual = 0.000625273, Final residual = 2.27617e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000602656, Final residual = 3.69428e-05, No Iterations 2
+ExecutionTime = 1.21 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314103 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 198
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000659015, Final residual = 3.19739e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000701993, Final residual = 6.66583e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00118069, Final residual = 6.96506e-05, No Iterations 3
+time step continuity errors : sum local = 2.32936e-05, global = -1.04791e-06, cumulative = 0.000764033
+smoothSolver:  Solving for omega, Initial residual = 0.000731685, Final residual = 2.73926e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000595582, Final residual = 3.67602e-05, No Iterations 2
+ExecutionTime = 1.21 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314095 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 199
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000661207, Final residual = 3.14674e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000700771, Final residual = 6.77004e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00118885, Final residual = 7.12388e-05, No Iterations 3
+time step continuity errors : sum local = 2.38228e-05, global = -5.35723e-07, cumulative = 0.000763497
+smoothSolver:  Solving for omega, Initial residual = 0.000588402, Final residual = 2.17284e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000614057, Final residual = 3.85252e-05, No Iterations 2
+ExecutionTime = 1.22 s  ClockTime = 10 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314093 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 200
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000666781, Final residual = 3.10098e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000689524, Final residual = 6.75105e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00119187, Final residual = 7.19022e-05, No Iterations 3
+time step continuity errors : sum local = 2.40414e-05, global = -1.09226e-07, cumulative = 0.000763388
+smoothSolver:  Solving for omega, Initial residual = 0.000803946, Final residual = 2.81517e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000615535, Final residual = 3.86346e-05, No Iterations 2
+ExecutionTime = 1.22 s  ClockTime = 11 s
+
+yPlus yPlus write:
+    writing field yPlus
+    patch topWall y+ : min = 24.0125, max = 97.5745, average = 44.7604
+    patch bottomWall y+ : min = 22.9914, max = 80.9194, average = 41.7692
+wallShearStress wallShearStress write:
+    writing field wallShearStress
+    min/max(topWall) = (-0.00153691 -0.0005099 0), (0.00153681 0.000333824 0)
+    min/max(bottomWall) = (-0.00307893 -0.000438868 0), (0.00307919 0.00173228 0)
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314095 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 201
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000670704, Final residual = 3.0672e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000686556, Final residual = 6.81825e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0011982, Final residual = 7.25207e-05, No Iterations 3
+time step continuity errors : sum local = 2.42438e-05, global = 2.50335e-07, cumulative = 0.000763638
+smoothSolver:  Solving for omega, Initial residual = 0.000667305, Final residual = 2.30758e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000625437, Final residual = 3.94952e-05, No Iterations 2
+ExecutionTime = 1.23 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314109 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 202
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000673452, Final residual = 3.07231e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000682418, Final residual = 6.63202e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00120677, Final residual = 7.28421e-05, No Iterations 3
+time step continuity errors : sum local = 2.43452e-05, global = 5.65101e-07, cumulative = 0.000764203
+smoothSolver:  Solving for omega, Initial residual = 0.000787074, Final residual = 2.58721e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000616081, Final residual = 3.91199e-05, No Iterations 2
+ExecutionTime = 1.23 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314124 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 203
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000674107, Final residual = 3.09771e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000684904, Final residual = 6.77166e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00122456, Final residual = 7.42506e-05, No Iterations 3
+time step continuity errors : sum local = 2.48087e-05, global = 8.62835e-07, cumulative = 0.000765066
+smoothSolver:  Solving for omega, Initial residual = 0.000548444, Final residual = 2.15063e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000613092, Final residual = 3.95662e-05, No Iterations 2
+ExecutionTime = 1.24 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314144 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 204
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000676726, Final residual = 3.16081e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000704246, Final residual = 6.75427e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0012445, Final residual = 7.55865e-05, No Iterations 3
+time step continuity errors : sum local = 2.52465e-05, global = 1.17109e-06, cumulative = 0.000766237
+smoothSolver:  Solving for omega, Initial residual = 0.000774063, Final residual = 2.71788e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00061351, Final residual = 3.89444e-05, No Iterations 2
+ExecutionTime = 1.24 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314166 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 205
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00067402, Final residual = 3.17495e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000718224, Final residual = 6.67828e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0012637, Final residual = 7.83392e-05, No Iterations 3
+time step continuity errors : sum local = 2.61568e-05, global = 1.51586e-06, cumulative = 0.000767753
+smoothSolver:  Solving for omega, Initial residual = 0.000642087, Final residual = 2.23388e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000619506, Final residual = 3.90937e-05, No Iterations 2
+ExecutionTime = 1.24 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314195 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 206
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000669876, Final residual = 3.1954e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000720141, Final residual = 6.44408e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00125807, Final residual = 7.75132e-05, No Iterations 3
+time step continuity errors : sum local = 2.58714e-05, global = 1.87697e-06, cumulative = 0.00076963
+smoothSolver:  Solving for omega, Initial residual = 0.000767484, Final residual = 2.53657e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000600674, Final residual = 3.76237e-05, No Iterations 2
+ExecutionTime = 1.26 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314221 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 207
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00066125, Final residual = 3.20956e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000707712, Final residual = 6.11704e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00125759, Final residual = 7.79197e-05, No Iterations 3
+time step continuity errors : sum local = 2.59978e-05, global = 2.24942e-06, cumulative = 0.00077188
+smoothSolver:  Solving for omega, Initial residual = 0.000533383, Final residual = 2.08873e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000593647, Final residual = 3.76758e-05, No Iterations 2
+ExecutionTime = 1.26 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314245 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 208
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000657755, Final residual = 3.22375e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000710542, Final residual = 6.04594e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00124434, Final residual = 7.51139e-05, No Iterations 4
+time step continuity errors : sum local = 2.50536e-05, global = 8.63869e-07, cumulative = 0.000772744
+smoothSolver:  Solving for omega, Initial residual = 0.000749849, Final residual = 2.63006e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000599192, Final residual = 3.56616e-05, No Iterations 2
+ExecutionTime = 1.27 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314267 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 209
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000691726, Final residual = 3.41494e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000706054, Final residual = 5.92798e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00122219, Final residual = 7.45312e-05, No Iterations 3
+time step continuity errors : sum local = 2.49035e-05, global = -2.73407e-07, cumulative = 0.00077247
+smoothSolver:  Solving for omega, Initial residual = 0.000612788, Final residual = 2.17587e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000609297, Final residual = 3.70112e-05, No Iterations 2
+ExecutionTime = 1.27 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314295 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 210
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000690317, Final residual = 3.47002e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000701446, Final residual = 5.9685e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00123949, Final residual = 7.82086e-05, No Iterations 3
+time step continuity errors : sum local = 2.61276e-05, global = -1.40119e-06, cumulative = 0.000771069
+smoothSolver:  Solving for omega, Initial residual = 0.00081853, Final residual = 2.81619e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000617418, Final residual = 3.68255e-05, No Iterations 2
+ExecutionTime = 1.28 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314298 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 211
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000687714, Final residual = 3.44756e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000683965, Final residual = 5.85475e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00122565, Final residual = 7.73119e-05, No Iterations 3
+time step continuity errors : sum local = 2.5825e-05, global = -2.47274e-06, cumulative = 0.000768596
+smoothSolver:  Solving for omega, Initial residual = 0.00066712, Final residual = 2.24375e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000620448, Final residual = 3.89036e-05, No Iterations 2
+ExecutionTime = 1.28 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314296 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 212
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000689198, Final residual = 3.48406e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000677401, Final residual = 6.32081e-05, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.00121419, Final residual = 7.70865e-05, No Iterations 3
+time step continuity errors : sum local = 2.57463e-05, global = -3.47185e-06, cumulative = 0.000765124
+smoothSolver:  Solving for omega, Initial residual = 0.000787927, Final residual = 2.55167e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.000614045, Final residual = 3.92807e-05, No Iterations 2
+ExecutionTime = 1.29 s  ClockTime = 11 s
+
+fieldMinMax CfMax write:
+    min(mag(wallShearStress)) = 0 in cell 0 at location (-8.10375 0.25 0.05) on processor 0
+    max(mag(wallShearStress)) = 0.00314285 in cell 59 at location (1.98125 0 0.05) on processor 4
+
+Time = 213
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000689283, Final residual = 3.49686e-05, No Iterations 3
+smoothSolver:  Solving for Uy, Initial residual = 0.000670807, Final residual = 6.60226e-05, No Iterations 2

@@ -1,0 +1,133 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v2412 OPENFOAM=2412 version=v2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar
+Date   : Dec 01 2026
+Time   : 00:45:35
+Host   : cpupool3.int.mech501.calculquebec.cloud
+PID    : 55639
+I/O    : uncollated
+Case   : /home/anthonycote/MECH-600/Simulations/Mesh_Independence_Study/Cases/B_SST_WF/Fine
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+
+Decomposing mesh
+
+Create mesh
+
+Calculating distribution of cells
+Decomposition method scotch [8] (region region0)
+
+Finished decomposition in 0.01 s
+
+Calculating original mesh data
+
+Distributing cells to processors
+
+Distributing faces to processors
+
+Distributing points to processors
+
+Constructing processor meshes
+
+Processor 0
+    Number of cells = 1075
+    Number of points = 2410
+    Number of faces shared with processor 1 = 10
+    Number of faces shared with processor 2 = 9
+    Number of processor patches = 2
+    Number of processor faces = 19
+    Number of boundary faces = 2389
+
+Processor 1
+    Number of cells = 1076
+    Number of points = 2412
+    Number of faces shared with processor 0 = 10
+    Number of faces shared with processor 4 = 9
+    Number of processor patches = 2
+    Number of processor faces = 19
+    Number of boundary faces = 2391
+
+Processor 2
+    Number of cells = 1089
+    Number of points = 2440
+    Number of faces shared with processor 0 = 9
+    Number of faces shared with processor 3 = 9
+    Number of processor patches = 2
+    Number of processor faces = 18
+    Number of boundary faces = 2420
+
+Processor 3
+    Number of cells = 1080
+    Number of points = 2420
+    Number of faces shared with processor 2 = 9
+    Number of processor patches = 1
+    Number of processor faces = 9
+    Number of boundary faces = 2409
+
+Processor 4
+    Number of cells = 1080
+    Number of points = 2420
+    Number of faces shared with processor 1 = 9
+    Number of faces shared with processor 5 = 9
+    Number of processor patches = 2
+    Number of processor faces = 18
+    Number of boundary faces = 2400
+
+Processor 5
+    Number of cells = 1089
+    Number of points = 2440
+    Number of faces shared with processor 4 = 9
+    Number of faces shared with processor 6 = 9
+    Number of processor patches = 2
+    Number of processor faces = 18
+    Number of boundary faces = 2420
+
+Processor 6
+    Number of cells = 1089
+    Number of points = 2440
+    Number of faces shared with processor 5 = 9
+    Number of faces shared with processor 7 = 9
+    Number of processor patches = 2
+    Number of processor faces = 18
+    Number of boundary faces = 2420
+
+Processor 7
+    Number of cells = 1089
+    Number of points = 2440
+    Number of faces shared with processor 6 = 9
+    Number of processor patches = 1
+    Number of processor faces = 9
+    Number of boundary faces = 2429
+
+Number of processor faces = 64
+Max number of cells = 1089 (0.519211% above average 1083.38)
+Max number of processor patches = 2 (14.2857% above average 1.75)
+Max number of faces between processors = 19 (18.75% above average 16)
+
+Time = 0
+
+Processor 0: field transfer
+Processor 1: field transfer
+Processor 2: field transfer
+Processor 3: field transfer
+Processor 4: field transfer
+Processor 5: field transfer
+Processor 6: field transfer
+Processor 7: field transfer
+
+End
+
