@@ -1,0 +1,36 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volSymmTensorField;
+    object      R;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform (0.004684 0 0 0.004684 0 0.004684);
+
+boundaryField
+{
+    inlet
+    {
+        type            timeVaryingMappedFixedValue;   // DNS profile, constant/boundaryData/inlet
+        offset          (0 0 0 0 0 0);
+        setAverage      off;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform (0.004684 0 0 0.004684 0 0.004684);
+        value           uniform (0.004684 0 0 0.004684 0 0.004684);
+    }
+    "(topWall|bottomWall)"
+    {
+        type            fixedValue;            // tutorial
+        value           uniform (1e-16 1e-16 1e-16 1e-16 1e-16 1e-16);
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

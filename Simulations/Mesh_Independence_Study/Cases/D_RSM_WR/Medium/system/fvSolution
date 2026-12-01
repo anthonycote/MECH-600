@@ -1,0 +1,97 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        DICGaussSeidel;
+        tolerance       1e-12;
+        relTol          0.05;       // default 0: but 0.05 is two times faster and same answers 
+        minIter         3;
+    }
+
+    U
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-12;
+        relTol          0.05;       // default 0: but 0.05 is two times faster and same answers 
+        minIter         3;
+    }
+
+    "(k|omega|nuTilda)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-12;
+        relTol          0;
+        minIter         3;
+    }
+
+    "(epsilon|phit)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-12;
+        relTol          0;
+        minIter         3;
+    }
+
+    f
+    {
+        solver          PBiCGStab;
+        preconditioner  DIC;
+        tolerance       1e-12;
+        relTol          0;
+        minIter         3;
+    }
+
+    R
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-12;
+        relTol          0;
+        minIter         3;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    consistent          yes;
+    //pRefCell            0;  The tutorial channel has no outlet so it needs a pressure reference
+    //pRefValue           0;  Our case has a fixed p outlet so the reference isnt needed. 
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U               0.7;
+        k               0.5;
+        omega           0.5;
+        nuTilda         0.5;
+        epsilon         0.5;
+        "(phit|f)"      0.5;
+        R               0.25;  // default is 0.4, but R relaxation must be below 1/3 for stability 
+    }
+}
+
+
+// ************************************************************************* //

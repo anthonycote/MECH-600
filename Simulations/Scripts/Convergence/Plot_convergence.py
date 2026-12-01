@@ -117,7 +117,7 @@ def x_R_history(case_dir):
 
 def thousands(value, position):
     """Tick label in thousands of iterations: 5000 -> 5k."""
-    return f"{value / 1000:g}k" if value > 0 else "0"
+    return f"{value / 1000:g}k" if value >= 1000 else f"{value:g}"
 
 
 def plot_convergence(case):
@@ -139,7 +139,9 @@ def plot_convergence(case):
     ax.axhline(CF_MAX_DNS, color="0.5", lw=0.8, ls="--")
     ax.text(1.02, CF_MAX_DNS, "DNS", transform=ax.get_yaxis_transform(), ha="left", va="center",
             fontsize=10, color="0.4")              # outside the panel, at the dashed line
-    ax.set_ylim(0.026, 0.030)
+    lo = min(Cf[-1], CF_MAX_DNS)
+    hi = max(Cf[-1], CF_MAX_DNS)
+    ax.set_ylim(lo - 0.25 * (hi - lo) - 0.001, hi + 0.25 * (hi - lo) + 0.001)   # final value and DNS both in view
     ax.set_ylabel(r"$C_{f,\max}$")
 
     # -- x_R (saved times only)
@@ -159,7 +161,7 @@ def plot_convergence(case):
     ax.set_ylabel("initial residual")
     ax.set_xlabel("iteration")
     ax.set_xlim(0, it_res[-1])
-    ax.set_xticks(np.linspace(0, it_res[-1], 5))
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, steps=[1, 2, 2.5, 5, 10]))
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(thousands))
     handles, labels = ax.get_legend_handles_labels()
 

@@ -1,0 +1,48 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volSymmTensorField;
+    object      R;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [ 0 2 -2 0 0 0 0 ];
+
+// 2k/3, k = slit-average of the DNS inlet
+internalField    uniform (0.004684 0 0 0.004684 0 0.004684); // (xx xy xz yy yz zz)
+
+boundaryField
+{
+    "(topWall|bottomWall)"
+    {
+        type            fixedValue;
+        value           uniform (1e-16 1e-16 1e-16 1e-16 1e-16 1e-16);
+    }
+    inlet
+    {
+        type            timeVaryingMappedFixedValue;   // DNS profile from constant/boundaryData/inlet/0/R
+        offset          (0 0 0 0 0 0);
+        setAverage      off;
+    }
+    outlet
+    {
+        type            inletOutlet;                   // zeroGradient out, fixed value if flow comes back in
+        inletValue      uniform (0.004684 0 0 0.004684 0 0.004684);
+        value           uniform (0.004684 0 0 0.004684 0 0.004684);
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

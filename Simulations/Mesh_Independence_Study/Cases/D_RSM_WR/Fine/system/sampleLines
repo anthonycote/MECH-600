@@ -1,0 +1,21 @@
+// Wall-normal lines at the DNS stations x/B = 1..9 (values at the faces the line crosses, incl. the walls)
+// Run:  postProcess -latestTime -funcs '(sampleLines sampleWalls)'
+
+type            sets;
+libs            (sampling);
+interpolationScheme cellPoint;
+setFormat       csv;
+fields          (U k nut R grad(U));   // EB-RSM: R sampled directly
+                                     // EB-RSM: add Reynoulds stress tensor
+sets
+{
+    x1 { type face; axis y; start (1 0 0.05); end (1 2 0.05); }
+    x2 { type face; axis y; start (2 0 0.05); end (2 2 0.05); }
+    x3 { type face; axis y; start (3 0 0.05); end (3 2 0.05); }
+    x4 { type face; axis y; start (4 0 0.05); end (4 2 0.05); }
+    x5 { type face; axis y; start (5 0 0.05); end (5 2 0.05); }
+    x6 { type face; axis y; start (6 0 0.05); end (6 2 0.05); }
+    x7 { type face; axis y; start (7 0 0.05); end (7 2 0.05); }
+    x8 { type face; axis y; start (8 0 0.05); end (8 2 0.05); }
+    x9 { type face; axis y; start (9 0 0.05); end (9 2 0.05); }
+}

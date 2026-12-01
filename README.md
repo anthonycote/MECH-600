@@ -25,9 +25,14 @@ affect predictions, using DNS data for validation.
   convergence analysis for each model.
 - `Post_Processing/` — tools for extracting results, comparing against
   DNS, and generating plots.
-- `Scripts/` — supporting utilities, including inlet-profile generation.
+- `Scripts/` — supporting utilities, including inlet-profile generation and convergence-history plotting.
 
 ## Status
 
-Work in progress. Simulation cases and further instructions will be added
-as they are prepared for sharing.
+The four comparison case setups (A–D), their three-mesh studies, and current
+post-processing and convergence workflows are included. See the folder READMEs
+for required inputs and run instructions. Generated solver fields are kept
+locally; sampled analysis inputs and comparison figures are shared.
+
+The presentation PDF is available in `Documents/Presentation/`. Further
+refinements to analysis and documentation may follow.

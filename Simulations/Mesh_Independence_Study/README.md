@@ -1,7 +1,8 @@
 # Mesh-independence study
 
-**Status: Work in progress.** Cases and analysis may be updated as the studies
-for additional models are completed.
+**Status: Current study snapshot.** Coarse, medium, and fine setups and sampled
+inputs are included for cases A, B, C, and D. Analysis can be rerun as inputs
+are updated.
 
 This folder compares coarse, medium, and fine meshes for each model. It extracts
 quantities of interest and estimates discretization uncertainty using the Grid

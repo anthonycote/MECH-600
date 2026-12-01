@@ -5,7 +5,7 @@ additional cases are checked.
 
 This folder plots solver residuals and monitored flow quantities against
 iteration, so convergence can be assessed using both residuals and physical
-results. The current example contains RSM case data.
+results. The current examples contain Case B, C, and D data.
 
 ## 1. Copy the input data
 

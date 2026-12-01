@@ -1,0 +1,36 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.007026;
+
+boundaryField
+{
+    inlet
+    {
+        type            timeVaryingMappedFixedValue;   // DNS profile, constant/boundaryData/inlet
+        offset          0;
+        setAverage      off;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.007026;
+        value           uniform 0.007026;
+    }
+    "(topWall|bottomWall)"
+    {
+        type            fixedValue;            // tutorial
+        value           uniform 1e-10;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

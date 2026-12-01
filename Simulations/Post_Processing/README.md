@@ -66,6 +66,14 @@ comparison plots and summary table in `Figures/`:
 - `profiles.pdf` — velocity and turbulence profiles.
 - `anisotropy.pdf` — distribution of turbulence among the three directions.
 - `point_quantities.txt` — peak friction, its location, and reattachment comparison.
+- `along_x.pdf` — comparisons of profile-derived quantities along the wall jet.
+- `*_slide.pdf` and `legend_*_slide.pdf` — slide-format figures and separate
+  legends, including profiles grouped as A/B and C/D.
+
+`ParaView/` contains the Case D contour state, color presets, and exported
+images. When loading the state on another computer, remap its saved input paths
+to your own Case D solution. The state needs locally generated solver fields;
+these are not included with the shared setup.
 
 To update the figures after a new run, refresh the copied samples and repeat
 steps 2 and 3. Matching output files are overwritten; old case folders in

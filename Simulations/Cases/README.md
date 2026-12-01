@@ -4,10 +4,14 @@ This folder holds the selected case setups for the final model and wall-treatmen
 comparisons. Mesh-refinement cases are kept separately in
 `Simulations/Mesh_Independence_Study/`.
 
-**Status:** `C_SST_WR` contains the selected SST wall-resolved setup.
-`D_RSM_WR` contains the finalized EB-RSM wall-resolved setup and its
-troubleshooting log. `B_SST_WF` contains the SST case with Spalding wall-law
-treatment. Case A remains a placeholder.
+**Status: Completed comparison setups.** The four selected cases are:
+
+- `A_KEps_WF` — k-epsilon with wall functions and Spalding wall-law treatment.
+- `B_SST_WF` — SST with wall functions and Spalding wall-law treatment.
+- `C_SST_WR` — SST with wall-resolved treatment.
+- `D_RSM_WR` — EB-RSM with wall-resolved treatment, including its troubleshooting log.
+
+See each case's settings and README, where provided, before running.
 
 ## Case contents
 
