@@ -1,0 +1,13 @@
+// Wall shear stress on both walls, one value per wall face (for Cf and x_R)
+
+type            surfaces;
+libs            (sampling);
+interpolationScheme cell; 
+surfaceFormat   raw;
+fields          (wallShearStress);
+
+surfaces
+{
+    bottomWall { type patch; patches (bottomWall); interpolate false; }
+    topWall    { type patch; patches (topWall);    interpolate false; }
+}

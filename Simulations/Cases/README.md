@@ -6,7 +6,8 @@ comparisons. Mesh-refinement cases are kept separately in
 
 **Status:** `C_SST_WR` contains the selected SST wall-resolved setup.
 `D_RSM_WR` contains the finalized EB-RSM wall-resolved setup and its
-troubleshooting log. A and B remain placeholders for the planned cases.
+troubleshooting log. `B_SST_WF` contains the SST case with Spalding wall-law
+treatment. Case A remains a placeholder.
 
 ## Case contents
 
