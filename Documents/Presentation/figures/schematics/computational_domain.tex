@@ -1,0 +1,60 @@
+% Computational domain for the RANS: full 2-D domain, x/B in [-40, 40], H = 2B.
+% Equal x and y scales. |x| <= 4B drawn to scale; outer parts compressed (break marks).
+% Drawing units: 1 = B for |x| <= 4; outlets drawn at +-6.5.
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,>={Stealth[length=1.5mm]},font=\scriptsize]
+  \colorlet{inc}{red!70!black}
+  \colorlet{outc}{blue!65!black}
+  \def\xo{6.5}   % drawn outlet position
+  \def\xb{5.0}   % drawn break position
+  % fluid region
+  \fill[black!3] (-\xo,0) rectangle (\xo,2);
+  % ---------- walls ----------
+  \fill[pattern=north east lines,pattern color=black!40] (-\xo,-0.2) rectangle (\xo,0);
+  \fill[pattern=north east lines,pattern color=black!40] (-\xo,2) rectangle (-0.5,2.2);
+  \fill[pattern=north east lines,pattern color=black!40] (0.5,2) rectangle (\xo,2.2);
+  \draw[line width=1pt] (-\xo,0) -- (\xo,0);
+  \draw[line width=1pt] (-\xo,2) -- (-0.5,2);
+  \draw[line width=1pt] (0.5,2) -- (\xo,2);
+  % break marks (domain compressed beyond |x| = 4B)
+  \foreach \xx in {-\xb,\xb}{
+    \foreach \yy in {0,2}{
+      \fill[white] (\xx-0.1,\yy-0.25) rectangle (\xx+0.1,\yy+0.25);
+      \draw[black!70] (\xx-0.18,\yy-0.25) -- (\xx+0.02,\yy+0.25);
+      \draw[black!70] (\xx-0.02,\yy-0.25) -- (\xx+0.18,\yy+0.25);
+    }
+  }
+  % ---------- inlet: slit ----------
+  \begin{scope}[inpart]
+  \draw[inc,line width=2pt] (-0.5,2) -- (0.5,2);
+  \foreach \xx in {-0.3,0,0.3}{\draw[->,inc,line width=0.6pt] (\xx,2.75) -- (\xx,2.1);}
+  \end{scope}
+  % ---------- outlets ----------
+  \begin{scope}[outpart]
+  \draw[outc,line width=2pt] (-\xo,0) -- (-\xo,2);
+  \draw[outc,line width=2pt] (\xo,0) -- (\xo,2);
+  \draw[->,outc,line width=0.6pt] (-\xo,1) -- (-\xo-0.5,1);
+  \draw[->,outc,line width=0.6pt] (\xo,1) -- (\xo+0.5,1);
+  \node[outc,anchor=east,align=center] at (-\xo-0.55,0.75) {\textbf{Outlet}\\$p=0$\\[4pt]$\partial_n\!\begin{pmatrix}\langle u_\alpha\rangle\\ k\\ \varepsilon/\omega\end{pmatrix}\!=0$};
+  \node[outc,anchor=west,align=center] at (\xo+0.55,0.75) {\textbf{Outlet}\\$p=0$\\[4pt]$\partial_n\!\begin{pmatrix}\langle u_\alpha\rangle\\ k\\ \varepsilon/\omega\end{pmatrix}\!=0$};
+  \end{scope}
+  % ---------- origin and axes ----------
+  \fill[black] (0,0) circle (1.6pt);
+  \draw[->,black!70] (0,0) -- (0.9,0);
+  \draw[->,black!70] (0,0) -- (0,0.9);
+  \node[black!70,anchor=south west] at (0.9,0) {$x$};
+  \node[black!70,anchor=east] at (0,0.9) {$y$};
+  % ---------- dimensions ----------
+  \draw[<->,black!70] (-0.5,3.0) -- (0.5,3.0) node[midway,above] {$B$};
+  \draw[<->,black!70] (-3,0.05) -- (-3,1.95) node[midway,fill=black!3,inner sep=1pt] {$H=2B$};
+  \draw[<->,black!70] (-\xo,-0.75) -- (\xo,-0.75) node[midway,fill=white,inner sep=2pt] {$L=80B$};
+  % ---------- boundary-condition labels (walls vertically aligned) ----------
+  \begin{scope}[inpart]
+  \node[inc,anchor=west] at (0.8,2.85)
+    {\begin{tabular}{@{}l@{\;}l@{}}
+       \textbf{Inlet (slit):} & channel DNS profiles\\
+                             & $\langle u_y\rangle$, $k$, $\varepsilon$ or $\omega$, $R_{\alpha\beta}$
+     \end{tabular}};
+  \end{scope}
+  \node[anchor=south] at (-2.8,2.25) {\textbf{Walls:} no slip};
+  \node[anchor=west,align=left] at (\xo+0.9,3.15) {\textbf{Front/back}\\\texttt{empty} (2-D)};
+\end{tikzpicture}
