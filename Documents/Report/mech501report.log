@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  3 DEC 2026 16:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  3 DEC 2026 16:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -762,19 +762,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-4.88368pt}.
 
 [3 <./figs/convergence_D_RSM_WR.pdf> <./figs/Cf_wall.pdf>]
-<figs/along_x.pdf, id=174, 484.5205pt x 151.21346pt>
+<figs/along_x.pdf, id=174, 491.02477pt x 172.62645pt>
 File: figs/along_x.pdf Graphic file (type pdf)
 <use figs/along_x.pdf>
 Package pdftex.def Info: figs/along_x.pdf  used on input line 369.
-(pdftex.def)             Requested size: 469.75502pt x 146.60994pt.
+(pdftex.def)             Requested size: 469.75502pt x 165.1558pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-<figs/anisotropy.pdf, id=176, 493.00914pt x 171.68901pt>
+<figs/anisotropy.pdf, id=176, 493.00914pt x 194.31746pt>
 File: figs/anisotropy.pdf Graphic file (type pdf)
 <use figs/anisotropy.pdf>
 Package pdftex.def Info: figs/anisotropy.pdf  used on input line 378.
-(pdftex.def)             Requested size: 469.75502pt x 163.5909pt.
+(pdftex.def)             Requested size: 469.75502pt x 185.15202pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -844,7 +844,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  90i,16n,104p,2550b,960s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on mech501report.pdf (6 pages, 407874 bytes).
+Output written on mech501report.pdf (6 pages, 408140 bytes).
 PDF statistics:
  356 PDF objects out of 1000 (max. 8388607)
  239 compressed objects within 3 object streams

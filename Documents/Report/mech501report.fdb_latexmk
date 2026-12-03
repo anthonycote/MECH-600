@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796334115.27628 "/Users/anthony/Documents/F2026/MECH 600/MECH-600/Documents/Report/mech501report.tex" "mech501report.pdf" "mech501report" 1796334116.22318 0
-  "/Users/anthony/Documents/F2026/MECH 600/MECH-600/Documents/Report/mech501report.tex" 1796334115.08925 28120 90fa1baf3bc38e23443f8cbd1a602320 ""
+["pdflatex"] 1796334907.01363 "/Users/anthony/Documents/F2026/MECH 600/MECH-600/Documents/Report/mech501report.tex" "mech501report.pdf" "mech501report" 1796334907.96062 0
+  "/Users/anthony/Documents/F2026/MECH 600/MECH-600/Documents/Report/mech501report.tex" 1796334746.28262 28120 90fa1baf3bc38e23443f8cbd1a602320 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
@@ -188,16 +188,16 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1789011293 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "figs/Cf_wall.pdf" 1796332194.61416 24033 593aa7e5ba840e10b13ed370442d6942 ""
-  "figs/along_x.pdf" 1796332195.01819 28173 6ec0b953892d8696a4eb114ac099a636 ""
-  "figs/anisotropy.pdf" 1796332194.89219 35315 cef361b7bd49f268c8b9f7c17fb11f7c ""
+  "figs/Cf_wall.pdf" 1796334905.67218 24033 e1a93fe0329d1180ac71461fe843f194 ""
+  "figs/along_x.pdf" 1796334906.05448 28350 8e5df3f64cd4edc377ff8742cfa556dc ""
+  "figs/anisotropy.pdf" 1796334905.93347 35413 0a49de12998dcb6fff0c6c0e3a82eebe ""
   "figs/convergence_D_RSM_WR.pdf" 1796333411.58756 66742 25f7a0324bfc6050395f18c408cc5754 ""
   "figs/schematics/case_schematic_data.tex" 1796249023.86373 35183 acbfc52850ed8331192835dfed99e552 ""
   "logos/logoMcGill.eps" 1791784088 20294 352f672c9567ae8192eccd05bc5fc93d ""
-  "mech501report.aux" 1796334116.1668 5320 a20aba8e100f365ab2fe104f3a8d3ce7 "pdflatex"
+  "mech501report.aux" 1796334907.90266 5320 a20aba8e100f365ab2fe104f3a8d3ce7 "pdflatex"
   "mech501report.cls" 1791791786 4245 7127754a97261a59ab488ff7a9dbdc49 ""
-  "mech501report.out" 1796334116.16746 1582 a8c699aa8f2001ad0bfb9e72de5c5c86 "pdflatex"
-  "mech501report.tex" 1796334115.08925 28120 90fa1baf3bc38e23443f8cbd1a602320 ""
+  "mech501report.out" 1796334907.90333 1582 a8c699aa8f2001ad0bfb9e72de5c5c86 "pdflatex"
+  "mech501report.tex" 1796334746.28262 28120 90fa1baf3bc38e23443f8cbd1a602320 ""
   (generated)
   "mech501report.aux"
   "mech501report.log"

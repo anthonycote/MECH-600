@@ -409,8 +409,8 @@ if __name__ == "__main__":
     plot_Cf(cases)
     plot_profiles(cases, profile_fields, profile_labels, STATIONS, "profiles.pdf",
                   width=18, height=15.5, axes_cfg=profile_axes, column="double", fontsize=11)
-    plot_anisotropy(cases, STATIONS, "anisotropy.pdf", width=10, height=2.9)
-    plot_along_x(cases, "along_x.pdf", width=10, height=2.5)
+    plot_anisotropy(cases, STATIONS, "anisotropy.pdf", width=10, height=3.35)
+    plot_along_x(cases, "along_x.pdf", width=10, height=2.85)
 
     # -- slides: wide format (slide is 16:9), no legend on the figure (saved separately);
     #    profiles split into two clicks,
