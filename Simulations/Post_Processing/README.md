@@ -1,7 +1,7 @@
 # Post-processing
 
-**Status: Work in progress.** Scripts and instructions may be updated as more
-simulation cases are added and checked.
+**Status: Completed project workflow.** Inputs, extracted comparisons, and
+figures for cases A–D are included. Rerun the workflow when input data change.
 
 This folder extracts the available simulation results and DNS reference data
 into a common format, then plots them together for comparison.

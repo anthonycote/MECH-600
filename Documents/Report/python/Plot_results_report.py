@@ -48,6 +48,9 @@ DNS_STYLE = {"color": "black", "marker": "o", "ms": 5, "mfc": "none", "ls": "non
 DNS_LINE  = {"color": "black", "lw": 0.5, "alpha": 0.6}           # all DNS points, thin line
 
 STATIONS = [1, 5, 9]                       # start / middle / end (all 1..9 are in Output/)
+ANISOTROPY_STATIONS = [5, 9]               # as on the slides: wall jet developed (5) and decaying (9)
+REPORT_FONT = 9                            # pt; report text is 11 pt, captions 10 pt
+REPORT_DNS_STYLE = dict(DNS_STYLE, ms=3.5, mew=0.7)   # smaller DNS markers at report size
 ALL_STATIONS = list(range(1, 10))          # along-x figure: every station
 
 plt.rcParams.update({"font.size": 11, "axes.labelsize": 11, "xtick.labelsize": 11, "ytick.labelsize": 11,
@@ -118,6 +121,23 @@ def legend_two_rows(fig, extra=None, fontsize=11, below=False):
                    handlelength=2.2)
 
 
+def legend_row(fig, cases, extra=None, fontsize=8):
+    """
+    Report: one legend row under the panels, in the fixed order DNS, A, B, C, D (+ extra).
+    Built from the styles, so it does not depend on which panel carries the labels.
+    """
+    handles = [matplotlib.lines.Line2D([], [], **REPORT_DNS_STYLE)]
+    labels  = ["DNS"]
+    for name in cases:
+        handles.append(matplotlib.lines.Line2D([], [], **STYLE[name[0]]))
+        labels.append(label(name))
+    if extra:
+        handles.append(extra[1])
+        labels.append(extra[0])
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=len(labels),
+               fontsize=fontsize, columnspacing=1.4, handlelength=2.4, handletextpad=0.5, borderaxespad=0.0)
+
+
 # -- Slide figures: one fixed canvas (twice the free area of the slide column, 10.9 x 7.8 cm) and
 #    identical margins, NOT cropped to the content -> panels have the same size on every slide.
 #    Layout only: data and axis limits are the same as in the report figures.
@@ -176,15 +196,15 @@ def save_legend_row(cases, filename, fontsize=11):
 
 
 # ---------------------------------------------------------------- C_f along the wall
-def plot_Cf(cases, column="single", fontsize=11):
+def plot_Cf(cases, column="single", fontsize=REPORT_FONT):
     set_latex_style(fontsize)
-    fig, ax = plt.subplots(figsize=(3.5, 3))
+    fig, ax = plt.subplots(figsize=(3.5, 2.35))
     dns = read_csv(OUTPUT / "DNS" / "Cf_bottom.csv")
     near = dns_markers(dns["x"][dns["x"] < 2], 11)
     far  = dns_markers(dns["x"], 41)
     j    = np.unique(np.concatenate([near, far[dns["x"][far] >= 2.3]]))
     ax.plot(dns["x"], dns["Cf"], **DNS_LINE)
-    ax.plot(dns["x"][j], dns["Cf"][j], label="DNS", **DNS_STYLE)
+    ax.plot(dns["x"][j], dns["Cf"][j], label="DNS", **REPORT_DNS_STYLE)
     for name in cases:
         d = read_csv(OUTPUT / name / "Cf_bottom.csv")
         right = d["x"] > 0
@@ -195,15 +215,8 @@ def plot_Cf(cases, column="single", fontsize=11):
     ax.set_xlabel(r"$x/B$")
     ax.set_ylabel(r"$C_f = \tau_w/\left( \frac{1}{2}\rho U_b^2 \right)$")
     ax.set_ylim(bottom=0)
-
-    ax.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.25),
-        ncol=2,
-        frameon=False,
-        columnspacing=1.0,
-        handlelength=2.0,
-    )
+    ax.grid(False)
+    ax.legend(loc="upper right", fontsize=fontsize - 1, frameon=False, handlelength=2.4, labelspacing=0.3)
 
     export_report_fig(fig, "Cf_wall.pdf", column=column, fontsize=fontsize)
 
@@ -260,59 +273,70 @@ def plot_profiles(cases, fields, labels, stations, filename, width, height,
 
 
 # ---------------------------------------------------------------- anisotropy
-def plot_anisotropy(cases, stations, filename, width=18, height=6.5,
-                    legend=True, layout=None, column="double", fontsize=11):
+def plot_anisotropy(cases, stations, filename, width=18, height=6.0,
+                    legend=True, layout=None, column="double", fontsize=REPORT_FONT):
     """
-    Normal stress divided by k: <u'u'>/k.
+    Normal stresses divided by k: <u'u'>/k, <v'v'>/k, <w'w'>/k, one pair of panels per
+    component (one panel per station), all in one row.
     Isotropic turbulence gives 2/3 (dashed line); dividing by k removes the
     "too little k" effect, so only the SHARING between directions is compared.
     """
     set_latex_style(fontsize)
-    fields = ["uu"]
-    names  = [r"$\langle u'u'\rangle/k$"]
-    nr, nc = len(fields), len(stations)
-    fig, axes = plt.subplots(nr, nc, figsize=(width * CM, height * CM), sharex=True, sharey=True, squeeze=False)
+    fields = ["uu", "vv", "ww"]
+    names  = [r"$\langle u'u'\rangle/k$", r"$\langle v'v'\rangle/k$", r"$\langle w'w'\rangle/k$"]
+    ns     = len(stations)
+    # panel columns, with a narrow empty column between the components
+    ratios = []
+    for f in fields:
+        ratios += [1] * ns + [0.35]
+    ratios = ratios[:-1]
+    fig = plt.figure(figsize=(width * CM, height * CM))
+    gs  = fig.add_gridspec(1, len(ratios), width_ratios=ratios, wspace=0.08)
     dns  = read_csv(OUTPUT / "DNS" / "profiles.csv")
     data = {name: read_csv(OUTPUT / name / "profiles.csv") for name in cases}
 
-    for r, (f, nm) in enumerate(zip(fields, names)):
+    first = None
+    pairs = []
+    for g, (f, nm) in enumerate(zip(fields, names)):
+        pair = []
         for c, xB in enumerate(stations):
-            ax = axes[r, c]
+            ax = fig.add_subplot(gs[0, g * (ns + 1) + c], sharey=first)
+            first = first or ax
+            pair.append(ax)
             m  = (dns["xB"] == xB) & (dns["k"] > 0)
-            j  = dns_markers(dns["y"][m])
+            j  = dns_markers(dns["y"][m], 16)
             ax.plot(dns[f][m] / dns["k"][m], dns["y"][m], **DNS_LINE)
-            ax.plot(dns[f][m][j] / dns["k"][m][j], dns["y"][m][j], **DNS_STYLE,
-                    label="DNS" if (r, c) == (0, 0) else None)
+            ax.plot(dns[f][m][j] / dns["k"][m][j], dns["y"][m][j], **REPORT_DNS_STYLE)
             for name in cases:
                 d = data[name]
                 m = (d["xB"] == xB) & (d["k"] > 1e-8)          # skip the wall point (k = 0)
-                ax.plot(d[f][m] / d["k"][m], d["y"][m], **STYLE[name[0]],
-                        label=label(name) if (r, c) == (0, 0) else None)
+                ax.plot(d[f][m] / d["k"][m], d["y"][m], **STYLE[name[0]])
             ax.axvline(2.0 / 3.0, color="0.5", lw=0.8, ls="--", zorder=0)
             ax.set_xlim(0, 1.4)
             ax.set_xticks([0.5, 1.0])                     # no 0: keeps the corner free
             ax.set_ylim(0, 2)
             ax.set_yticks([0, 1, 2])
             ax.xaxis.set_major_formatter(FormatStrFormatter("%g"))
-            if c == nc - 1:                                   # row name outside, on the right
-                ax.text(1.06, 0.5, nm, transform=ax.transAxes, ha="left", va="center")
-            if r == 0:
-                ax.set_title(rf"$x/B={xB}$", pad=6)
-            if c == 0:
-                ax.set_ylabel(r"$y/B$")
-            if r == nr - 1:
-                ax.set_xlabel(r"$\langle u'u'\rangle/k$" if c == nc // 2 else "")
-
+            ax.set_title(rf"$x/B={xB}$", pad=3, fontsize=fontsize - 1)
             ax.grid(False)
+            if g == 0 and c == 0:
+                ax.set_ylabel(r"$y/B$")
+            else:
+                ax.tick_params(labelleft=False)
+        pairs.append((pair, nm))
+    # fixed margins (figure fractions): panels, then the component names, then the legend row
+    fig.set_size_inches(6.5, 6.5 * height / width)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.91, bottom=0.30)
+    for pair, nm in pairs:                               # component name centred under its pair of panels
+        left, right = pair[0].get_position(), pair[-1].get_position()
+        fig.text((left.x0 + right.x1) / 2, 0.175, nm, ha="center", va="center")
     if legend:
-        legend_two_rows(fig, extra=("isotropic, 2/3", ISO_LINE()), fontsize=fontsize, below=True)
-    if layout is None:
-        fig.tight_layout(h_pad=0.8, w_pad=0.5)
-        export_figure(fig, filename, column=column, fontsize=fontsize)
-        plt.close(fig)
-    else:
-        save_figure(fig, filename, layout)
-        plt.close(fig)
+        legend_row(fig, cases, extra=("isotropic, 2/3", ISO_LINE()), fontsize=fontsize - 1)
+        fig.legends[0].set_bbox_to_anchor((0.5, 0.045))
+        fig.legends[0].set_loc("center")
+    fig.savefig(FIGURES / filename, bbox_inches="tight", pad_inches=0.01)
+    print(f"Saved figure: {FIGURES / filename}")
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- along the wall jet
@@ -337,7 +361,7 @@ def along_x(name):
 
 
 def plot_along_x(cases, filename, width=33, height=10,
-                 legend=True, layout=None, column="double", fontsize=11):
+                 legend=True, layout=None, column="double", fontsize=REPORT_FONT):
     """
     The story along the wall jet, read left to right:
     1. how much mixing each unit of turbulence gives (|<u'v'>|/k; shear layers ~0.3)
@@ -352,7 +376,7 @@ def plot_along_x(cases, filename, width=33, height=10,
         for ax, v in zip(axes, values):
             if name == "DNS":
                 ax.plot(x, v, **DNS_LINE)
-                ax.plot(x, v, **DNS_STYLE, label="DNS" if ax is axes[0] else None)
+                ax.plot(x, v, **REPORT_DNS_STYLE, label="DNS" if ax is axes[0] else None)
             else:
                 ax.plot(x, v, **STYLE[name[0]], label=label(name) if ax is axes[0] else None)
 
@@ -364,12 +388,18 @@ def plot_along_x(cases, filename, width=33, height=10,
         ax.set_xlim(1, 9)
         ax.set_xticks(x)
         ax.set_ylim(lim)
+        ax.grid(False)
 
     if legend:
-        legend_two_rows(fig, fontsize=fontsize, below=True)
+        legend_row(fig, cases, fontsize=fontsize - 1)
+        fig.legends[0].set_loc("lower center")
+        fig.legends[0].set_bbox_to_anchor((0.5, 0.0))
     if layout is None:
-        fig.tight_layout(w_pad=1.5)
-        export_figure(fig, filename, column=column, fontsize=fontsize)
+        # fixed margins at the printed width: panels, x labels, then the legend row just below
+        fig.set_size_inches(6.5, 6.5 * height / width)
+        fig.subplots_adjust(left=0.07, right=0.99, top=0.97, bottom=0.36, wspace=0.32)
+        fig.savefig(FIGURES / filename, bbox_inches="tight", pad_inches=0.03)
+        print(f"Saved figure: {FIGURES / filename}")
         plt.close(fig)
     else:
         save_figure(fig, filename, layout)
@@ -407,10 +437,11 @@ if __name__ == "__main__":
 
     # -- report: all runs, legend on top
     plot_Cf(cases)
-    plot_profiles(cases, profile_fields, profile_labels, STATIONS, "profiles.pdf",
-                  width=18, height=15.5, axes_cfg=profile_axes, column="double", fontsize=11)
-    plot_anisotropy(cases, STATIONS, "anisotropy.pdf", width=10, height=3.35)
-    plot_along_x(cases, "along_x.pdf", width=10, height=2.85)
+    # profiles.pdf (u_x, k, -u'v' at x/B = 1, 5, 9) is not used in the report; uncomment to regenerate
+    # plot_profiles(cases, profile_fields, profile_labels, STATIONS, "profiles.pdf",
+    #               width=18, height=15.5, axes_cfg=profile_axes, column="double", fontsize=11)
+    plot_anisotropy(cases, ANISOTROPY_STATIONS, "anisotropy.pdf", width=18, height=5.0)
+    plot_along_x(cases, "along_x.pdf", width=10, height=2.6)
 
     # -- slides: wide format (slide is 16:9), no legend on the figure (saved separately);
     #    profiles split into two clicks,

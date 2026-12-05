@@ -1,0 +1,15 @@
+% The graphical abstract on its own, at the width it has in the report.
+% Build from the report folder:
+%   pdflatex -output-directory figs figs/graphical_abstract_standalone.tex
+\documentclass[11pt,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, patterns}
+\usepackage{colortbl}
+\tikzset{slitpart/.style={}, recpart/.style={}, jetpart/.style={}, stationpart/.style={}}
+\begin{document}
+\begin{minipage}{422.77664pt}   % 0.9\textwidth of the report
+\centering
+\input{figs/graphical_abstract}
+\end{minipage}
+\end{document}

@@ -75,12 +75,16 @@ require remapping saved paths to your local computed fields.
 
 - [Presentation PDF](Documents/Presentation/CFD_Project_AlAbed_Cote.pdf)
   and [supporting figures](Documents/Presentation/figures/).
-- [Report PDF](Documents/Report/mech501report.pdf)
+- [Report PDF](Documents/Report/CFD_Project_Report_AlAbed_Cote.pdf)
   and [LaTeX source](Documents/Report/mech501report.tex).
 - [Proposal](Documents/Proposal/) and [reference papers](Documents/Papers/).
 
-The four-case simulation and analysis materials are assembled. The report is
-under final team review; this repository has not yet been marked as the final
-submission version. Once review is complete, tag the submission commit and
-create the case ZIP locally with the hidden `.git` directory included, as
-required for assessment of Git history. GitHub's Download ZIP omits `.git`.
+The report editing is complete, and the four comparison cases, mesh studies,
+analysis inputs, scripts, figures, and presentation are included. The linked
+report PDF is the edited version prepared for submission; its LaTeX source
+and supporting materials are in `Documents/Report/`.
+
+For the Git bonus, create the submission ZIP locally with the hidden `.git`
+directory included and verify the history in an extracted copy. GitHub's
+Download ZIP omits `.git`. The submission tag and archive are prepared separately
+once the repository contents are approved for submission.

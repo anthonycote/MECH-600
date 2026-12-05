@@ -1,16 +1,16 @@
 \documentclass[twocolumn]{mech501report}
 \usepackage{tikz}
 \usepackage{subcaption}
-\usepackage{lipsum}
+\usepackage{colortbl}
 \usepackage{graphicx}
 \usepackage{dblfloatfix}
 \usetikzlibrary{positioning, arrows.meta, patterns}
 
-\coursecode{MECH 501/600}
+\coursecode{MECH 600}
 \title{Assessment of RANS Models for the  Simulation of Planar Impinging Jets}
-\studentnames{A. I. Al Abed \& A. Côté}
-\projecttitle{CFD Project Report}
-\date{MECH 501/600 --- Fall 2026}
+\studentnames{A.~Al Abed \& A.~Côté} % template: first name abbreviated
+\projecttitle{Project Final Report}
+\date{MECH 600 --- Fall 2026}
 
 \tikzset{
   slitpart/.style={},
@@ -21,165 +21,53 @@
   outpart/.style={}
 }
 
-% Optional graphical abstract: the verification-and-validation workflow
+% Graphical abstract: figs/graphical_abstract.tex (also compiled on its own)
 \graphicalabstract{
-    \begin{center}
-        \begin{tikzpicture}[>=latex, node distance=8mm and 6mm,
-            box/.style={draw, rounded corners=3pt, minimum width=2.1cm, minimum height=1.0cm,
-                        align=center, fill=gray!10, font=\small},
-            arrow/.style={->, thick}]
-            \node[box] (geo)  {Flow case \\ \& geometry};
-            \node[box, right=of geo]  (mesh) {Mesh \& $y^+$ \\distribution};
-            \node[box, right=of mesh] (ver)  {Verification\\(grid indep.)};
-            \node[box, right=of ver]  (val)  {Validation \&\\model study};
-            \node[box, right=of val]  (dec)  {Recommen-\\dation};
-            \draw[arrow] (geo) -- (mesh);
-            \draw[arrow] (mesh) -- (ver);
-            \draw[arrow] (ver) -- (val);
-            \draw[arrow] (val) -- (dec);
-        \end{tikzpicture}
-    \end{center}
+    \input{figs/graphical_abstract}
 }
 
 % Mandatory abstract
 \reportabstract{
-Planar impinging jets are used in a variety of engineering applications requiring enhanced heat and mass transfer at a surface. The performance of the $k$-$\varepsilon$, $k$-$\omega$ SST, and Elliptic Blending RSM RANS models in the simulation of a confined planar impinging jet is assessed by comparing their peak skin friction coefficient $C_{f,\text{max}}$, reattachment length $x_R$, and other velocity and turbulence quantity profiles with $Re = 5700$ DNS data under various wall treatments. Discretization numerical uncertainties of at most 1\% on the quantities of interest were obtained for all adopted meshes according to the Grid Convergence Index. Near impingement, wall functions were deemed inadequate in reproducing the high shear of the wall jet boundary layer, undershooting DNS data by up to 56\% on $C_{f,\text{max}}$. Moreover, SST models yielded errors of up to 51\% on $x_R$, whereas EB-RSM adequately recovered both metrics, although at a ten-fold computational cost compared to wall-resolved $k$-$\omega$ SST. The use of the latter model is thus recommended for simulations where skin friction is the priority metric, while EB-RSM is to be employed if both skin friction and flow recirculation/reattachment must be accurately predicted.
+Planar impinging jets give high, localized wall shear and heat transfer, which makes them common in cooling, materials processing and surface treatment. Four steady 2-D RANS configurations of a confined planar impinging jet at $Re_B = 5700$ are assessed in OpenFOAM against DNS data: $k$-$\varepsilon$ and $k$-$\omega$ SST with wall functions, and wall-resolved $k$-$\omega$ SST and an elliptic-blending Reynolds-stress model (EB-RSM). The quantities of interest are the peak skin friction on the impingement wall, $C_{f,\max}$, and the reattachment length on the upper wall, $x_R$. A grid study gives mesh uncertainties (GCI) of at most 1\,\%, so the differences from the DNS come from the models. Near impingement, the wall treatment controls the peak wall shear. Wall functions, which assume a settled boundary layer, miss $C_{f,\max}$ by more than half, while resolving the wall captures it within 4\,\%. Downstream, the reattachment is governed by how fast the shear-layer turbulence builds up. All models build it later than the DNS, which keeps the wall jet fast and the recirculation long, up to $+51\,\%$ on $x_R$ for SST. $k$-$\varepsilon$, whose mixing is not capped near impingement, builds turbulence the fastest and reaches $x_R$ within 9\,\%, despite missing the peak wall shear by half. Wall-resolved SST is recommended when wall shear is the priority. EB-RSM captures both, $C_{f,\max}$ within 2\,\% and $x_R$ within 18\,\%, at ten times the cost, and is recommended when the recirculation also matters.
 }
 
 \begin{document}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
-Impinging jets find use in many applications requiring enhanced heat and mass transfer at a surface, from the cooling of electronics to glass tempering. They pose, however, several modelling challenges for common RANS models, which are worthy of investigation.
+Impinging jets turn sharply at a wall, which gives very high, localized wall shear and heat transfer, so they are used for cooling, materials processing and surface treatment. Their design relies on RANS simulations, but the flow combines features that standard closures were not calibrated for, so the choice of turbulence model and wall treatment can change the predicted wall loads by tens of percent. This study asks which RANS model and wall treatment to use for such a flow, and at what uncertainty and cost.
 
-Figure~\ref{fig:flow_schematic} shows the general flow structure of the geometry of interest: fully developped turbulent channel flow is injected from a slot and generates a stagnation point at a bottom surface, from which a fast wall jet spreads outwards. The first quantity of interest thus becomes the peak coefficient of skin friction $C_{f,\text{max}}$ at the bottom surface. The second quantity of interest is the flow reattachment location $x_R$ on the top surface. These flow features yield modelling challenges:
-
+The chosen case is the confined planar impinging jet of Duponcheel and Bartosiewicz \cite{duponcheel}, whose DNS at $Re_B = 5700$ and $H/B = 2$ provides the reference data: mean velocity and Reynolds-stress profiles at $x/B = 1$ to 9, and the wall shear along the impingement wall. The graphical abstract shows the flow: fully developed channel flow leaves a slot of width $B$, stagnates on the bottom wall and turns into two wall jets, and the confinement makes the entrained fluid recirculate under the top wall until it reattaches at $x_R$. Each is a modelling challenge:
 \begin{itemize}
-    \item \textbf{Stagnation region}: The jet decelerates onto the wall squeezing and rotating fluid parcels.
-    \item \textbf{Thin, fast wall jet}: Strong wall shear; non-equilibrium log layer for wall functions.
-    \item \textbf{Recirculation zone}: $x_R$ is model-sensitive.
+    \item \textbf{Stagnation region}: the flow is squeezed, not sheared; models calibrated on shear flows disagree on how much turbulence is produced.
+    \item \textbf{Thin, fast wall jet}: the near-wall layer is new and accelerating, with no equilibrium log layer for wall functions to rely on.
+    \item \textbf{Recirculation}: its length depends on how fast the shear layer above the wall jet mixes, which is model-sensitive.
 \end{itemize}
-
-The selected case follows the confined planar jet direct numerical simulation (DNS) of Duponcheel and Bartosiewicz \cite{duponcheel}, as described in Section \ref{sec:flow_case}. The present study aims to assess the performance of linear eddy-viscosity RANS closures against a Reynolds-Stress Model (RSM) using OpenFOAM, comparing across turbulence models and wall treatments, to determine the most adequate tools to simulate this flow case.
-
-\begin{figure*}[t]
-\centering
-\input{figs/schematics/case_schematic_data}
-\begin{tikzpicture}[x=0.71cm,y=1cm,>={Stealth[length=1.5mm]}]
-    \colorlet{jetc}{red!70!black}
-    \colorlet{recc}{blue!65!black}
-    % ---------- recirculation (behind the data), both sides ----------
-    \begin{scope}[recpart]
-    \foreach \s in {1,-1}{
-        \draw[recc!55,line width=1.0pt,dashed,->] (\s*9.6,1.84) to[out=90-\s*90,in=90+\s*90] (\s*4.5,1.84)
-        to[out=90+\s*90,in=90] (\s*1.25,1.5) to[out=-90,in=90+\s*90] (\s*4,1.15)
-        to[out=90-\s*90,in=-90-\s*35] (\s*8.4,1.5);
-    }
-    \end{scope}
-    % ---------- walls ----------
-    \fill[pattern=north east lines,pattern color=black!40] (-11.2,-0.18) rectangle (11.2,0);
-    \draw[line width=0.9pt] (-11.2,0) -- (11.2,0);
-    \fill[pattern=north east lines,pattern color=black!40] (-11.2,2) rectangle (-0.5,2.18);
-    \fill[pattern=north east lines,pattern color=black!40] (0.5,2) rectangle (11.2,2.18);
-    \draw[line width=0.9pt] (-11.2,2) -- (-0.5,2) -- (-0.5,3.4);
-    \draw[line width=0.9pt] (11.2,2) -- (0.5,2) -- (0.5,3.4);
-    % ---------- slit inflow: turbulent channel profile (DNS) ----------
-    \begin{scope}[slitpart]
-    \begin{scope}[yshift=0.42*0.9cm]
-        \fill[jetc!12] (-0.5,2.9) -- plot coordinates {\slitprofile} -- (0.5,2.9) -- cycle;
-        \draw[jetc,line width=0.8pt] plot coordinates {\slitprofile};
-        \draw[jetc!60,line width=0.4pt] (-0.5,2.9) -- (0.5,2.9);
-        \foreach \xx in {-0.25,0,0.25}{\draw[->,jetc,line width=0.5pt] (\xx,2.88) -- (\xx,2.5);}
-    \end{scope}
-    \node[jetc,anchor=west,align=left] at (0.7,2.95) {fully developed turbulent\\channel flow};
-    \end{scope}
-    % ---------- jet: impingement and turning (sketched streamlines) ----------
-    \begin{scope}[jetpart]
-    \foreach \s in {1,-1}{
-        \draw[->,jetc,line width=1.1pt] (\s*0.15,2.0) -- (\s*0.15,0.55) to[out=-90,in=90+\s*90] (\s*0.6,0.13) -- (\s*0.85,0.13);
-        \draw[->,jetc,line width=1.1pt] (\s*0.36,2.0) -- (\s*0.36,0.85) to[out=-90,in=90+\s*90] (\s*0.85,0.4);
-    }
-    % ---------- stagnation point ----------
-    \fill[jetc] (0,0) circle (2.2pt);
-    \node[jetc,anchor=north] at (0,-0.22) {stagnation point};
-    \end{scope}
-    % ---------- DNS mean-velocity profiles, both sides ----------
-    \begin{scope}[stationpart]
-    \foreach \st/\xx in {A/1,C/3,E/5,G/7,I/9}{
-        \draw[black!30,line width=0.3pt] (\xx,0) -- (\xx,2);
-        \draw[black!30,line width=0.3pt] (-\xx,0) -- (-\xx,2);
-        \fill[jetc!10] (\xx,0) -- plot coordinates {\csname station\st\endcsname} -- (\xx,2) -- cycle;
-        \fill[jetc!10] (-\xx,0) -- plot coordinates {\csname station\st L\endcsname} -- (-\xx,2) -- cycle;
-        \draw[jetc!85!black,line width=0.75pt] plot coordinates {\csname station\st\endcsname};
-        \draw[jetc!85!black,line width=0.75pt] plot coordinates {\csname station\st L\endcsname};
-    }
-    \end{scope}
-    % ---------- reattachment ----------
-    \begin{scope}[recpart]
-    \fill[recc] (10,2) circle (2.2pt);
-    \fill[recc] (-10,2) circle (2.2pt);
-    \node[recc,anchor=south east] at (10.6,2.2) {reattachment};
-    % reattachment length x_R: from the jet axis (x = 0) to the reattachment point on the top wall
-    \draw[recc,line width=0.5pt,densely dotted] (-10,2.25) -- (-10,2.75);
-    \draw[recc,line width=0.5pt,densely dotted] (0,2.05) -- (0,2.75);
-    \draw[recc,line width=0.6pt,<->] (-10,2.64) -- (0,2.64);
-    \node[recc,anchor=south] at (-5,2.64) {$x_R$};
-    \end{scope}
-    % ---------- region labels (left half): recirculation (blue), wall jet (red) ----------
-    \begin{scope}[recpart]
-    \node[recc,anchor=south] at (-5.5,2.2) {recirculation};
-    \draw[recc!70,->] (-5.5,2.25) -- (-6.0,1.75);
-    \end{scope}
-    \begin{scope}[stationpart]
-    \node[jetc,anchor=north] at (-5.5,-0.22) {wall jet};
-    \draw[jetc!80,->] (-5.5,-0.25) -- (-6.0,0.2);
-    \end{scope}
-    % ---------- skin friction C_f(x) on the impingement wall (DNS), below the wall ----------
-    \begin{scope}
-    \draw[black!30,line width=0.3pt] (-11.2,\cfbase) -- (11.2,\cfbase);
-    \fill[jetc!10] plot coordinates {\cfwall} -- (11.2,\cfbase) -- cycle;
-    \fill[jetc!10] plot coordinates {\cfwallL} -- (-11.2,\cfbase) -- cycle;
-    \draw[jetc!85!black,line width=0.75pt] plot coordinates {\cfwall};
-    \draw[jetc!85!black,line width=0.75pt] plot coordinates {\cfwallL};
-    \fill[jetc] \cfpeak circle (1.8pt);
-    \fill[jetc] \cfpeakL circle (1.8pt);
-    \node[jetc,anchor=west] (cfmaxlabel) at (2.4,-0.95) {$C_{f,\max}$};
-    \draw[jetc!80,line width=0.4pt] (cfmaxlabel.west) -- \cfpeak;
-    \node[jetc,anchor=south east] at (11.2,\cfbase+0.22) {$C_f(x)$, DNS};
-    \end{scope}
-\end{tikzpicture}
-\caption{Mean velocity profiles $\langle u_x \rangle / U_b $ (slit: $- \langle u_y \rangle / U_b$) and wall friction $C_f = \tau_w/\left( \frac{1}{2}\rho U_b^2 \right)$, DNS \cite{duponcheel}.}
-\label{fig:flow_schematic}
-\end{figure*}
+Two quantities of interest follow: the peak skin friction $C_{f,\max}$ on the impingement wall, measuring the wall loads, and the reattachment length $x_R$ on the top wall, measuring the recirculation. Four RANS configurations are compared, $k$-$\varepsilon$ and $k$-$\omega$ SST with wall functions, and SST and an elliptic-blending Reynolds-stress model resolving the wall, after a mesh study that bounds the numerical uncertainty.
 
 \section{Case and Numerical Setup}
 \label{sec:setup}
 
 \subsection{Geometry and Flow Conditions}\label{sec:flow_case}
 
-The computational domain, illustrated in Figure~\ref{fig:domain}, consists of an inlet of non-dimensional width $B=1$ ($U_b = 1$) supplying fully developed turbulent channel flow into a cavity of width $L = 80B$ and height $H = 2B$. The Reynolds number is $Re_B=5700$.
+The domain follows the DNS (Figure~\ref{fig:domain}): a slot of width $B$ issues fully developed channel flow at bulk velocity $U_b$ into a cavity of height $H = 2B$, which extends $40B$ on each side of the jet, four times the reattachment length, so the outlets do not affect the region of interest. Lengths and velocities are scaled with $B$ and $U_b$, giving $Re_B = U_b B/\nu = 5700$. The full domain is simulated in 2-D, without a symmetry plane: one cell thick, with \texttt{empty} front and back faces. The DNS also solved an energy equation, but temperature was a passive scalar that does not act on the flow, so its velocity statistics validate an isothermal simulation.
 
-The supplied DNS was conducted with an energy equation of constant physical properties. However, the temperature was treated as a passive scalar; velocity transports temperature, but temperature does not affect the momentum equations. Its flow statistics can thus validate simulations without a temperature equation.
-
-\begin{figure*}[b]
+\begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=0.75cm,y=0.7cm,>={Stealth[length=1.5mm]}]
-    \colorlet{inc}{red!70!black}
-    \colorlet{outc}{blue!65!black}
+\begin{tikzpicture}[x=0.86cm,y=0.72cm,>={Stealth[length=1.6mm]},font=\footnotesize]
     \def\xo{6.5}   % drawn outlet position
-    \def\xb{5.0}   % drawn break position
+    \def\xb{5.0}   % drawn break position (domain compressed beyond |x| = 4B)
     % fluid region
-    \fill[black!3] (-\xo,0) rectangle (\xo,2);
-    % ---------- walls ----------
-    \fill[pattern=north east lines,pattern color=black!40] (-\xo,-0.2) rectangle (\xo,0);
-    \fill[pattern=north east lines,pattern color=black!40] (-\xo,2) rectangle (-0.5,2.2);
-    \fill[pattern=north east lines,pattern color=black!40] (0.5,2) rectangle (\xo,2.2);
-    \draw[line width=1pt] (-\xo,0) -- (\xo,0);
-    \draw[line width=1pt] (-\xo,2) -- (-0.5,2);
-    \draw[line width=1pt] (0.5,2) -- (\xo,2);
-    % break marks (domain compressed beyond |x| = 4B)
+    \fill[black!4] (-\xo,0) rectangle (\xo,2);
+    % walls
+    \fill[pattern=north east lines,pattern color=black!45] (-\xo,-0.2) rectangle (\xo,0);
+    \fill[pattern=north east lines,pattern color=black!45] (-\xo,2) rectangle (-0.5,2.2);
+    \fill[pattern=north east lines,pattern color=black!45] (0.5,2) rectangle (\xo,2.2);
+    \draw[line width=0.9pt] (-\xo,0) -- (\xo,0);
+    \draw[line width=0.9pt] (-\xo,2) -- (-0.5,2) (0.5,2) -- (\xo,2);
+    % break marks
     \foreach \xx in {-\xb,\xb}{
         \foreach \yy in {0,2}{
         \fill[white] (\xx-0.1,\yy-0.25) rectangle (\xx+0.1,\yy+0.25);
@@ -187,219 +75,191 @@ The supplied DNS was conducted with an energy equation of constant physical prop
         \draw[black!70] (\xx-0.02,\yy-0.25) -- (\xx+0.18,\yy+0.25);
         }
     }
-    % ---------- inlet: slit ----------
-    \begin{scope}[inpart]
-    \draw[inc,line width=2pt] (-0.5,2) -- (0.5,2);
-    \foreach \xx in {-0.3,0,0.3}{\draw[->,inc,line width=0.6pt] (\xx,2.75) -- (\xx,2.1);}
-    \end{scope}
-    % ---------- outlets ----------
-    \begin{scope}[outpart]
-    \draw[outc,line width=2pt] (-\xo,0) -- (-\xo,2);
-    \draw[outc,line width=2pt] (\xo,0) -- (\xo,2);
-    \draw[->,outc,line width=0.6pt] (-\xo,1) -- (-\xo-0.5,1);
-    \draw[->,outc,line width=0.6pt] (\xo,1) -- (\xo+0.5,1);
-    \node[outc,anchor=east,align=center] at (-\xo-0.55,0.75) {\textbf{Outlet}\\$p=0$\\[4pt]$\partial_n\!\begin{pmatrix}\langle u_\alpha\rangle\\ k\\ \varepsilon/\omega\end{pmatrix}\!=0$};
-    \node[outc,anchor=west,align=center] at (\xo+0.55,0.75) {\textbf{Outlet}\\$p=0$\\[4pt]$\partial_n\!\begin{pmatrix}\langle u_\alpha\rangle\\ k\\ \varepsilon/\omega\end{pmatrix}\!=0$};
-    \end{scope}
-    % ---------- origin and axes ----------
-    \fill[black] (0,0) circle (1.6pt);
-    \draw[->,black!70] (0,0) -- (0.9,0);
-    \draw[->,black!70] (0,0) -- (0,0.9);
-    \node[black!70,anchor=south west] at (0.9,0) {$x$};
-    \node[black!70,anchor=east] at (0,0.9) {$y$};
-    % ---------- dimensions ----------
-    \draw[<->,black!70] (-0.5,3.0) -- (0.5,3.0) node[midway,above] {$B$};
-    \draw[<->,black!70] (-3,0.05) -- (-3,1.95) node[midway,fill=black!3,inner sep=1pt] {$H=2B$};
-    \draw[<->,black!70] (-\xo,-0.75) -- (\xo,-0.75) node[midway,fill=white,inner sep=2pt] {$L=80B$};
-    % ---------- boundary-condition labels (walls vertically aligned) ----------
-    \begin{scope}[inpart]
-    \node[inc,anchor=west] at (0.8,2.85)
-        {\begin{tabular}{@{}l@{\;}l@{}}
-        \textbf{Inlet (slit):} channel DNS\\
-                                $\langle u_y\rangle$, $k$, $\varepsilon$ or $\omega$, $R_{\alpha\beta}$
-        \end{tabular}};
-    \end{scope}
-    \node[anchor=south] at (-2.8,2.25) {\textbf{Walls:} no slip};
-    \node[anchor=west,align=left,font=\scriptsize] at (\xo+0.9,3.15) {\textbf{Front/back}\\\texttt{empty} (2-D)};
+    % inlet (slit) and outlets: thick boundary lines
+    \draw[line width=2.2pt] (-0.5,2) -- (0.5,2);
+    \foreach \xx in {-0.25,0,0.25}{\draw[->,line width=0.6pt] (\xx,2.6) -- (\xx,2.1);}
+    \draw[line width=2.2pt] (-\xo,0) -- (-\xo,2) (\xo,0) -- (\xo,2);
+    \draw[->,line width=0.6pt] (-\xo,1) -- (-\xo-0.55,1);
+    \draw[->,line width=0.6pt] (\xo,1) -- (\xo+0.55,1);
+    % origin and axes
+    \fill (0,0) circle (1.6pt);
+    \draw[->,black!70] (0,0) -- (0.9,0) node[anchor=south west,inner sep=1pt] {$x$};
+    \draw[->,black!70] (0,0) -- (0,0.9) node[anchor=east,inner sep=1pt] {$y$};
+    % dimensions
+    \draw[<->,black!70] (-0.5,2.85) -- (0.5,2.85) node[midway,above,text=black] {$B$};
+    \draw[<->,black!70] (-3,0.05) -- (-3,1.95) node[midway,fill=black!4,inner sep=1pt,text=black] {$H=2B$};
+    \draw[<->,black!70] (-\xo,-0.7) -- (\xo,-0.7) node[midway,fill=white,inner sep=2pt,text=black] {$L=80B$};
+    % boundary labels
+    \node[anchor=west,align=left] at (0.75,2.65) {\textbf{Inlet:} channel-flow DNS profiles\\ of $\langle u_y\rangle$, $k$, $\varepsilon$ or $\omega$, $R_{\alpha\beta}$};
+    \node[anchor=south] at (-3,2.25) {\textbf{Walls:} no slip (Section~\ref{sec:bc})};
+    \node[anchor=east,align=center] at (-\xo-0.65,1) {\textbf{Outlet}\\ $p=0$\\ $\partial_n\phi=0$};
+    \node[anchor=west,align=center] at (\xo+0.65,1) {\textbf{Outlet}\\ $p=0$\\ $\partial_n\phi=0$};
 \end{tikzpicture}
-\caption{Computational domain, replicated from DNS study \cite{duponcheel}; inlet $\varepsilon$ from \cite{lee}.}
+\caption{Computational domain, as in the DNS \cite{duponcheel}; not to scale beyond $|x| = 4B$. $\phi$: velocity and turbulence quantities. Front and back faces are \texttt{empty} (2-D). Inlet $\varepsilon$ from \cite{lee}.}
 \label{fig:domain}
 \end{figure*}
 
 \subsection{Turbulence Models}
 
-Four steady, incompressible RANS configurations are assessed: $k$-$\varepsilon$ with wall functions (A), $k$-$\omega$ SST with wall functions (B), wall-resolved $k$-$\omega$ SST (C), and a wall-resolved Elliptic Blending RSM (D). Comparisons are made across wall treatments and turbulence models.
-
-The $k$-$\varepsilon$ model solves transport equations for the turbulent kinetic energy $k$ and the dissipation rate $\varepsilon$, whereas $k$-$\omega$ SST solves transport equations for $k$ and the specific dissipation rate $\omega$. Both models use the Boussinesq eddy-viscosity closure for Reynolds stresses in Eq.~\eqref{eq:boussinesq}:
-\begin{equation}\label{eq:boussinesq}
-    -R_{\alpha \beta} = -\langle u_\alpha' u_\beta'\rangle = 2\,\nu_t\,\overline{S}_{\alpha \beta} - \tfrac{2}{3}k\,\delta_{\alpha \beta},
-\end{equation}
-where $\nu_t = C_\mu k^2/\varepsilon$ for $k$-$\varepsilon$, whereas $k$-$\omega$ SST includes a limiter: $\nu_t = \frac{a_1 k}{\max\left(a_1 \omega, \Omega F_2\right)}$, with $\Omega = \lvert \nabla \times \mathbf{U} \rvert$. For cases with wall functions (A, B), a Spalding continuous wall treatment is employed due to the wide expected range of $y^+$ from the high discrepancy in top and bottom surface friction velocity $u_\tau$. The Spalding profile is given in wall units in Eq. \eqref{eq:spalding}:
-\begin{equation}\label{eq:spalding}
+The flow is incompressible, two-dimensional and steady in the mean, so the governing equations are the Reynolds-averaged equations
+\begin{equation}\label{eq:rans}
 \begin{split}
-    y^+ = U^+ + \frac{1}{E} \left[ \exp(\kappa U^+) - 1 - \kappa U^+ \right. \\
-    \left. - \frac{(\kappa U^+)^2}{2} - \frac{(\kappa U^+)^3}{6} \right].
+    \frac{\partial \langle u_\alpha\rangle}{\partial x_\alpha} &= 0,\\
+    \langle u_\beta\rangle \frac{\partial \langle u_\alpha\rangle}{\partial x_\beta}
+    &= -\frac{1}{\rho}\frac{\partial \langle p\rangle}{\partial x_\alpha}
+       + \nu \frac{\partial^2 \langle u_\alpha\rangle}{\partial x_\beta \partial x_\beta}
+       - \frac{\partial R_{\alpha\beta}}{\partial x_\beta}
 \end{split}
 \end{equation}
+which contain the Reynolds stress $R_{\alpha\beta} = \langle u'_\alpha u'_\beta\rangle$, which the turbulence model must supply. The runs are $k$-$\varepsilon$ (A) and $k$-$\omega$ SST (B) with wall functions, and wall-resolved SST (C) and an elliptic-blending Reynolds-stress model, EB-RSM (D).
 
-As for a standard Reynolds-Stress Model, EB-RSM \cite{manceau_2002} solves transport equations for each stress $R_{\alpha \beta}$ and $\varepsilon$. However, the slow (Rotta) part of the pressure-strain $\Phi_{\alpha \beta}^h$ would undo the forced anisotropy from the bottom wall. As such, EB-RSM blends a near-wall model $\Phi_{\alpha \beta}^w$ and free-flow $\Phi_{\alpha \beta}^h$ with a weight $\alpha$ in Eq.~\eqref{eq:elliptic}:
-\begin{equation}\label{eq:elliptic}
-    \Phi_{\alpha \beta} = \left( 1 - \alpha^3 \right) \Phi_{\alpha \beta}^w + \alpha^3 \Phi_{\alpha \beta}^h,
+Runs A--C close Eq.~\eqref{eq:rans} with the Boussinesq hypothesis,
+\begin{equation}\label{eq:boussinesq}
+    R_{\alpha\beta} = \tfrac{2}{3}k\,\delta_{\alpha\beta} - 2\,\nu_t\,S_{\alpha\beta},
 \end{equation}
-where $\alpha_{\text{wall}}$ = 0 and $\alpha \rightarrow 1$ away from the wall.
+where $S_{\alpha\beta}$ is the mean strain rate; one eddy viscosity acts in every direction, so the normal stresses stay close to $\tfrac{2}{3}k$, and the two models differ only in how they set it:
+\begin{equation}\label{eq:nut}
+\begin{split}
+    k\text{-}\varepsilon:&\quad \nu_t = C_\mu \frac{k^2}{\varepsilon},\\
+    \text{SST}:&\quad \nu_t = \frac{a_1 k}{\max(a_1\omega,\, S F_2)},
+\end{split}
+\end{equation}
+with $S = \sqrt{2S_{\alpha\beta}S_{\alpha\beta}}$ and $F_2$ a blending function \cite{menter}. When production exceeds dissipation, the SST limiter caps the shear stress at $|\langle u'v'\rangle| = a_1 k$, with $a_1 = 0.31$, the value measured in equilibrium boundary layers.
 
-\subsection{Boundary and Initial Conditions}
+Runs A and B place the first cell in the log layer and bridge the near-wall region with Spalding's law \cite{spalding},
+\begin{equation}\label{eq:spalding}
+\begin{split}
+    y^+ = U^+ + \frac{1}{E} \Big[ & \exp(\kappa U^+) - 1 - \kappa U^+ \\
+    & - \frac{(\kappa U^+)^2}{2} - \frac{(\kappa U^+)^3}{6} \Big],
+\end{split}
+\end{equation}
+with $\kappa = 0.41$ and $E = 9.8$. It replaces the plain log law because it also covers the viscous sublayer, which the first cell reaches near reattachment (Section~\ref{sec:mesh}); runs C and D resolve the wall to $y^+ < 1$ and need no wall function.
 
-Inlet boundary values of mean vertical velocity $\langle u_y \rangle$, $k$, $\omega$, and $R_{\alpha \beta}$ are computed in wall units from the turbulent channel DNS profiles with friction Reynolds number $Re_\tau = 181.5$ and interpolated onto the inlet mesh faces. $\varepsilon$ is taken from $Re_\tau = 182$ turbulent channel DNS data from Lee and Moser \cite{lee}, interpolated in $y^+$ onto Duponcheel and Bartosiewicz's DNS points. This substitution was performed to avoid large inlet dissipation near the wall, as computed from the DNS eddy-viscosity $\nu_t$. Outlet boundary conditions are chosen to avoid influencing the flow near the inlet slit---the region of interest. As shown in Figure \ref{fig:domain}, a zero outlet pressure is enforced with zero gradients of mean velocities and turbulence quantities. The remaining wall boundary conditions are listed in Table \ref{tab:wall_bc}.
+Run D solves a transport equation for each $R_{\alpha\beta}$ and for $\varepsilon$ \cite{manceau_2002}. Near a wall, the pressure--strain term $\Phi_{\alpha\beta}$ must account for wall blocking, which damps the wall-normal fluctuations and which homogeneous models cannot represent; EB-RSM therefore blends a near-wall form $\Phi^w_{\alpha\beta}$ and a homogeneous form $\Phi^h_{\alpha\beta}$,
+\begin{equation}\label{eq:elliptic}
+    \Phi_{\alpha\beta} = \left(1 - \alpha^3\right) \Phi^w_{\alpha\beta} + \alpha^3\, \Phi^h_{\alpha\beta},
+\end{equation}
+where the blending $\alpha$ solves an elliptic relaxation equation, from $0$ at the wall to $1$ away from it.
 
-\begin{table*}[h]
-    \centering
-    \caption{Wall boundary conditions across turbulence models and wall treatments.}
-    \label{tab:wall_bc}
-    \begin{tabular}{lccc}
-    \hline
-    \textbf{Quantity} & \textbf{A ($k$-$\varepsilon$ WF), B (SST WF)} & \textbf{SST WR} & \textbf{EB-RSM WR} \\
+\subsection{Boundary and Initial Conditions}\label{sec:bc}
 
-    \hline
-    Velocity $\langle u_\alpha \rangle$ & \multicolumn{3}{c}{no slip: $\langle u_\alpha \rangle = 0$} \\
-    \hline
-    Pressure $p$ & \multicolumn{3}{c}{zero normal gradient} \\
-    \hline
-    $k$ & zero gradient & zero gradient & $k = 0$ \\
-    \hline
-    $R_{\alpha\beta}$ & --- & --- & $R_{\alpha\beta} = 0$ \\
-    \hline
-    $\alpha$ (EB-RSM blending) & --- & --- & $\alpha = 0$ \\
-    \hline
-    $\varepsilon$ or $\omega$ & A: $\varepsilon_1 = C_\mu^{3/4} k^{3/2}/(\kappa y_1)$ & $\omega_1 = 6\nu/(\beta_1 y_1^2)$ & $\varepsilon_1 = 2\nu k / y_1^2$ \\
-    & B: $\omega_1 = k^{1/2}/(C_\mu^{1/4}\kappa y_1)$ & & \\
-    \hline
-    $\nu_t$ & Spalding's law $U^+(y^+)$, Eq. \eqref{eq:spalding} & $0$ & $0$ \\
-    \hline
-    \end{tabular}
-\end{table*}
+At the inlet, $\langle u_y\rangle$, $k$ and $R_{\alpha\beta}$ come from the channel DNS that feeds the jet ($Re_\tau = 181.5$): its half-channel profiles in wall units are scaled with the friction velocity, mirrored across the slot and rescaled to $U_b$. $\varepsilon$ is taken from the $Re_\tau = 182$ channel DNS of Lee and Moser \cite{lee}, interpolated in $y^+$, since estimating it from the DNS eddy viscosity through $\varepsilon = C_\mu k^2/\nu_t$, a high-Reynolds-number relation that fails near the wall, gives values about ten times too large there; $\omega = \varepsilon/(\beta^* k)$. The inlet profile matters: with a uniform inlet, run C under-predicts $C_{f,\max}$ by a further 20\,\%. At the outlets, $p = 0$ and all other quantities have zero normal gradient (Figure~\ref{fig:domain}); at the walls, all runs impose no slip and a zero normal pressure gradient. The runs differ only in the turbulence quantities: OpenFOAM's wall functions set $\varepsilon$ or $\omega$ and $\nu_t$ in the first cell from the log law and Spalding's law for A and B, and from the viscous sublayer, with $\nu_t = 0$, for C and D; $k$ has zero gradient for A--C, and D imposes $k = R_{\alpha\beta} = \alpha = 0$. All fields start uniform, with the flow at rest, from values estimated for the inlet channel flow: for A--C, $k = 0.01 \approx 2.5u_\tau^2$, with $\varepsilon = C_\mu k\omega = 0.0045$ and $\omega = k/\nu_t = 5$ for its eddy viscosity $\nu_t \approx 11\nu$; for D, the slit averages of the inlet profiles, $k = 0.00703$ and $\varepsilon = 0.00320$, with isotropic $R_{\alpha\beta}$ and $\alpha = 1$, its value away from walls.
 
-The initial conditions are uniform interior field values: $\langle u_\alpha \rangle = p = 0$. For A--C, $k = 0.01$, $\varepsilon = 0.0045$ or $\omega = 5$. For D, $k$ and $\varepsilon$ are the slit averages of the DNS inlet profiles; $k = 0.00703$, $\varepsilon = 0.00320$. $R_{\alpha \beta}$ is assumed to be isotropic ($\frac{2}{3}k \delta_{\alpha \beta}$), and $f = 1$ for Elliptic Blending.
 
-\subsection{Discretization, Solvers, and Mesh}
+\subsection{Discretization and Solvers}
 
-\texttt{linearUpwind} and \texttt{limitedLinear 1} schemes were employed for velocity and turbulence quantity convection respectively, and second-order central differencing was used for diffusion and gradients. The pressure-velocity coupling was done with the SIMPLEC algorithm, the GAMG linear solver was used for $p$, while Gauss-Seidel was used for other quantities.
+All four runs share the same second-order discretization, so the differences between them come from the models; the turbulence quantities use a bounded (TVD) convection scheme, which keeps $k$ and $\varepsilon$ positive across the sharp gradients of the wall jet. Pressure and velocity are coupled with the steady SIMPLEC algorithm. Runs A--C converge without difficulty at an under-relaxation of 0.9, but run D does not. Starting from the settings of the OpenFOAM EB-RSM channel tutorial \cite{tutorial}, it diverged after 58 iterations, because the near-wall part of the pressure--strain is treated explicitly and stays stable only for an under-relaxation of $R_{\alpha\beta}$ below about $1/3$; we use 0.25. The tutorial also adds an extra damping term to the $\varepsilon$ equation, which froze $\varepsilon$ where $k$ is small, so the turbulence started from rest died out; removing it leaves the converged solution unchanged, since the term vanishes at convergence. With these changes, each tested alone, run D converges, but it needs 20\,000 iterations against 5000 for A--C.
 
-Meshes were generated using \texttt{blockMesh} with orthogonal blocks and \texttt{simpleGrading} for cell clustering. For wall functions (A, B), $30 \lesssim y^+ \lesssim 300$ ensures a first cell in the log layer. However, near reattachment at the top wall, $C_f \rightarrow 0$, making it impossible to achieve $y^+ \gtrsim 30$ everywhere. As such, a Spalding wall profile was employed for blending towards the viscous sublayer, and $\Delta y_1 = 0.2B$ was chosen to achieve $y^+ \approx 45 > 30$ at the peak $C_f$. For the wall-resolved runs (C, D), $y^+ \lesssim 1$ was targeted at peak $C_f$, ensuring it holds throughout the domain. $\Delta y_1 = 0.0015B$ was thus chosen. All mesh quality checks were passed, with zero non-orthogonality and skewness. Adopted mesh data is listed in Table~\ref{tab:mesh_studies}.
+\subsection{Mesh and $y^+$}\label{sec:mesh}
 
-\section{Verification: Grid Independence}
+All meshes are structured, built with \texttt{blockMesh} from three orthogonal blocks, so non-orthogonality and skewness are zero; cells are clustered under the slot and stretched towards the outlets. The wall-normal resolution follows from the wall treatment, since wall functions need the first cell in the log layer, $y^+ \gtrsim 30$, while the wall-resolved runs need $y^+ \lesssim 1$. For A and B, $y^+ \gtrsim 30$ cannot hold everywhere because the wall shear vanishes at reattachment on the top wall; the first cell is set to $0.2B$, giving $y^+ \approx 45$ at the $C_f$ peak, and Spalding's law takes over where $y^+$ is lower. For C and D, $y^+ \lesssim 1$ is imposed at the $C_f$ peak, the highest wall shear, so that it holds everywhere: a first cell of $0.0015B$ gives $y^+_{\max} \approx 0.5$.
+
+\section{Verification}
 \label{sec:verification}
 
-A grid independence study was conducted. $y^+$ distribution, peak skin friction and its location, reattachment length, and wall-clock time were compared on three meshes, each 1.5 times finer than the previous one. The results are reported, along with uncertainties---Richardson-extrapolated values, observed order of accuracy, Grid Convergence Index \cite{celik}---in Table~\ref{tab:mesh_studies}. Simulations were performed on 8 cores of an i9-12900K processor, with 125 GB RAM, using OpenFOAM v2412. Numerical uncertainties are at most 1\% for adopted meshes, and so discrepancies from DNS data come from the turbulence models.
+\subsection{Grid Independence}
 
-Residuals remained of maximum order $10^{-4}$ for all adopted runs, with a relative change of at most 0.01\% for $C_{f,\text{max}}$ and $x_R$ over the last 500 iterations. An example convergence study for run D is shown in Figure~\ref{fig:convergence}.
+To check grid independence, each run is computed on a coarse, a medium and a fine mesh, refined by a factor of 1.5 in each direction, and each solution is converged as in Section~\ref{sec:iter}; for A and B the first cell stays at $0.2B$ and only the interior is refined, so that the wall-function $y^+$ does not change. From the three solutions, the GCI \cite{celik} gives the mesh uncertainty of $C_{f,\max}$ and $x_R$ on the medium mesh, listed as $\pm$ in Table~\ref{tab:results}. For $C_{f,\max}$ the observed order is $p = 2.6$, 3.0, 0.9 and 1.8 for runs A--D, and the Richardson-extrapolated values lie within 0.8\,\% of the medium-mesh values; $x_R$ converges monotonically only for B ($p = 2.2$, extrapolated to $14.87B$) and non-monotonically for A, C and D (oscillatory convergence \cite{celik}), where $p$ is undefined and half the spread of the three meshes is used instead. The medium mesh is adopted because its uncertainty is at most 1\,\% for every run, while the fine mesh costs up to four times more; any larger difference from the DNS therefore comes from the models. All runs use OpenFOAM v2412 on 8 cores of an Intel i9-12900K; Table~\ref{tab:results} gives their cost.
+
+\subsection{Iterative Convergence}\label{sec:iter}
+
+Each run is stopped after a fixed number of iterations (Table~\ref{tab:results}) once $C_{f,\max}$ and $x_R$ no longer change: over the last 500 iterations they change by less than 0.01\,\%, except $x_R$ of run D (0.05\,\%), and the largest final residual is below $3\times10^{-4}$. Residuals alone are not a safe criterion here, since they level off while $x_R$ still moves: run C, stopped on its residuals after 1150 iterations, still had $x_R = 15.36$ instead of 15.07.
+
+
+
+\section{Validation}
+\label{sec:validation}
+
+\subsection{Quantities of Interest}
+
+Table~\ref{tab:results} validates the quantities of interest of the four runs against the DNS. The peak wall shear splits by wall treatment: the wall-resolved runs capture $C_{f,\max}$ within 4\,\% at the right position, $x_{\mathrm{peak}} = 0.85B$ against $0.87B$, while both wall-function runs miss it by more than half and place it twice as far from the axis, at $1.8$ to $1.9B$. The reattachment length splits by model instead: $k$-$\varepsilon$ lands within 9\,\% of the DNS, EB-RSM overshoots by 18\,\% and SST by about 50\,\% with either wall treatment.
 
 \begin{table*}[t]
     \centering
-    \caption{Mesh refinement studies across cases, with uncertainty quantification. Adopted meshes are bolded.}
-    \label{tab:mesh_studies}
-    \begin{tabular}{lccccccc}
-    \hline
-    \textbf{Mesh} & \textbf{Cells} & $y^+_{\max}$ & $C_{f,\max}$ & $x_{\mathrm{peak}}/B$ & $x_R/B$ & \textbf{Iter.} & \textbf{Time} \\
-    \hline
-    \textbf{Case A (Medium)} & $\mathbf{11\,520}$ & $\mathbf{44.5}$ & $\mathbf{0.01221}$ & $\mathbf{1.82}$ & $\mathbf{9.12}$ & $\mathbf{5\,000}$ & $\mathbf{12\,\mathrm{s}}$ \\
-    Extrapolated (Richardson) & --- & --- & $0.01224$ & $1.81$ & --- & --- & --- \\
-    Observed order $p$ & --- & --- & $2.61$ & $2.14$ & osc. & --- & --- \\
-    GCI, medium (adopted) & --- & --- & $0.3\,\%$ & $0.1\,\%$ & $\pm 0.5\,\%$ & --- & --- \\
-    \hline
-    \textbf{Case B (Medium)} & $\mathbf{11\,520}$ & $\mathbf{44.9}$ & $\mathbf{0.01243}$ & $\mathbf{1.88}$ & $\mathbf{14.82}$ & $\mathbf{5\,000}$ & $\mathbf{14\,\mathrm{s}}$ \\
-    Extrapolated (Richardson) & --- & --- & $0.01245$ & $1.88$ & $14.87$ & --- & --- \\
-    Observed order $p$ & --- & --- & $3.00$ & $3.44$ & $2.20$ & --- & --- \\
-    GCI, medium (adopted) & --- & --- & $0.1\,\%$ & $0.2\,\%$ & $0.4\,\%$ & --- & --- \\
-    \hline
-    \textbf{Case C (Medium)} & $\mathbf{76\,800}$ & $\mathbf{0.49}$ & $\mathbf{0.02650}$ & $\mathbf{0.853}$ & $\mathbf{15.07}$ & $\mathbf{5\,000}$ & $\mathbf{67\,\mathrm{s}}$ \\
-    Extrapolated (Richardson) & --- & --- & $0.02671$ & $0.854$ & --- & --- & --- \\
-    Observed order $p$ & --- & --- & $0.90$ & $1.19$ & osc. & --- & --- \\
-    GCI, medium (adopted) & --- & --- & $1.0\,\%$ & $0.2\,\%$ & $\pm 0.1\,\%$ & --- & --- \\
-    \hline
-    \textbf{Case D (Medium)} & $\mathbf{76\,800}$ & $\mathbf{0.51}$ & $\mathbf{0.02809}$ & $\mathbf{0.854}$ & $\mathbf{11.84}$ & $\mathbf{20\,000}$ & $\mathbf{657\,\mathrm{s}}$ \\
-    Extrapolated (Richardson) & --- & --- & $0.02814$ & $0.846$ & --- & --- & --- \\
-    Observed order $p$ & --- & --- & $1.84$ & $0.60$ & osc. & --- & --- \\
-    GCI, medium (adopted) & --- & --- & $0.2\,\%$ & $0.7\,\%$ & $\pm 1\,\%$ & --- & --- \\
-    \hline
+    \caption{Results on the adopted medium meshes against the DNS. $\pm$: mesh uncertainty (GCI, or half the spread of the three meshes where convergence is non-monotonic); error: relative to the DNS; time: wall-clock on 8 cores.}
+    \label{tab:results}
+    \small
+    \setlength{\tabcolsep}{3.2pt}
+    \begin{tabular}{ll rr cr c cr rr}
+    \toprule
+    \textbf{Run} & \textbf{Model} & Cells & $y^+_{\max}$ & $C_{f,\max}$ & Error & $x_{\mathrm{peak}}/B$ & $x_R/B$ & Error & Iter. & Time\\
+    \midrule
+    DNS & --- & & & $0.0275$ & & $0.868$ & $\approx 10$ & & & \\
+    \midrule
+    A & $k$-$\varepsilon$, WF & 11\,520 & 44.5 & $0.0122 \pm 0.00003$ & $-56\,\%$ & $1.82$ & $9.12 \pm 0.05$ & $-9\,\%$ & 5\,000 & 12\,s\\
+    B & SST, WF & 11\,520 & 44.9 & $0.0124 \pm 0.00002$ & $-55\,\%$ & $1.88$ & $14.8 \pm 0.06$ & $+48\,\%$ & 5\,000 & 14\,s\\
+    C & SST, WR & 76\,800 & 0.49 & $0.0265 \pm 0.0003$ & $-4\,\%$ & $0.853$ & $15.07 \pm 0.01$ & $+51\,\%$ & 5\,000 & 67\,s\\
+    D & EB-RSM, WR & 76\,800 & 0.51 & $0.0281 \pm 0.0001$ & $+2\,\%$ & $0.854$ & $11.8 \pm 0.12$ & $+18\,\%$ & 20\,000 & 657\,s\\
+    \bottomrule
     \end{tabular}
 \end{table*}
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\columnwidth]{figs/convergence_D_RSM_WR.pdf}
-    \caption{Convergence study for run D (EB-RSM).}
-    \label{fig:convergence}
-\end{figure}
 
-\section{Validation and Model Comparison}
-\label{sec:validation}
+Figure~\ref{fig:Cf} shows where along the wall these differences arise. Near impingement the wall functions fail because they assume a settled, equilibrium boundary layer, whereas the layer there is new and accelerating, with zero wall shear at the stagnation point. After the peak, for $x/B \approx 2$ to 6, all runs follow the DNS decay within about 20\,\%, wall functions included. Further downstream the runs split, SST staying highest, $k$-$\varepsilon$ lowest and EB-RSM in between, because $C_f$ then follows how fast the wall jet still is. Near impingement the wall treatment thus decides, and downstream the turbulence model does.
 
-The point quantities of interest across cases are listed against DNS data in Table~\ref{tab:qoi_comparison}. Runs with wall functions (A, B), as a consequence of their equilibrium log layer assumption, drastically under-predict the peak skin friction and overshoot its location, a behaviour further observed in Figure~\ref{fig:Cf}. Wall-resolved runs (C, D) follow DNS $C_f$ profiles closely. Another key discrepancy is the reattachment length, which $k$-$\varepsilon$ captures significantly more accurately than $k$-$\omega$ models. The SST stress limiters may lead to overshooting reattachment, though this result highlights the importance of evaluating quantities in multiple flow regions (shear layer and recirculation) to assess turbulence models.
-
-\begin{table*}[b]
-    \centering
-    \caption{Comparison of quantities of interest against DNS data, with corresponding uncertainties.}
-    \label{tab:qoi_comparison}
-    \begin{tabular}{llccccc}
-    \hline
-    \textbf{Run} & \textbf{Model} & $C_{f,\max}$ & $x_{\mathrm{peak}}/B$ & $x_R/B$ & \textbf{Iteration} & \textbf{Time} \\
-    \hline
-    DNS & --- & $0.0275$ & $0.868$ & $\approx 10$ & --- & --- \\
-    \hline
-    A & $k$-$\varepsilon$, WF & $0.0122 \pm 0.00003$ & $1.82$ & $9.12 \pm 0.05$ & $5\,000$ & $12\,\mathrm{s}$ \\
-    B & SST, WF & $0.0124 \pm 0.00002$ & $1.88$ & $14.8 \pm 0.06$ & $5\,000$ & $14\,\mathrm{s}$ \\
-    C & SST, WR & $0.0265 \pm 0.0003$ & $0.853$ & $15.07 \pm 0.01$ & $5\,000$ & $67\,\mathrm{s}$ \\
-    D & EB-RSM, WR & $0.0281 \pm 0.0001$ & $0.854$ & $11.8 \pm 0.12$ & $20\,000$ & $657\,\mathrm{s}$ \\
-    \hline
-    \end{tabular}
-\end{table*}
-
-\begin{figure}[h]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{figs/Cf_wall.pdf}
-    \caption{$C_f$ on the impingement (bottom) wall.}
+    \caption{Skin friction along the impingement wall, right half. DNS: \cite{duponcheel}.}
     \label{fig:Cf}
 \end{figure}
 
-Profiles of shear stress per unit energy, turbulent kinetic energy, and horizontal velocity are plotted along $x$ in Figure~\ref{fig:along_x}, where the value of resolving the wall is apparent near peak $C_f$. However, SST and EB-RSM models introduce a lag in their turbulence build-up, as seen on the $k$ plot, which flattens the EB-RSM shear stress per unit energy profile, even though the shear stress magnitude is adequately captured. Again, evaluating multiple turbulence quantities is crucial when choosing turbulence models, as $k$-$\varepsilon$ appears to accurately follow shear stress and $k$ profiles, even though it performs poorly in the wall jet.
+\subsection{Turbulence Build-Up}
+
+Figure~\ref{fig:along_x} follows the turbulence build-up and wall-jet decay to explain the reattachment. The mixing in the shear layer above the wall jet is the Reynolds shear stress, which carries momentum up and out of the wall jet; it has two parts, the shear stress per unit turbulent energy (left) and the amount of turbulence (centre), and the right panel shows their effect on the wall-jet speed.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figs/along_x.pdf}
-    \caption{Shear stress per unit energy, and normalized $k$ and $\langle u_x \rangle$ along $x$.}
+    \caption{Along the wall jet, one value per DNS station, from the profiles at $x/B = 1$ to 9. Left: Reynolds shear stress per unit energy, at its peak across the channel; centre: peak $k$; right: peak $\langle u_x\rangle$. DNS \cite{duponcheel}.}
     \label{fig:along_x}
 \end{figure*}
-
-Finally, normal stresses are plotted in Figure~\ref{fig:anisotropy}. Limitations of linear eddy-viscosity (A--C) are made apparent, as only the EB-RSM model captures the anisotropic DNS normal stress profiles adequately, especially at the impingement wall, and away from the jet region. These results emphasize the inadequacy of models A and B in decelerating and stagnating flows with strong adverse pressure gradients and curvature.
 
 \begin{figure*}[b]
     \centering
     \includegraphics[width=\textwidth]{figs/anisotropy.pdf}
-    \caption{Horizontal Reynolds-stress anisotropy at varying horizontal locations.}
+    \caption{Normal Reynolds stresses per unit energy at $x/B = 5$ and 9; dashed: isotropic value $\tfrac{2}{3}$. DNS \cite{duponcheel}.}
     \label{fig:anisotropy}
 \end{figure*}
+
+Downstream, every run and the DNS settle near $|\langle u'v'\rangle|/k \approx 0.3$, the equilibrium value behind both $a_1 = 0.31$ in the SST limiter, Eq.~\eqref{eq:nut}, and $C_\mu = 0.09 = 0.3^2$ in $k$-$\varepsilon$. Near impingement the flow is out of equilibrium and the DNS rises to almost 0.4: $k$-$\varepsilon$ follows, since nothing caps its ratio when production exceeds dissipation, SST stays at $a_1$, held by its limiter, and EB-RSM barely rises (Section~\ref{sec:aniso}). This matters because the production of $k$ is that same shear stress times the velocity gradient, so the more a model mixes per unit $k$, the faster $k$ grows: the DNS peaks at $x/B = 3$, $k$-$\varepsilon$ reaches the same level only at $x/B = 5$, EB-RSM comes next, and SST, which mixes least, is still rising at $x/B = 8$, at two-thirds of the DNS peak. With less turbulence early, less mixing slows the wall jet: within each wall treatment, since the wall-function mesh smears the near-wall peak, $k$-$\varepsilon$ (A) slows it faster than SST (B), and EB-RSM (D) faster than SST (C). The same ranking carries to the reattachment length (Table~\ref{tab:results}), because the recirculation closes where the spreading wall jet reaches the top wall, and a wall jet that slows down less has spread less: late turbulence keeps the wall jet fast and thin, and the recirculation long. $k$-$\varepsilon$, which mixes slightly more than the DNS near impingement, closes it slightly early, 9\,\% short.
+
+\subsection{Reynolds-Stress Anisotropy}\label{sec:aniso}
+
+Figure~\ref{fig:anisotropy} shows how the shear layer above the wall jet splits its energy between the three directions. Shear feeds $u'$ directly and pressure passes energy on to $v'$ and $w'$, so real turbulence is anisotropic: the DNS gives $u'$ about 0.9 to 1.0 of $k$, $v'$ about 0.5 and $w'$ 0.55 to 0.6. Runs A--C stay near $\tfrac{2}{3}$ because Eq.~\eqref{eq:boussinesq} adds to $\tfrac{2}{3}k$ only the normal strain, which is small in this slowly decaying wall jet, while the shear that makes $u'$ dominant does not enter the normal stresses at all; by continuity, $\partial \langle u_y\rangle/\partial y = -\partial \langle u_x\rangle/\partial x$, their small deviations in $u'$ and $v'$ mirror each other about $\tfrac{2}{3}$.
+EB-RSM is the only run that splits the energy, and in the right order, but it keeps about $0.1k$ too much in $u'$ and too little in $v'$ (0.4 against 0.5). Since the production of $\langle u'v'\rangle$ is close to $-\langle v'v'\rangle\,\partial \langle u_x\rangle/\partial y$, this low $v'$ limits its shear stress per unit energy, which is why EB-RSM barely rises in Figure~\ref{fig:along_x} (left) even though it has no limiter. The spanwise stress shows what RANS captures of three-dimensional turbulence in a two-dimensional mean flow: EB-RSM, solving $\langle w'w'\rangle$, reproduces the DNS value at 0.56 without resolving any spanwise eddy, while eddy viscosity sets it to exactly $\tfrac{2}{3}k$, as there is no strain in $z$.
+
+The stagnation challenge of Section~\ref{sec:intro} cannot be checked directly, since the DNS provides no data on the jet axis or closer to it than $x/B = 1$, where eddy-viscosity models are known to over-produce $k$ under strong normal strain \cite{durbin}. A realizability check over every cell, non-negative normal stresses and $\langle u'v'\rangle^2 \le \langle u'u'\rangle\langle v'v'\rangle$, gives indirect evidence instead. SST and EB-RSM are realizable everywhere, the SST limiter bounding the shear stress, while $k$-$\varepsilon$ violates it in about 1\,\% of the cells, in the first wall cells and in the impingement region, where its $k$ on the axis is 2.8 times that of SST on the same mesh, so its stresses there are not physically possible.
+
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-The accuracy of the $k$-$\varepsilon$, $k$-$\omega$ SST, and Elliptic Blending RSM RANS models in the simulation of planar impinging jets was assessed against DNS data. The adopted meshes yielded numerical uncertainties of at most 1\% on peak skin friction $C_{f,\text{max}}$ and reattachment length $x_R$, as evaluated using the Grid Convergence Index. 
-
+With a mesh uncertainty of at most 1\,\%, the errors of the four RANS configurations against the DNS answer the three challenges of Section~\ref{sec:intro} and share one cause: the models are calibrated on settled, equilibrium flow, and impingement is not settled.
 \begin{itemize}
-    \item Near impingement, wall functions were inaccurate in reproducing the high shear of the wall jet with non-equilibrium log layer.
-    \item Downstream, significant lag in the turbulence build-up prevented $k$-$\omega$ SST runs from recovering the correct reattachment length.
-    \item Only the EB-RSM case reports an accurate anisotropic energy split.
-\end{itemize} 
+    \item \textbf{Stagnation}: $k$-$\varepsilon$ has nearly three times the axis $k$ of SST, with non-realizable stresses, yet reaches $x_R$ within 9\,\%: one good number can hide a wrong model.
+    \item \textbf{Wall jet}: wall functions assume a settled boundary layer and miss $C_{f,\max}$ by more than half, while resolving the wall captures it within 4\,\%.
+    \item \textbf{Recirculation}: tuned to $|\langle u'v'\rangle|/k \approx 0.3$, the models mix too little near impingement, so the recirculation is too long, up to $+51\,\%$ for SST; only EB-RSM splits the energy by direction.
+\end{itemize}
+The recommendation is to resolve the wall: wall-resolved SST captures $C_{f,\max}$ within 4\,\% at the lowest cost, and EB-RSM, which captures both $C_{f,\max}$ (2\,\%) and $x_R$ (18\,\%), is recommended when the recirculation matters, at ten times the cost; its remaining 18\,\% on $x_R$ is model error, against 1\,\% from the mesh.
 
-Even though EB-RSM recovers a more accurate reattachment length than wall-resolved SST, it comes at a ten-fold computational cost. As such, the engineering recommendation is as follows: If resolving the wall and its skin friction is the main priority, the wall-resolved $k$-$\omega$ SST model captures the peak wall shear within 4\% of DNS data. If recovering the correct reattachment length is crucial, EB-RSM brings it within 18\% of DNS data, though at high cost.
-
-% Bibliography
+% Bibliography on its own page, numbered R1: the requirements exclude references from the
+% 5-page limit ("excluding the title page, table of contents and references"), and the class
+% page check counts every page, so the references page restarts the count.
+\clearpage
+\raggedbottom          % references at the top of their page, not spread over it
+\setcounter{page}{1}
+\renewcommand{\thepage}{R\arabic{page}}
 \begin{thebibliography}{9}
     \bibitem{duponcheel}
         M.~Duponcheel, Y.~Bartosiewicz. \textit{Direct numerical simulation of turbulent heat transfer at low Prandtl numbers in planar impinging jets}. International Journal of Heat and Mass Transfer 173, p. 121179, 2021.
     \bibitem{lee}
         M.~Lee, R.~D.~Moser. \textit{Direct numerical simulation of turbulent channel flow up to $Re_\tau \approx 5200$}. Journal of Fluid Mechanics 774, pp. 395--415.
     \bibitem{manceau_2002} R.~Manceau, K.~Hanjalić. \textit{Elliptic blending model: a new near-wall Reynolds-stress turbulence closure}. Physics of Fluids 14.2, pp. 744--754.
+    \bibitem{menter} F.~R.~Menter. \textit{Two-equation eddy-viscosity turbulence models for engineering applications}. AIAA Journal 32.8, pp. 1598--1605, 1994.
+    \bibitem{spalding} D.~B.~Spalding. \textit{A single formula for the law of the wall}. Journal of Applied Mechanics 28.3, pp. 455--458, 1961.
+    \bibitem{durbin} P.~A.~Durbin. \textit{On the $k$-$\varepsilon$ stagnation point anomaly}. International Journal of Heat and Fluid Flow 17.1, pp. 89--90, 1996.
+    \bibitem{tutorial} OpenCFD Ltd. \textit{OpenFOAM v2412 tutorial} \texttt{verificationAndValidation/}\allowbreak\texttt{turbulenceModels/}\allowbreak\texttt{planeChannel}, setup \texttt{EBRSM}, 2024.
     \bibitem{celik} I.~B.~Celik. \textit{Procedure for estimation and reporting of uncertainty due to discretization in CFD
     applications}. Journal of Fluids Engineering 130.7, p. 078001.
 \end{thebibliography}

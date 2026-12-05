@@ -1,0 +1,9 @@
+# LaTeX build files (rebuild with: latexmk -pdf mech501report.tex)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+# Python cache
+__pycache__/

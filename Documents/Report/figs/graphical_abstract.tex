@@ -1,0 +1,143 @@
+% Graphical abstract of the report: the case (DNS schematic), then
+% models and mesh -> verification -> validation -> recommendation.
+% Used on the title page (mech501report.tex) and compiled on its own by
+% graphical_abstract_standalone.tex (run from the report folder).
+% Box contents: same height, text from the top
+\providecommand{\gabox}[1]{\parbox[t][2.2cm][t]{\linewidth}{#1}}
+    \par\vspace{10pt}
+    \input{figs/schematics/case_schematic_data}%
+\begin{tikzpicture}[x=0.662cm,y=0.76cm,>={Stealth[length=1.5mm]},font=\footnotesize]
+    \useasboundingbox (-11.25,-1.72) rectangle (11.25,3.45);
+    \colorlet{jetc}{red!70!black}
+    \colorlet{recc}{blue!65!black}
+    % ---------- recirculation (behind the data), both sides ----------
+    \begin{scope}[recpart]
+    \foreach \s in {1,-1}{
+        \draw[recc!55,line width=1.0pt,dashed,->] (\s*9.6,1.84) to[out=90-\s*90,in=90+\s*90] (\s*4.5,1.84)
+        to[out=90+\s*90,in=90] (\s*1.25,1.5) to[out=-90,in=90+\s*90] (\s*4,1.15)
+        to[out=90-\s*90,in=-90-\s*35] (\s*8.4,1.5);
+    }
+    \end{scope}
+    % ---------- walls ----------
+    \fill[pattern=north east lines,pattern color=black!40] (-11.2,-0.18) rectangle (11.2,0);
+    \draw[line width=0.9pt] (-11.2,0) -- (11.2,0);
+    \fill[pattern=north east lines,pattern color=black!40] (-11.2,2) rectangle (-0.5,2.18);
+    \fill[pattern=north east lines,pattern color=black!40] (0.5,2) rectangle (11.2,2.18);
+    \draw[line width=0.9pt] (-11.2,2) -- (-0.5,2) -- (-0.5,3.4);
+    \draw[line width=0.9pt] (11.2,2) -- (0.5,2) -- (0.5,3.4);
+    % ---------- slit inflow: turbulent channel profile (DNS) ----------
+    \begin{scope}[slitpart]
+    \begin{scope}[yshift=0.42*0.9cm]
+        \fill[jetc!12] (-0.5,2.9) -- plot coordinates {\slitprofile} -- (0.5,2.9) -- cycle;
+        \draw[jetc,line width=0.8pt] plot coordinates {\slitprofile};
+        \draw[jetc!60,line width=0.4pt] (-0.5,2.9) -- (0.5,2.9);
+        \foreach \xx in {-0.25,0,0.25}{\draw[->,jetc,line width=0.5pt] (\xx,2.88) -- (\xx,2.5);}
+    \end{scope}
+    \node[jetc,anchor=east] at (-0.75,3.2) {fully developed turbulent channel flow};
+    \end{scope}
+    % ---------- jet: impingement and turning (sketched streamlines) ----------
+    \begin{scope}[jetpart]
+    \foreach \s in {1,-1}{
+        \draw[->,jetc,line width=1.1pt] (\s*0.15,2.0) -- (\s*0.15,0.55) to[out=-90,in=90+\s*90] (\s*0.6,0.13) -- (\s*0.85,0.13);
+        \draw[->,jetc,line width=1.1pt] (\s*0.36,2.0) -- (\s*0.36,0.85) to[out=-90,in=90+\s*90] (\s*0.85,0.4);
+    }
+    % ---------- stagnation point ----------
+    \fill[jetc] (0,0) circle (2.2pt);
+    \node[jetc,anchor=north] at (0,-0.22) {stagnation point};
+    \end{scope}
+    % ---------- DNS mean-velocity profiles, both sides ----------
+    \begin{scope}[stationpart]
+    \foreach \st/\xx in {A/1,C/3,E/5,G/7,I/9}{
+        \draw[black!30,line width=0.3pt] (\xx,0) -- (\xx,2);
+        \draw[black!30,line width=0.3pt] (-\xx,0) -- (-\xx,2);
+        \fill[jetc!10] (\xx,0) -- plot coordinates {\csname station\st\endcsname} -- (\xx,2) -- cycle;
+        \fill[jetc!10] (-\xx,0) -- plot coordinates {\csname station\st L\endcsname} -- (-\xx,2) -- cycle;
+        \draw[jetc!85!black,line width=0.75pt] plot coordinates {\csname station\st\endcsname};
+        \draw[jetc!85!black,line width=0.75pt] plot coordinates {\csname station\st L\endcsname};
+    }
+    \end{scope}
+    % ---------- reattachment ----------
+    \begin{scope}[recpart]
+    \fill[recc] (10,2) circle (2.2pt);
+    \fill[recc] (-10,2) circle (2.2pt);
+    \node[recc,anchor=south west] at (-10.6,2.2) {reattachment};
+    % reattachment length x_R: from the jet axis (x = 0) to the reattachment point on the top wall
+    \draw[recc,line width=0.5pt,densely dotted] (10,2.25) -- (10,2.55);
+    \draw[recc,line width=0.5pt,densely dotted] (0,2.05) -- (0,2.55);
+    \draw[recc,line width=0.6pt,<->] (0,2.45) -- (10,2.45);
+    \node[recc,anchor=south] at (5.3,2.45) {$x_R\approx10B$};
+    \end{scope}
+    % ---------- region labels (left half): recirculation (blue), wall jet (red) ----------
+    \begin{scope}[recpart]
+    \node[recc,anchor=south] at (-3.6,2.2) {recirculation};
+    \draw[recc!70,->] (-3.6,2.25) -- (-4.1,1.75);
+    \end{scope}
+    \begin{scope}[stationpart]
+    \node[jetc,anchor=north] at (-5.5,-0.22) {wall jet};
+    \draw[jetc!80,->] (-5.5,-0.25) -- (-6.0,0.2);
+    \end{scope}
+    % ---------- skin friction C_f(x) on the impingement wall (DNS), below the wall ----------
+    \begin{scope}
+    \draw[black!30,line width=0.3pt] (-11.2,\cfbase) -- (11.2,\cfbase);
+    \fill[jetc!10] plot coordinates {\cfwall} -- (11.2,\cfbase) -- cycle;
+    \fill[jetc!10] plot coordinates {\cfwallL} -- (-11.2,\cfbase) -- cycle;
+    \draw[jetc!85!black,line width=0.75pt] plot coordinates {\cfwall};
+    \draw[jetc!85!black,line width=0.75pt] plot coordinates {\cfwallL};
+    \fill[jetc] \cfpeak circle (1.8pt);
+    \fill[jetc] \cfpeakL circle (1.8pt);
+    \node[jetc,anchor=west] (cfmaxlabel) at (2.4,-0.95) {$C_{f,\max}=0.0275$};
+    \draw[jetc!80,line width=0.4pt] (cfmaxlabel.west) -- \cfpeak;
+    \node[jetc,anchor=south east] at (11.2,\cfbase+0.22) {$C_f(x)$, DNS};
+    \end{scope}
+\end{tikzpicture}
+    \par\vspace{10pt}
+    \begin{tikzpicture}[>=latex,
+        gastep/.style={draw=black!35, rounded corners=3pt, fill=white, font=\footnotesize,
+                       align=left, inner sep=5pt, anchor=north west},
+        arrow/.style={->, thick, black!50}]
+        \colorlet{jetc}{red!70!black}
+        \colorlet{recc}{blue!65!black}
+        % thin grey rule between the groups inside a box
+        \def\sep{\\[-3pt]{\color{black!25}\rule{\linewidth}{0.4pt}}\\[-1pt]}
+        % -- the process: three steps in a row
+        \node[gastep, text width=5.2cm] (mesh) at (0,0)
+            {\gabox{\textbf{Models and mesh}\sep
+             \setlength{\tabcolsep}{2.6pt}\begin{tabular}{@{}lll!{\color{black!25}\vrule}c@{}}
+             \textbf{A} & $k$-$\varepsilon$ & wall functions & \smash{\raisebox{-0.55\normalbaselineskip}{$y^+\!\approx45$}}\\
+             \textbf{B} & SST & wall functions & \\[-1pt]
+             \multicolumn{4}{@{}l@{}}{\color{black!25}\rule{\linewidth}{0.4pt}}\\[-3pt]
+             \textbf{C} & SST & wall-resolved & \smash{\raisebox{-0.55\normalbaselineskip}{$y^+\!<1$}}\\
+             \textbf{D} & EB-RSM & wall-resolved &
+             \end{tabular}}};
+        \node[gastep, text width=2.75cm, right=6mm of mesh.north east, anchor=north west] (ver)
+            {\gabox{\textbf{Verification}, GCI\sep
+             \vfill
+             {\centering {\small\bfseries $\le 1\,\%$}\\[3pt]
+              mesh uncertainty\par}
+             \vfill}};
+        \node[gastep, text width=4.7cm, right=6mm of ver.north east, anchor=north west] (val)
+            {\gabox{\textbf{Validation}, error vs.\ DNS [\%]\sep
+             \setlength{\tabcolsep}{4pt}\makebox[\linewidth][c]{\begin{tabular}{@{}lrrrr@{}}
+              \arrayrulecolor{black!30}
+              & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D}\\
+              \hline
+             \textcolor{jetc}{$C_{f,\max}$} & $-56$ & $-55$ & $-4$ & $+2$\\
+             \textcolor{recc}{$x_R$} & $-9$ & $+48$ & $+51$ & $+18$\\
+              \hline
+             \end{tabular}}}};
+        \foreach \a/\b in {mesh/ver, ver/val}
+            \draw[arrow] ([yshift=-1.28cm]\a.north east) -- ([yshift=-1.28cm]\b.north west);
+        % -- the outcome: one recommendation under the whole process
+        \node[draw=black!60, rounded corners=3pt, fill=black!6, font=\small, line width=0.7pt,
+              text width=14.55cm, align=center, inner sep=5pt, anchor=north west]
+            (rec) at ([yshift=-0.55cm]mesh.south west)
+            {\textbf{Recommendation: resolve the wall}\\[2pt]
+             {\footnotesize wall-resolved SST captures \textcolor{jetc}{$C_{f,\max}$} within 4\,\%\\
+             EB-RSM captures both, \textcolor{jetc}{$C_{f,\max}$} within 2\,\% and \textcolor{recc}{$x_R$} within 18\,\%, at ten times the cost}};
+        % all three steps feed the recommendation
+        \coordinate (join) at ([yshift=-0.27cm]mesh.south west);
+        \foreach \n in {mesh, ver, val}
+            \draw[black!50, thick] (\n.south) -- (\n.south |- join);
+        \draw[black!50, thick] (mesh.south |- join) -- (val.south |- join);
+        \draw[arrow] (ver.south |- join) -- (ver.south |- rec.north);
+    \end{tikzpicture}

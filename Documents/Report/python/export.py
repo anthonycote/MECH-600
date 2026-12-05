@@ -28,8 +28,10 @@ def set_latex_style(fontsize=11):
     """Configure matplotlib to use LaTeX-like fonts."""
     plt.rcParams.update({
         "font.family": "serif",
-        "font.serif": ["DejaVu Serif"],
+        "font.serif": ["cmr10"],                 # Computer Modern, as the report text
         "mathtext.fontset": "cm",
+        "axes.formatter.use_mathtext": True,     # cmr10 has no minus sign: draw tick labels as math
+        "axes.unicode_minus": False,
         "axes.labelsize": fontsize,
         "axes.titlesize": fontsize,
         "font.size": fontsize,
@@ -60,8 +62,10 @@ def export_figure(fig, filename, column="single", fontsize=11, dpi=300):
     fontsize : int        base font size (default 11)
     dpi : int             export resolution
     """
-    # Column widths in inches (this template: 1 in margins, letter paper).
-    widths = {"single": 3.45, "double": 7.1}
+    # Column widths in inches (this template: 1 in margins, letter paper, two columns):
+    # \textwidth = 469.76 pt = 6.5 in, \columnwidth = (469.76 - 10) / 2 pt = 3.18 in.
+    # Saving at the printed width keeps the font sizes as set (no scaling in LaTeX).
+    widths = {"single": 3.18, "double": 6.5}
     new_width = widths[column]
     old_width, old_height = fig.get_size_inches()
     aspect = old_height / old_width

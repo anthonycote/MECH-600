@@ -20,7 +20,7 @@ See each case's settings and README, where provided, before running.
 - `system/` — mesh definition, solver settings, decomposition, and sampling.
 - `Allrun` — builds the mesh, runs the solver, reconstructs the results, and samples them.
 
-## Run Case C
+## Run a case (Case C example)
 
 1. Load OpenFOAM **v2412** and ensure MPI is available. On the original
    workstation, `of2412` loads the environment; this shortcut may differ on
@@ -51,7 +51,8 @@ To regenerate them, see the README in `Simulations/Scripts/Inlet_Profiles/`.
 `Allrun` runs `blockMesh`, `checkMesh`, and `decomposePar`, then launches
 `simpleFoam` with a live display of residuals, wall-friction monitoring,
 iteration, and elapsed time. It reconstructs the parallel results and samples
-the latest fields after the solver exits.
+the final profiles after the solver exits. Wall sampling is also performed
+at saved times where configured, to support reattachment histories.
 
 - `log.*` — logs for the individual commands; start with `log.simpleFoam`
   when checking solver behavior.

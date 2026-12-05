@@ -1,7 +1,7 @@
 # Convergence histories
 
-**Status: Work in progress.** Scripts and plotting settings may be updated as
-additional cases are checked.
+**Status: Included project workflow.** Convergence inputs and plots for cases
+B, C, and D are provided. Supply the same input structure to plot another case.
 
 This folder plots solver residuals and monitored flow quantities against
 iteration, so convergence can be assessed using both residuals and physical
