@@ -24,7 +24,9 @@ from matplotlib.ticker import FormatStrFormatter
 from export import export_figure, set_latex_style
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[2]
+# project root = first parent folder that holds Simulations/ (Report/ sits at a different depth
+# in the shared repo, Documents/Report/, than in the local project, Report/)
+REPO_ROOT = next(p for p in HERE.parents if (p / "Simulations").is_dir())
 OUTPUT = REPO_ROOT / "Simulations" / "Post_Processing" / "Output"
 FIGURES = HERE.parent / "figs"
 
