@@ -88,3 +88,9 @@ For the Git bonus, create the submission ZIP locally with the hidden `.git`
 directory included and verify the history in an extracted copy. GitHub's
 Download ZIP omits `.git`. The submission tag and archive are prepared separately
 once the repository contents are approved for submission.
+
+## Ready-to-upload case archive
+
+[Submission/AlAbed_Cote.zip](Submission/AlAbed_Cote.zip) is the verified case
+submission archive, including Git history. See the
+[download and upload instructions](Submission/README.md).
